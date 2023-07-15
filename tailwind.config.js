@@ -6,12 +6,22 @@ module.exports = {
     "./utils/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-conic":
-          "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
-      },
+    dark: "class",
+    screens: {
+      sm: "480px",
+      md: "768px",
+      lg: "976px",
+      xl: "1440px",
+    },
+    colors: {
+      accent: "#EA4E43",
+      primary: "#FFFFFF",
+      black: "#050505",
+      black2: "#283646",
+      textBody: "#818181",
+      "gray-dark": 'hsl(0, 0, 0, 77%',
+      gray: "#8492a6",
+      "gray-light": "#d3dce6",
     },
   },
   plugins: [],
