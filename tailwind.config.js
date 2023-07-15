@@ -14,10 +14,15 @@ module.exports = {
       xl: "1440px",
     },
     colors: {
-      accent: "#EA4E43",
+      accent: {
+        DEFAULT: "#EA4E43",
+        light: "rgba(217, 87, 33, 0.13)",
+      },
       primary: "#FFFFFF",
-      black: "#050505",
-      black2: "#283646",
+      black: {
+        light: "#283646",
+        DEFAULT: "#050505",
+      },
       textBody: "#818181",
       "gray-dark": "hsl(0, 0, 0, 77%)",
       gray: "#8492a6",
