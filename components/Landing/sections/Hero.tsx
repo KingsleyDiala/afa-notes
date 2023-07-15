@@ -24,6 +24,7 @@ const Hero = () => {
         <div className="relative h-full w-[50%] flex items-center justify-center">
           <div className="n w-[511px] h-[511px] bg-accent rounded-full">
             <Image
+              priority
               className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 xl:scale-[1.3]"
               alt="Image of Afa Note app"
               src={photo}
