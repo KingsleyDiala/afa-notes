@@ -1,5 +1,6 @@
 "use client"
-import '../styles/globals.css'
+import '../public/styles/globals.css'
+import "../public/fonts/inter/inter.css";
 import type { Metadata } from 'next';
 import { MantineProvider } from '@mantine/core';
 

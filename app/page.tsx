@@ -1,9 +1,11 @@
-import '../styles/fonts/inter/inter.css'
+// Components
+import { Header, Hero } from "@/components/Landing/sections";
 
 export default function Home() {
   return (
-      <main>
-        <h1>Hello World</h1>
-      </main>
+    <>
+      <Header />
+      <Hero />
+    </>
   );
 }
