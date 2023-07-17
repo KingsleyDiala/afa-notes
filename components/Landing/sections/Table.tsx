@@ -6,7 +6,7 @@ import { Divider } from '@mantine/core';
 const Table = () => {
   return (
     <section className="py-[100px] flex items-center justify-center ">
-      <div className="w-[90%] max-w-[1440px] flex flex-col items-center justify-center space-y-[100px]">
+      <div className="w-[90%] max-w-[1440px] flex flex-col items-center justify-center space-y-[70px]">
         <div className="flex flex-col justify-center items-center space-y-3">
           <h2 className="text-[40px] text-black font-[700]">
             Simplify Your Communication, One Note At A Time

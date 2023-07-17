@@ -4,3 +4,4 @@ export { default as Footer } from './Footer';
 export { default as Benefits } from './Benefits';
 export { default as Steps } from './Steps';
 export { default as Table } from './Table';
+export { default as AppOS } from './AppOS'

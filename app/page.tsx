@@ -1,6 +1,6 @@
 'use client'
 // Components
-import { Header, Hero, Footer, Benefits, Steps, Table } from "@/components/Landing/sections";
+import { Header, Hero, Footer, Benefits, Steps, Table, AppOS } from "@/components/Landing/sections";
 
 export default function Home() {
   return (
@@ -10,6 +10,7 @@ export default function Home() {
       <Benefits />
       <Steps />
       <Table />
+      <AppOS />
       <Footer />
     </>
   );
