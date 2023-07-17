@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { BasicButton } from '../ buttons';
 
 // Assets
-import photo from '../../../public/images/landing/Smartphone-dark-mockup-113353 1.png'
+import photo from '../../../public/images/landing/Smartphone-dark-mockup- 1.png'
 
 const Hero = () => {
   return (
@@ -25,7 +25,7 @@ const Hero = () => {
           <div className="n w-[511px] h-[511px] bg-accent rounded-full">
             <Image
               priority
-              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 xl:scale-[1.3]"
+              className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 xl:scale-[.85] ml-10 mt-8"
               alt="Image of Afa Note app"
               src={photo}
             />
