@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 // Assets
-import logo from '../../../public/images/afa-note-logo.png'
+import logo from '../../../public/images/Afanotes logo.png'
 import {
   AiOutlineInstagram,
   AiOutlineTwitter,

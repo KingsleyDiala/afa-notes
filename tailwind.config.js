@@ -37,6 +37,7 @@ module.exports = {
       h1: "50px",
       h2: "45px",
       h4: "25px",
+      h5: "20px",
     },
     extend: {
       fontSize: {

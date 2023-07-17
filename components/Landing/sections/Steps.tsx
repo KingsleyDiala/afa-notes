@@ -14,8 +14,8 @@ import { BasicButton } from '../ buttons';
 const Steps = () => {
   return (
     <section className="py-[100px] flex flex-col items-center justify-center space-y-[20px]">
-      <div className="flex flex-col justify-center items-center">
-        <h2 className="text-h2 text-black font-[700]">
+      <div className="flex flex-col justify-center items-center space-y-3">
+        <h2 className="text-[40px] text-black font-[700]">
           Here’s How AFAnotes Makes Keep Up Easy
         </h2>
         <Divider

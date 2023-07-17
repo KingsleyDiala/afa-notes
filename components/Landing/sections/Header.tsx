@@ -11,7 +11,7 @@ const Header = () => {
   return (
     <header className="w-full h-20 px-9 flex items-center justify-between">
       <div className="flex gap-10 items-center">
-        <img src="/images/afa-note-logo.png" alt="Logo" />
+        <img className="w-[80px] h-[auto]" src="/images/Afanotes logo.png" alt="Logo" />
         <nav>
           <ul className="flex gap-5">
             <li className="hover:text-accent transition-all duration-100 ease-in">
