@@ -4,9 +4,9 @@ import React from 'react';
 import { BasicButton } from '../ buttons';
 import { Divider } from '@mantine/core';
 
-const Testimonials = () => {
+const Testimonials = ({ scroll }:any) => {
   return (
-    <section className="flex items-center justify-center">
+    <section ref={scroll.targetRef} className="flex items-center justify-center">
       <div className="flex flex-col items-center justify-center max-w-[1440px] w-[90%] h-fit">
         <div className="flex flex-col justify-center items-center">
           <h3 className="text-h3 font-[700]">Let's talk</h3>

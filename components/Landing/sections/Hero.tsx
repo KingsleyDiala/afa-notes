@@ -7,10 +7,10 @@ import { BasicButton } from '../ buttons';
 // Assets
 import photo from '../../../public/images/landing/Smartphone-dark-mockup- 1.png'
 
-const Hero = () => {
+const Hero = ({scroll}:any) => {
   return (
-    <section className="h-[700px] w-full xl:px-[100px] ">
-      <div className=" flex items-center justify-between h-full relative">
+    <section ref={scroll.targetRef} className="h-[700px] w-full xl:px-[100px] flex items-center justify-center ">
+      <div className=" max-w-[1550px] w-[90%] flex items-center justify-between h-full relative">
         <div className=" w-[50%] gap-y-10">
           <h1 className="font-[800] text-h1 mb-5">
             Keep Your Organization <br /> In The Loop

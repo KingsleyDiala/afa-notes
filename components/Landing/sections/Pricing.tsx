@@ -8,9 +8,9 @@ import { BasicButton } from '../ buttons';
 import { AiFillCheckCircle } from 'react-icons/ai';
 import { PiChatsLight } from "react-icons/pi";
 
-const Pricing = () => {
+const Pricing = ({ scroll }:any) => {
   return (
-    <section className="py-[50px] flex items-center justify-center">
+    <section ref={scroll.targetRef} className="py-[50px] flex items-center justify-center">
       <div className="max-w-[1440px] w-[90%] flex flex-col items-center justify-center space-y-20">
         <div className="flex flex-col justify-center items-center  w-full">
           <h2 className="text-[40px] text-black font-[700]">

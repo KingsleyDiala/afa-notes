@@ -12,9 +12,9 @@ import { ButtonWithIcon } from '../ buttons';
 import Photo from '../../../public/images/landing/apps-download.png';
 
 
-const Downloads = () => {
+const Downloads = ({ scroll }:any) => {
   return (
-    <section className="flex items-center justify-center py-[100px]">
+    <section ref={scroll.targetRef} className="flex items-center justify-center py-[100px]">
       <div className="bg-accent max-w-[1440px] w-[85%] h-[700px] rounded-br-[50px] rounded-tl-[50px] flex items-center justify-between px-[5%]">
         <div className='w-[50%] '>
           <h1 className='text-h1 font-[800] mb-7 text-primary'>
