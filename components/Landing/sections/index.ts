@@ -7,3 +7,4 @@ export { default as Table } from './Table';
 export { default as AppOS } from './AppOS';
 export { default as Pricing } from './Pricing';
 export { default as CTA } from './CTA';
+export { default as Testimonials } from './Testimonials';
