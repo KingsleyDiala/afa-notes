@@ -132,7 +132,7 @@ const Pricing = () => {
             </div>
           </div>
 
-          <div className="w-[288px] border-accent-light bg-accent-light hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)]">
+          <div className="w-[288px] min-h-[610px] border-accent-light bg-accent-light hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)]">
             <div className="flex space-x-2 items-center mb-2">
               <img
                 src="/images/icons/Pricing/image.png"
@@ -182,7 +182,7 @@ const Pricing = () => {
             </div>
           </div>
 
-          <div className="w-[288px] border-primary hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)]">
+          <div className="w-[288px] min-h-[550px] border-primary hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)]">
             <div className="flex space-x-2 items-center mb-2">
               <img
                 src="/images/icons/Pricing/image.png"
@@ -210,19 +210,11 @@ const Pricing = () => {
             <div className="flex flex-col mt-2 space-y-2">
               <div className="flex space-x-2 items-center">
                 <AiFillCheckCircle size={20} color="#EA4E43" />
-                <p className="text-[14px]">Invite 10 guest</p>
+                <p className="text-[14px]">Custom storage allowance</p>
               </div>
               <div className="flex space-x-2 items-center">
                 <AiFillCheckCircle size={20} color="#EA4E43" />
-                <p className="text-[14px]">No priority support</p>
-              </div>
-              <div className="flex space-x-2 items-center">
-                <AiFillCheckCircle size={20} color="#EA4E43" />
-                <p className="text-[14px]">No data storage</p>
-              </div>
-              <div className="flex space-x-2 items-center">
-                <AiFillCheckCircle size={20} color="#EA4E43" />
-                <p className="text-[14px]">Send up to 1,000 notes per month</p>
+                <p className="text-[14px]">Single Sign-on (SSO)</p>
               </div>
             </div>
           </div>

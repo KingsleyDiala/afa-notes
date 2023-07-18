@@ -17,7 +17,7 @@ const BasicButton = ({ label, link, styles, outlined }: BasicButtonProps) => {
                 outlined ? "hover:bg-accent" : "hover:bg-opacity-0"
               }  ${
                 outlined ? "hover:text-primary" : "hover:text-accent"
-              }  transition-all duration-100 ease-in active:transform active:scale-[.95] ${styles}`
+              }  transition-all duration-[.2s] ease-in active:transform active:scale-[.95] ${styles}`
             : `border-[2px] border-solid border-accent text-md ${
                 outlined ? "bg-opacity-0" : "bg-accent"
               } px-8 py-4 rounded-md ${
@@ -26,7 +26,7 @@ const BasicButton = ({ label, link, styles, outlined }: BasicButtonProps) => {
                 outlined ? "hover:bg-accent" : "hover:bg-opacity-0"
               }  ${
                 outlined ? "hover:text-primary" : "hover:text-accent"
-              }  transition-all duration-100 ease-in active:transform active:scale-[.95]`
+              }  transition-all duration-[.2s] ease-in active:transform active:scale-[.95]`
         }
       >
         {label}
