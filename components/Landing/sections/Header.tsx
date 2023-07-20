@@ -2,12 +2,12 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 // Components
 import { BasicButton } from "../ buttons";
 import { Divider, Group } from "@mantine/core";
 import MobileMenu from "../menu/MobileMenu";
-
 
 // Anchors
 interface HeaderProps {
@@ -19,7 +19,14 @@ interface HeaderProps {
   testimonials: any;
 }
 
-const Header = ({ hero, benefits, solutions, downloads, pricing, testimonials }: HeaderProps) => {
+const Header = ({
+  hero,
+  benefits,
+  solutions,
+  downloads,
+  pricing,
+  testimonials,
+}: HeaderProps) => {
   return (
     <header className="items-center flex justify-center">
       <div className="w-[95%] max-w-[1840px] h-[100px] flex items-center justify-center lg:justify-between relative">
@@ -27,11 +34,14 @@ const Header = ({ hero, benefits, solutions, downloads, pricing, testimonials }:
           <MobileMenu />
         </div>
         <div className="flex items-center justify-center lg:gap-x-5 ">
-          <img
+          <Image
+            width={60}
+            height={60}
             className="w-[60px]"
             src="/images/afa-note-logo.png"
             alt="Logo"
           />
+
           <nav className="hidden lg:block">
             <ul className="flex gap-5">
               <li

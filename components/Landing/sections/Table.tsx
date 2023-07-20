@@ -1,12 +1,13 @@
-import React, { useRef } from 'react'
+import React, { useRef } from "react";
+import Image from "next/image";
 
 // Components
-import { Divider } from '@mantine/core';
-import { TableCard } from '../cards';
+import { Divider } from "@mantine/core";
+import { TableCard } from "../cards";
 
 // Data
-import { tableData } from '@/constants/Landing/data';
-import { ArrowLeft, ArrowRight } from '../ buttons';
+import { tableData } from "@/constants/Landing/data";
+import { ArrowLeft, ArrowRight } from "../ buttons";
 
 const Table = () => {
   const scrollContainer = useRef<HTMLDivElement>(null);
@@ -26,7 +27,6 @@ const Table = () => {
       scrollContainerMid.current.scrollBy({ left: +300, behavior: "smooth" });
     }
   };
-
 
   return (
     <section className="py-[50px] flex items-center justify-center ">
@@ -66,7 +66,9 @@ const Table = () => {
                   >
                     <div className="flex items-center space-x-3">
                       <div className="w-[55px] h-[55px] rounded-full bg-[#462C2A] flex items-center justify-center">
-                        <img
+                        <Image
+                          width={30}
+                          height={30}
                           src="/images/icons/table/gg_menu-round.png"
                           alt="Rounded Menu"
                         />
@@ -78,7 +80,9 @@ const Table = () => {
                   <th className="min-w-[36%] min-h-[120px] p-5 ">
                     <div className="flex flex-row items-center space-x-3">
                       <div className="w-[55px] h-[55px] rounded-full bg-accent flex items-center justify-center">
-                        <img
+                        <Image
+                          width={30}
+                          height={30}
                           src="/images/icons/table/sticky-notes 2.png"
                           alt="Rounded Menu"
                         />
@@ -201,6 +205,6 @@ const Table = () => {
       </div>
     </section>
   );
-}
+};
 
 export default Table;
