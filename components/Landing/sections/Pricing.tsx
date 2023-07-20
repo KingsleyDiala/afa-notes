@@ -58,11 +58,13 @@ const Pricing = ({ scroll }: any) => {
         >
           <div className="md:w-[288px] xs:min-w-[95vw] xs:py-[30px] ml-2 md:ml-0 min-w-[280px] border-primary rounded-md sm:hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)] sm:min-w-[50%] md:min-w-[335px]">
             <div className="flex space-x-2 items-center mb-2">
+              /* eslint-disable @next/next/no-img-element */
               <img
                 src="/images/icons/Pricing/image.png"
                 alt="icon"
                 className="w-[22px] h-[26px]"
               />
+              /* eslint-enable @next/next/no-img-element */
               <h5 className="text-h5 font-[700]">AFA Free</h5>
             </div>
             <p className="text-[14px] mb-3">
@@ -102,11 +104,13 @@ const Pricing = ({ scroll }: any) => {
 
           <div className="rounded-md w-[288px] min-w-[280px] xs:min-w-[95vw] xs:py-[30px] border-primary hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)] sm:min-w-[50%] md:min-w-[335px]">
             <div className="flex space-x-2 items-center mb-2">
+              /* eslint-enable @next/next/no-img-element */
               <img
                 src="/images/icons/Pricing/image.png"
                 alt="icon"
                 className="w-[22px] h-[26px]"
               />
+              /* eslint-enable @next/next/no-img-element */
               <h5 className="text-h5 font-[700]">AFA Plus</h5>
             </div>
             <p className="text-[14px] mb-3">
@@ -155,11 +159,13 @@ const Pricing = ({ scroll }: any) => {
 
           <div className="rounded-md w-[288px] min-w-[280px] xs:min-w-[95vw] xs:py-[30px] min-h-[610px] border-accent-light bg-accent-light hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)] sm:min-w-[50%] md:min-w-[335px]">
             <div className="flex space-x-2 items-center mb-2">
+              /* eslint-enable @next/next/no-img-element */
               <img
                 src="/images/icons/Pricing/image.png"
                 alt="icon"
                 className="w-[22px] h-[26px]"
               />
+              /* eslint-enable @next/next/no-img-element */
               <h5 className="text-h5 font-[700]">AFA Business</h5>
             </div>
             <p className="text-[14px] mb-3">
@@ -205,11 +211,13 @@ const Pricing = ({ scroll }: any) => {
 
           <div className="rounded-md w-[288px] min-w-[280px] xs:min-w-[95vw] xs:py-[30px] min-h-[550px] border-primary hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)] sm:min-w-[50%] md:min-w-[335px]">
             <div className="flex space-x-2 items-center mb-2">
+              /* eslint-enable @next/next/no-img-element */
               <img
                 src="/images/icons/Pricing/image.png"
                 alt="icon"
                 className="w-[22px] h-[26px]"
               />
+              /* eslint-enable @next/next/no-img-element */
               <h5 className="text-h5 font-[700]">AFA Enterprise</h5>
             </div>
             <p className="text-[14px] mb-3">

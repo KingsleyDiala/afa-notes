@@ -54,10 +54,12 @@ const Testimonials = ({ scroll }: any) => {
             <div>
               <div className="flex items-center space-x-3 mb-5">
                 <div className="w-[78px] h-[78px] rounded-full border-[2px] border-black p-1">
+                  /* eslint-enable @next/next/no-img-element */
                   <img
                     src="/images/landing/testimonials/Ellipse 1.png"
                     alt="Image of a client"
                   />
+                  /* eslint-enable @next/next/no-img-element */
                 </div>
                 <p className="font-[700] text-[19px]">Weni Chonson</p>
               </div>
@@ -82,10 +84,12 @@ const Testimonials = ({ scroll }: any) => {
             <div>
               <div className="flex items-center space-x-3 mb-5">
                 <div className="w-[78px] h-[78px] rounded-full border-[2px] border-black p-1">
+                  /* eslint-enable @next/next/no-img-element */
                   <img
                     src="/images/landing/testimonials/Ellipse 2.png"
                     alt="Image of a client"
                   />
+                  /* eslint-enable @next/next/no-img-element */
                 </div>
                 <p className="font-[700] text-[19px]">Miekie Alli</p>
               </div>
@@ -110,10 +114,12 @@ const Testimonials = ({ scroll }: any) => {
             <div>
               <div className="flex items-center space-x-3 mb-5">
                 <div className="w-[78px] h-[78px] rounded-full border-[2px] border-black p-1">
+                  /* eslint-enable @next/next/no-img-element */
                   <img
                     src="/images/landing/testimonials/Ellipse 3.png"
                     alt="Image of a client"
                   />
+                  /* eslint-enable @next/next/no-img-element */
                 </div>
                 <p className="font-[700] text-[19px]">Alena Jonson</p>
               </div>
