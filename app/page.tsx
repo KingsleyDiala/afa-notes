@@ -9,6 +9,7 @@ import { useScrollIntoView } from "@mantine/hooks";
 
 export default function Home() {
 
+  // Scroll to element functionality
   const hero = useScrollIntoView<HTMLDivElement>({
     offset: 30,
     duration: 1000,

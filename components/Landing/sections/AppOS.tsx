@@ -14,19 +14,22 @@ import Photo from '../../../public/images/landing/apps-download.png';
 
 const Downloads = ({ scroll }:any) => {
   return (
-    <section ref={scroll.targetRef} className="flex items-center justify-center py-[100px]">
-      <div className="bg-accent max-w-[1440px] w-[85%] h-[700px] rounded-br-[50px] rounded-tl-[50px] flex items-center justify-between px-[5%]">
-        <div className='w-[50%] '>
-          <h1 className='text-h1 font-[800] mb-7 text-primary'>
+    <section
+      ref={scroll.targetRef}
+      className="flex items-center justify-center py-[50px]"
+    >
+      <div className="bg-accent max-w-[1440px] w-[95%] h-fit lg:h-[700px] rounded-br-[50px] rounded-tl-[50px] flex flex-col items-center justify-between px-[5%] py-[15%] sm:py-[80px] space-y-8 lg:flex-row">
+        <div className="w-full ">
+          <h1 className="text-[25px] xs:text-[34px] xs:mb-4 font-[800] text-center mb-3 text-primary leading-[40px] sm:text-[48px] sm:leading-[1.3] md:text-[48px] lg:text-start">
             Available For iOS & <br />
             Android Devices
           </h1>
-          <p className='text-[19px] text-primary mb-10'>
+          <p className="text-[16px] text-center text-primary sm:text-[22px] lg:text-start lg:w-[80%]">
             AFANotes makes integration fast and simple with one uniform
             application compatible with both iOS and Android devices. So, you
             can start sending notes in seconds.
           </p>
-          <div className='flex items-center space-x-5'>
+          <div className=" items-center space-x-5 w-full hidden">
             <ButtonWithIcon
               link="#"
               label="Apple App Store"
@@ -38,11 +41,64 @@ const Downloads = ({ scroll }:any) => {
               icon={<FcGoogle size={25} color="black" />}
             />
           </div>
+          <div className="lg:flex items-center justify-start space-x-1 xs:space-x-3 w-full sm:space-x-[30px] hidden lg:mt-[40px]">
+            <ButtonWithIcon
+              link="#"
+              label="Apple App Store"
+              icon={
+                <AiFillApple
+                  size={20}
+                  color="black"
+                  className="xs:transform xs:scale-[1.1]"
+                />
+              }
+            />
+            <ButtonWithIcon
+              link="#"
+              label="Google App Store"
+              icon={
+                <FcGoogle
+                  size={20}
+                  color="black"
+                  className="xs:transform xs:scale-[1.1]"
+                />
+              }
+            />
+          </div>
         </div>
         <div>
-          <div className='w-[440px] h-[440px] bg-primary rounded-full'>
-            <Image src={Photo} width={440} alt='App Mock up for IOS and Android' className='transform scale-[1.3]'/>
+          <div className="w-[280px] h-[280px] sm:w-[391px] sm:h-[391px] bg-primary rounded-full relative lg:w-[443px] lg:h-[443px]">
+            <Image
+              src={Photo}
+              width={280}
+              alt="App Mock up for IOS and Android"
+              className="transform scale-[1] ml-[-10px] sm:w-[100%] sm:h-[auto] sm:scale-[1.1] lg:scale-[1.3]"
+            />
           </div>
+        </div>
+        <div className="flex items-center justify-center space-x-1 xs:space-x-3 w-full sm:space-x-[30px] lg:hidden">
+          <ButtonWithIcon
+            link="#"
+            label="Apple App Store"
+            icon={
+              <AiFillApple
+                size={20}
+                color="black"
+                className="xs:transform xs:scale-[1.1]"
+              />
+            }
+          />
+          <ButtonWithIcon
+            link="#"
+            label="Google App Store"
+            icon={
+              <FcGoogle
+                size={20}
+                color="black"
+                className="xs:transform xs:scale-[1.1]"
+              />
+            }
+          />
         </div>
       </div>
     </section>

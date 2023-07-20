@@ -1,32 +1,50 @@
-import React from 'react';
+import React, {useRef} from 'react';
 
 // Components
 import { Divider } from '@mantine/core';
-import { BasicButton } from '../ buttons';
+import { BasicButton, ArrowLeft, ArrowRight } from '../ buttons';
 
 // Icons
 import { AiFillCheckCircle } from 'react-icons/ai';
 import { PiChatsLight } from "react-icons/pi";
 
-const Pricing = ({ scroll }:any) => {
+const Pricing = ({ scroll }: any) => {
+  const scrollContainer = useRef<HTMLDivElement>(null);
+
+  const handleScrollLeft = () => {
+    if (scrollContainer.current) {
+      scrollContainer.current.scrollBy({ left: -300, behavior: "smooth" });
+    }
+  };
+
+  const handleScrollRight = () => {
+    if (scrollContainer.current) {
+      scrollContainer.current.scrollBy({ left: +300, behavior: "smooth" });
+    }
+  };
+
+
   return (
-    <section ref={scroll.targetRef} className="py-[50px] flex items-center justify-center">
-      <div className="max-w-[1440px] w-[90%] flex flex-col items-center justify-center space-y-20">
-        <div className="flex flex-col justify-center items-center  w-full">
-          <h2 className="text-[40px] text-black font-[700]">
+    <section
+      ref={scroll.targetRef}
+      className="py-[50px] flex items-center justify-center"
+    >
+      <div className="max-w-[1440px] md:w-[90%] w-full sm:w-[95%] flex flex-col items-center justify-center space-y-10">
+        <div className="w-[95%] flex flex-col justify-center items-center text-center  sm:w-full">
+          <h2 className="md:text-[40px] text-[22px] xs:text-[26px] text-black font-[700] mb-2 sm:text-[36px]">
             Pick Your Plan & Start Sharing
           </h2>
           <Divider
             size={"7px"}
             color="#EA4E43"
-            className="rounded-full w-[30%]"
+            className="rounded-full md:w-[30%] w-[70%]"
           />
-          <p className="text-[19px] w-[60%] text-center my-[40px]">
+          <p className="md:text-[19px] text-[16px] text-textBody md:w-[60%] text-center md:my-[40px] my-[20px] sm:text-[22px] sm:w-[90%] sm:mt-[30px]">
             We believe in providing a solution for everyone. That's why we've
             designed our pricing structure to accommodate a variety of needs and
             budgets.
           </p>
-          <div className="w-full py-[20px] bg-black-light text-center rounded-lg">
+          <div className="w-full md:py-[20px] py-[10px] sm:py-4 px-1 bg-black-light text-center rounded-lg sm:mt-5 sm:w-[90%]">
             <p className="text-primary">
               Choose a plan that fits your needs best and start your journey
               today!
@@ -34,8 +52,11 @@ const Pricing = ({ scroll }:any) => {
           </div>
         </div>
 
-        <div className="flex justify-center w-full space-x-5">
-          <div className="w-[288px] border-primary hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)]">
+        <div
+          ref={scrollContainer}
+          className="flex justify-start items-center w-full space-x-5 py-5 mx-3 overflow-x-scroll md:px-4"
+        >
+          <div className="md:w-[288px] xs:min-w-[95vw] xs:py-[30px] ml-2 md:ml-0 min-w-[280px] border-primary rounded-md sm:hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)] sm:min-w-[50%] md:min-w-[335px]">
             <div className="flex space-x-2 items-center mb-2">
               <img
                 src="/images/icons/Pricing/image.png"
@@ -79,7 +100,7 @@ const Pricing = ({ scroll }:any) => {
             </div>
           </div>
 
-          <div className="w-[288px] border-primary hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)]">
+          <div className="rounded-md w-[288px] min-w-[280px] xs:min-w-[95vw] xs:py-[30px] border-primary hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)] sm:min-w-[50%] md:min-w-[335px]">
             <div className="flex space-x-2 items-center mb-2">
               <img
                 src="/images/icons/Pricing/image.png"
@@ -132,7 +153,7 @@ const Pricing = ({ scroll }:any) => {
             </div>
           </div>
 
-          <div className="w-[288px] min-h-[610px] border-accent-light bg-accent-light hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)]">
+          <div className="rounded-md w-[288px] min-w-[280px] xs:min-w-[95vw] xs:py-[30px] min-h-[610px] border-accent-light bg-accent-light hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)] sm:min-w-[50%] md:min-w-[335px]">
             <div className="flex space-x-2 items-center mb-2">
               <img
                 src="/images/icons/Pricing/image.png"
@@ -182,7 +203,7 @@ const Pricing = ({ scroll }:any) => {
             </div>
           </div>
 
-          <div className="w-[288px] min-h-[550px] border-primary hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)]">
+          <div className="rounded-md w-[288px] min-w-[280px] xs:min-w-[95vw] xs:py-[30px] min-h-[550px] border-primary hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)] sm:min-w-[50%] md:min-w-[335px]">
             <div className="flex space-x-2 items-center mb-2">
               <img
                 src="/images/icons/Pricing/image.png"
@@ -218,6 +239,11 @@ const Pricing = ({ scroll }:any) => {
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="flex items-center justify-center space-x-5">
+          <ArrowLeft onclick={handleScrollLeft} />
+          <ArrowRight onclick={handleScrollRight} />
         </div>
       </div>
     </section>

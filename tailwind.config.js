@@ -8,9 +8,10 @@ module.exports = {
   theme: {
     dark: "class",
     screens: {
-      sm: "480px",
+      xs: "320px",
+      sm: "500px",
       md: "768px",
-      lg: "976px",
+      lg: "1128px",
       xl: "1440px",
     },
     colors: {

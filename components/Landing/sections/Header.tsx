@@ -6,6 +6,8 @@ import Link from "next/link";
 // Components
 import { BasicButton } from "../ buttons";
 import { Divider, Group } from "@mantine/core";
+import MobileMenu from "../menu/MobileMenu";
+
 
 // Anchors
 interface HeaderProps {
@@ -20,14 +22,17 @@ interface HeaderProps {
 const Header = ({ hero, benefits, solutions, downloads, pricing, testimonials }: HeaderProps) => {
   return (
     <header className="items-center flex justify-center">
-      <div className="w-[95%] max-w-[1840px] h-20 flex items-center justify-between">
-        <div className="flex gap-10 items-center">
+      <div className="w-[95%] max-w-[1840px] h-[100px] flex items-center justify-center lg:justify-between relative">
+        <div className="absolute left-3 lg:hidden">
+          <MobileMenu />
+        </div>
+        <div className="flex items-center justify-center lg:gap-x-5 ">
           <img
-            className="w-[80px] h-[auto]"
-            src="/images/Afanotes logo.png"
+            className="w-[60px]"
+            src="/images/afa-note-logo.png"
             alt="Logo"
           />
-          <nav>
+          <nav className="hidden lg:block">
             <ul className="flex gap-5">
               <li
                 onClick={() =>
@@ -74,7 +79,7 @@ const Header = ({ hero, benefits, solutions, downloads, pricing, testimonials }:
             </ul>
           </nav>
         </div>
-        <div>
+        <div className="hidden lg:block">
           <nav>
             <ul className="flex gap-6 items-center relative">
               <li>
@@ -82,7 +87,6 @@ const Header = ({ hero, benefits, solutions, downloads, pricing, testimonials }:
                   className="hover:text-accent transition-all duration-100 ease-in"
                   href={"/request"}
                 >
-                  {" "}
                   Request for Demo
                 </Link>
               </li>
