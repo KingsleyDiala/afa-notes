@@ -14,14 +14,16 @@ export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
-}) {
+  }) {
+  
+
   return (
     <MantineProvider
         withGlobalStyles
         withNormalizeCSS
       >
         <html lang="en">
-      <body>
+        <body>
           {children}
         </body>
       </html>
