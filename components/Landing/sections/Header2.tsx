@@ -1,0 +1,99 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
+
+// Components
+import { BasicButton } from "../ buttons";
+import { Divider, Group } from "@mantine/core";
+import MobileMenu2 from "../menu/MobileMenu2";
+
+
+const Header2 = () => {
+  return (
+    <header className="items-center flex justify-center">
+      <div className="w-[95%] max-w-[1840px] h-[100px] flex items-center justify-center lg:justify-between relative">
+        <div className="absolute left-3 lg:hidden">
+          <MobileMenu2 />
+        </div>
+        <div className="flex items-center justify-center lg:gap-x-5 ">
+          <Image
+            width={60}
+            height={60}
+            className="w-[60px]"
+            src="/images/afa-note-logo.png"
+            alt="Logo"
+          />
+
+          <nav className="hidden lg:block">
+            <ul className="flex gap-5">
+              <li
+                className="hover:text-accent transition-all duration-100 ease-in cursor-pointer"
+              >
+                Home
+              </li>
+              <li
+                className="hover:text-accent transition-all duration-100 ease-in cursor-pointer"
+              >
+                Benefits
+              </li>
+              <li
+                className="hover:text-accent transition-all duration-100 ease-in cursor-pointer"
+              >
+                Solutions
+              </li>
+              <li
+                className="hover:text-accent transition-all duration-100 ease-in cursor-pointer"
+              >
+                Downloads
+              </li>
+              <li
+                className="hover:text-accent transition-all duration-100 ease-in cursor-pointer"
+              >
+                Pricing
+              </li>
+              <li
+                className="hover:text-accent transition-all duration-100 ease-in cursor-pointer"
+              >
+                Testimonials
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <div className="hidden lg:block">
+          <nav>
+            <ul className="flex gap-6 items-center relative">
+              <li>
+                <Link
+                  className="hover:text-accent transition-all duration-100 ease-in"
+                  href={"/contact"}
+                >
+                  Request for Demo
+                </Link>
+              </li>
+              <Group>
+                <Divider
+                  color="rgba(0, 0, 0, .2)"
+                  size={"sm"}
+                  h={"25px"}
+                  orientation="vertical"
+                />
+              </Group>
+              <li className="hover:text-accent transition-all duration-100 ease-in">
+                <Link href={"/login"}>Login </Link>
+              </li>
+              <BasicButton
+                label="Try AFA Risk-Free"
+                link="/try"
+                styles={`px-8 py-3 bg-accent rounded-md text-primary shadow-sm`}
+              />
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default Header2;

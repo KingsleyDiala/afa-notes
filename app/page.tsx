@@ -49,7 +49,7 @@ export default function Home() {
 
   
   return (
-    <>
+    <main>
       <ScrollToTop />
       <Header hero={hero} benefits={benefits} solutions={solutions} downloads={downloads} pricing={pricing} testimonials={testimonials} />
       <Hero scroll={hero} />
@@ -61,6 +61,6 @@ export default function Home() {
       <Testimonials scroll={testimonials} />
       <CTA />
       <Footer />
-    </>
+    </main>
   );
 }
