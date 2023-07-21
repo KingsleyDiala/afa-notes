@@ -17,7 +17,7 @@ const Steps = ({ scroll }:any) => {
       ref={scroll.targetRef}
       className="flex  items-center justify-center"
     >
-      <div className="py-[80px] flex flex-col items-center justify-center max-w-[1440px] w-[95%] lg:w-[85%] lg:gap-y-[100px]">
+      <div className="py-[80px] flex flex-col items-center justify-center max-w-[1340px] w-[95%] lg:w-[85%] lg:gap-y-[100px]">
         <div className="flex flex-col justify-center items-center space-y-3">
           <h2 className="text-[24px] sm:text-[31px] text-black font-[700] text-center leading-[30px]">
             Here’s How AFAnotes Makes Keep Up Easy

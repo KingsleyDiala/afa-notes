@@ -31,7 +31,7 @@ const Header = ({
     <header className="items-center flex justify-center">
       <div className="w-[95%] max-w-[1840px] h-[100px] flex items-center justify-center lg:justify-between relative">
         <div className="absolute left-3 lg:hidden">
-          <MobileMenu />
+          <MobileMenu hero={hero} benefits={benefits} solutions={solutions} downloads={downloads} pricing={pricing} testimonials={testimonials} />
         </div>
         <div className="flex items-center justify-center lg:gap-x-5 ">
           <Image
@@ -95,7 +95,7 @@ const Header = ({
               <li>
                 <Link
                   className="hover:text-accent transition-all duration-100 ease-in"
-                  href={"/request"}
+                  href={"/contact"}
                 >
                   Request for Demo
                 </Link>

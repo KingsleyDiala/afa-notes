@@ -47,7 +47,7 @@ const Testimonials = ({ scroll }: any) => {
 
         <div
           ref={scrollContainer}
-          className="flex items-center justify-start space-x-5 mt-5 py-5 w-full overflow-x-scroll transition-all duration[1s] ease-in"
+          className="flex items-center justify-start lg:justify-center space-x-5 mt-5 py-5 w-full overflow-x-scroll transition-all duration[1s] ease-in"
         >
           <div className="max-w-[400px] ml-3 md:w-[400px] min-w-[280px] xs:min-w-[90vw] md:min-h-[440px] sm:min-h-[420px] min-h-[350px] flex flex-col justify-between shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)] rounded-3xl md:px-8 px-4 md:py-10 py-5 sm:min-w-[50%] sm:px-6 sm:py-10 lg:min-w-[400px]">
             <div>
