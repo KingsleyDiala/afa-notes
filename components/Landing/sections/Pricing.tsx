@@ -32,7 +32,7 @@ const Pricing = ({ scroll }: any) => {
       <div className="max-w-[1440px] md:w-[90%] w-full sm:w-[95%] flex flex-col items-center justify-center space-y-10">
         <div className="w-[95%] flex flex-col justify-center items-center text-center  sm:w-full">
           <h2 className="md:text-[40px] text-[22px] xs:text-[26px] text-black font-[700] mb-2 sm:text-[36px]">
-            Pick Your Plan & Start Sharing
+            Pick Your Plan &amp; Start Sharing
           </h2>
           <Divider
             size={"7px"}
@@ -67,7 +67,7 @@ const Pricing = ({ scroll }: any) => {
               />
               <h5 className="text-h5 font-[700]">AFA Free</h5>
             </div>
-            <p className="text-[14px] mb-3">
+            <p className="text-[14px]">
               Got a tiny-but-mighty team? Or a start-up looking to streamline
               your progress? Our free platform was made just for you.
             </p>
@@ -225,7 +225,7 @@ const Pricing = ({ scroll }: any) => {
             </div>
             <p className="text-[14px] mb-3">
               Need something a bit more specific? Our enterprise package offers
-              custom-tailored solutions for all your organization’s
+              custom-tailored solutions for all your organization&apos;s
               communication needs.
             </p>
             <PiChatsLight size={52} color="#EA4E43" />
