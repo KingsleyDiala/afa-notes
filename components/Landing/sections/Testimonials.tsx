@@ -33,7 +33,7 @@ const Testimonials = ({ scroll }: any) => {
           <p className="md:mb-8 text-textBody mb-5 sm:text-[17px]">
             Get more done faster — together.
           </p>
-          <BasicButton link="#" label="Contact Sales" styles={"py-[10px]"} />
+          <BasicButton link="/contact" label="Contact Sales" styles={"py-[10px]"} />
           <div className="flex flex-col justify-center items-center space-y-3 mt-[30px]">
             <h2 className="md:text-[40px] text-[25px] xs:text-[32px] sm:text-[36px] text-black font-[700]">
               Hear From Our Users &rsquo;
