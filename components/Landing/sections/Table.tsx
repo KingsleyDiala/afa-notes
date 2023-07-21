@@ -46,7 +46,7 @@ const Table = () => {
           ref={scrollContainerMid}
           className="w-full hidden md:block md:overflow-x-scroll relative"
         >
-          <div className="md:min-w-[1228px] md:ml-7">
+          <div className="md:min-w-[1228px] md:ml-7 lg:ml-0">
             <table>
               <thead className="w-full">
                 <tr
