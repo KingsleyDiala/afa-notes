@@ -40,9 +40,9 @@ const Pricing = ({ scroll }: any) => {
             className="rounded-full md:w-[30%] w-[70%]"
           />
           <p className="md:text-[19px] text-[16px] text-textBody md:w-[60%] text-center md:my-[40px] my-[20px] sm:text-[22px] sm:w-[90%] sm:mt-[30px]">
-            We believe in providing a solution for everyone. That's why we've
-            designed our pricing structure to accommodate a variety of needs and
-            budgets.
+            We believe in providing a solution for everyone. That&rsquo;s why
+            we&rsquo;ve designed our pricing structure to accommodate a variety
+            of needs and budgets.
           </p>
           <div className="w-full md:py-[20px] py-[10px] sm:py-4 px-1 bg-black-light text-center rounded-lg sm:mt-5 sm:w-[90%]">
             <p className="text-primary">
