@@ -15,8 +15,9 @@ import Photo from '../../../public/images/landing/apps-download.png';
 const Downloads = ({ scroll }:any) => {
   return (
     <section
+      id='downloads'
       ref={scroll.targetRef}
-      className="flex items-center justify-center py-[50px]"
+      className=" flex items-center justify-center py-[50px]"
     >
       <div className="bg-accent max-w-[1440px] w-[95%] h-fit lg:h-[700px] rounded-br-[50px] rounded-tl-[50px] flex flex-col items-center justify-between px-[5%] py-[15%] sm:py-[80px] space-y-8 lg:flex-row">
         <div className="w-full ">

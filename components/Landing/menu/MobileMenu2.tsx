@@ -13,45 +13,33 @@ const Menu2 = () => {
   return (
     <nav className="w-[260px] h-fit bg-primary drop-shadow-2xl flex flex-col gap-y-5 px-[30px] py-[40px] items-start justify-center rounded-tr-2xl rounded-bl-2xl rounded-br-2xl z-[5] absolute">
       <ul className="flex flex-col gap-y-[30px] mb-5">
-        <Link href={"#"}>
-          <li
-            className="hover:text-accent transition-all duration-[.1s] ease-in"
-          >
+        <Link href={"/"}>
+          <li className="hover:text-accent transition-all duration-[.1s] ease-in">
             Home
           </li>
         </Link>
-        <Link href={"#"}>
-          <li
-            className="hover:text-accent transition-all duration-[.1s] ease-in"
-          >
+        <Link href={"/#benefits"}>
+          <li className="hover:text-accent transition-all duration-[.1s] ease-in">
             Benefits
           </li>
         </Link>
-        <Link href={"#"}>
-          <li
-            className="hover:text-accent transition-all duration-[.1s] ease-in"
-          >
+        <Link href={"#solutions"}>
+          <li className="hover:text-accent transition-all duration-[.1s] ease-in">
             Solutions
           </li>
         </Link>
-        <Link href={"#"}>
-          <li
-            className="hover:text-accent transition-all duration-[.1s] ease-in"
-          >
+        <Link href={"/#downloads"}>
+          <li className="hover:text-accent transition-all duration-[.1s] ease-in">
             Downloads
           </li>
         </Link>
-        <Link href={"#"}>
-          <li
-            className="hover:text-accent transition-all duration-[.1s] ease-in"
-          >
+        <Link href={"/#pricing"}>
+          <li className="hover:text-accent transition-all duration-[.1s] ease-in">
             Pricing
           </li>
         </Link>
-        <Link href={"#"}>
-          <li
-            className="hover:text-accent transition-all duration-[.1s] ease-in"
-          >
+        <Link href={"/#testimonials"}>
+          <li className="hover:text-accent transition-all duration-[.1s] ease-in">
             Testimonials
           </li>
         </Link>
@@ -66,9 +54,11 @@ const Menu2 = () => {
           </li>
         </Link>
       </ul>
-      <button className="border-[2px] py-2 px-6 rounded-md hover:bg-primary hover:text-accent transition-all duration-[.2s] ease-in border-accent text-primary bg-accent">
-        Try AFANotes
-      </button>
+      <Link href={"/login"}>
+        <button className="border-[2px] py-2 px-6 rounded-md hover:bg-primary hover:text-accent transition-all duration-[.2s] ease-in border-accent text-primary bg-accent">
+          Try AFANotes
+        </button>
+      </Link>
     </nav>
   );
 };

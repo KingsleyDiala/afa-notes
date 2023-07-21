@@ -9,6 +9,7 @@ import { PiHandTapLight } from 'react-icons/pi'
 const Benefits = ({ scroll }: any) => {
   return (
     <section
+      id='benefits'
       ref={scroll.targetRef}
       className=" flex justify-center items-center"
     >

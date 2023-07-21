@@ -14,6 +14,7 @@ import { BasicButton } from '../ buttons';
 const Steps = ({ scroll }:any) => {
   return (
     <section
+      id='solutions'
       ref={scroll.targetRef}
       className="flex  items-center justify-center"
     >

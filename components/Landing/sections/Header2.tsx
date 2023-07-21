@@ -28,36 +28,36 @@ const Header2 = () => {
 
           <nav className="hidden lg:block">
             <ul className="flex gap-5">
-              <li
-                className="hover:text-accent transition-all duration-100 ease-in cursor-pointer"
-              >
-                Home
-              </li>
-              <li
-                className="hover:text-accent transition-all duration-100 ease-in cursor-pointer"
-              >
-                Benefits
-              </li>
-              <li
-                className="hover:text-accent transition-all duration-100 ease-in cursor-pointer"
-              >
-                Solutions
-              </li>
-              <li
-                className="hover:text-accent transition-all duration-100 ease-in cursor-pointer"
-              >
-                Downloads
-              </li>
-              <li
-                className="hover:text-accent transition-all duration-100 ease-in cursor-pointer"
-              >
-                Pricing
-              </li>
-              <li
-                className="hover:text-accent transition-all duration-100 ease-in cursor-pointer"
-              >
+              <Link href={"/"}>
+                <li className="hover:text-accent transition-all duration-100 ease-in cursor-pointer">
+                  Home
+                </li>
+              </Link>
+              <Link href={"/#benefits"}>
+                <li className="hover:text-accent transition-all duration-100 ease-in cursor-pointer">
+                  Benefits
+                </li>
+              </Link>
+              <Link href={"/#solutions"}>
+                <li className="hover:text-accent transition-all duration-100 ease-in cursor-pointer">
+                  Solutions
+                </li>
+              </Link>
+              <Link href={"/#downloads"}>
+                <li className="hover:text-accent transition-all duration-100 ease-in cursor-pointer">
+                  Downloads
+                </li>
+              </Link>
+              <Link href={"/#pricing"}>
+                <li className="hover:text-accent transition-all duration-100 ease-in cursor-pointer">
+                  Pricing
+                </li>
+              </Link>
+              <Link href={"/#testimonials"}>
+                <li className="hover:text-accent transition-all duration-100 ease-in cursor-pointer">
                 Testimonials
               </li>
+              </Link>
             </ul>
           </nav>
         </div>

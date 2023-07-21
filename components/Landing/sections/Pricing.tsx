@@ -26,6 +26,7 @@ const Pricing = ({ scroll }: any) => {
 
   return (
     <section
+      id="pricing"
       ref={scroll.targetRef}
       className="py-[50px] flex items-center justify-center"
     >

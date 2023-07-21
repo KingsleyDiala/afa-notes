@@ -21,6 +21,7 @@ const Testimonials = ({ scroll }: any) => {
 
   return (
     <section
+      id="testimonials"
       ref={scroll.targetRef}
       className="flex items-center justify-center"
     >
