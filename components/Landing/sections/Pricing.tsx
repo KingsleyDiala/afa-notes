@@ -41,9 +41,9 @@ const Pricing = ({ scroll }: any) => {
             className="rounded-full md:w-[30%] w-[70%]"
           />
           <p className="md:text-[19px] text-[16px] text-textBody md:w-[60%] text-center md:my-[40px] my-[20px] sm:text-[22px] sm:w-[90%] sm:mt-[30px]">
-            We believe in providing a solution for everyone. That&rsquo;s why
-            we&rsquo;ve designed our pricing structure to accommodate a variety
-            of needs and budgets.
+            We believe in providing a solution for everyone. Thats why weve
+            designed our pricing structure to accommodate a variety of needs and
+            budgets.
           </p>
           <div className="w-full md:py-[20px] py-[10px] sm:py-4 px-1 bg-black-light text-center rounded-lg sm:mt-5 sm:w-[90%]">
             <p className="text-primary">
@@ -55,7 +55,7 @@ const Pricing = ({ scroll }: any) => {
 
         <div
           ref={scrollContainer}
-          className="flex justify-start items-center w-full space-x-5 py-5 mx-3 overflow-x-scroll md:px-4"
+          className="flex justify-start items-center w-full space-x-5 py-5 mx-3 overflow-x-scroll md:px-4 px-3 sm:px-0"
         >
           <div className="md:w-[288px] xs:min-w-[95vw] xs:py-[30px] ml-2 md:ml-0 min-w-[280px] border-primary rounded-md sm:hover:border-[#EA4E43] border-[2px] transition-all duration-100 ease-in h-fit flex flex-col p-5 shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)] sm:min-w-[50%] md:min-w-[335px]">
             <div className="flex space-x-2 items-center mb-2">

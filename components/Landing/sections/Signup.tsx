@@ -4,6 +4,7 @@ import React from 'react';
 // Components
 import Image from "next/image";
 import { Signup as SignupFrom } from '../forms';
+import Link from 'next/link';
 
 // Assets
 import logo from '../../../public/images/afa-note-logo.png'
@@ -14,8 +15,10 @@ const Signup = () => {
       <div className="w-full h-full min-h-[100vh] bg-primary rounded-tr-[400px] relative flex flex-col justify-start items-center pb-[40px] xs:rounded-tr-[350px] sm:rounded-tr-[400px] md:rounded-tr-[500px] lg:rounded-tr-[600px] lg:pb-0">
         <div className="flex flex-col w-[90%] h-full">
           <div className="w-[120px] h-[120px] bg-primary border-accent rounded-full border-[10px] absolute top-[50px] right-[20px] sm:right-[50px] md:right-[80px] md:top-[60px] md:w-[150px] md:h-[150px] md:border-[12px] lg:hidden"></div>
-          <div className="relative w-[60px] h-[60px] mt-[10px] lg:absolute">
-            <Image width={100} height={100} src={logo} alt="Logo" />
+          <div className="relative w-[60px] h-[60px] mt-[10px] lg:absolute cursor-pointer">
+            <Link href={'/'}>
+              <Image width={100} height={100} src={logo} alt="Logo" />
+            </Link>
           </div>
           <div className="lg: flex flex-col justify-center lg:min-h-[100vh] w-full lg:w-[80%] lg:ml-[5%]">
             <div className="mt-[100px] w-[90%] lg:mt-0">
