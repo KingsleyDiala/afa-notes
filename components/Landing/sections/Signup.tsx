@@ -182,7 +182,7 @@ const Signup = () => {
             <div className=" mb-[20px] lg:mb-0 xs:mt-[50px] sm:w-[90%] sm:mt-[20px] md:w-[60%] max-w-[600px] sm:flex sm:items-center ">
               <SignupFrom progress={progress} />
             </div>
-            <button
+            {/* <button
               className="cursor-pointer"
               onClick={() => setProgress(progress - 1)}
             >
@@ -193,7 +193,7 @@ const Signup = () => {
               onClick={() => setProgress(progress + 1)}
             >
               Increment
-            </button>
+            </button> */}
           </div>
         </div>
         <div
