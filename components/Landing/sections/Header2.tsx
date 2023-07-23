@@ -9,7 +9,6 @@ import { BasicButton } from "../ buttons";
 import { Divider, Group } from "@mantine/core";
 import MobileMenu2 from "../menu/MobileMenu2";
 
-
 const Header2 = () => {
   return (
     <header className="items-center flex justify-center">
@@ -55,8 +54,8 @@ const Header2 = () => {
               </Link>
               <Link href={"/#testimonials"}>
                 <li className="hover:text-accent transition-all duration-100 ease-in cursor-pointer">
-                Testimonials
-              </li>
+                  Testimonials
+                </li>
               </Link>
             </ul>
           </nav>
@@ -85,7 +84,7 @@ const Header2 = () => {
               </li>
               <BasicButton
                 label="Try AFA Risk-Free"
-                link="/try"
+                link="/signup"
                 styles={`px-8 py-3 bg-accent rounded-md text-primary shadow-sm`}
               />
             </ul>

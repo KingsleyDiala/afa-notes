@@ -6,3 +6,37 @@ body {
   font-family: 'Inter', sans-serif;
 }
 
+
+@media (min-width: 330px) {
+  .mantine-PinInput-input {
+  width: 48px;
+  height: 48px;
+}
+};
+
+@media (min-width: 375px) {
+  .mantine-PinInput-input {
+  width: 55px;
+}
+}
+
+@media (min-width: 425px) {
+  .mantine-PinInput-input {
+  width: 57px;
+  height: 57px;
+}
+}
+@media (min-width: 500px) {
+  .mantine-PinInput-input {
+  width: 67px;
+  height: 72px;
+  font-size: 24px;
+}
+}
+@media (min-width: 768px) {
+  .mantine-PinInput-input {
+  width: 86px;
+  height: 94px;
+  font-size: 26px;
+}
+}

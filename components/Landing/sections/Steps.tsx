@@ -1,20 +1,20 @@
-import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
 
 // Assets
-import smartphone1 from '../../../public/images/landing/Smartphone-dark-mockup-11-Recovered9282 1.png'
+import smartphone1 from "../../../public/images/landing/Smartphone-dark-mockup-11-Recovered9282 1.png";
 import smartphone2 from "../../../public/images/landing/Smartphone-dark-mockup-11-Recovered34543 1.png";
 import smartphone3 from "../../../public/images/landing/Smartphone-dark-mockup-11-Recovered34543 3.png";
 
 // components
-import { Divider } from '@mantine/core';
-import { BasicButton } from '../ buttons';
+import { Divider } from "@mantine/core";
+import { BasicButton } from "../ buttons";
 
-const Steps = ({ scroll }:any) => {
+const Steps = ({ scroll }: any) => {
   return (
     <section
-      id='solutions'
+      id="solutions"
       ref={scroll.targetRef}
       className="flex  items-center justify-center"
     >
@@ -83,10 +83,10 @@ const Steps = ({ scroll }:any) => {
             />
           </div>
         </div>
-        <BasicButton link="/try" label="Try AFA Risk-Free" />
+        <BasicButton link="/signup" label="Try AFA Risk-Free" />
       </div>
     </section>
   );
-}
+};
 
-export default Steps
+export default Steps;

@@ -31,7 +31,14 @@ const Header = ({
     <header className="items-center flex justify-center">
       <div className="w-[95%] max-w-[1840px] h-[100px] flex items-center justify-center lg:justify-between relative">
         <div className="absolute left-3 lg:hidden">
-          <MobileMenu hero={hero} benefits={benefits} solutions={solutions} downloads={downloads} pricing={pricing} testimonials={testimonials} />
+          <MobileMenu
+            hero={hero}
+            benefits={benefits}
+            solutions={solutions}
+            downloads={downloads}
+            pricing={pricing}
+            testimonials={testimonials}
+          />
         </div>
         <div className="flex items-center justify-center lg:gap-x-5 ">
           <Image
@@ -113,7 +120,7 @@ const Header = ({
               </li>
               <BasicButton
                 label="Try AFA Risk-Free"
-                link="/try"
+                link="/signup"
                 styles={`px-8 py-3 bg-accent rounded-md text-primary shadow-sm`}
               />
             </ul>

@@ -1,13 +1,13 @@
-import React from 'react'
-import Image from 'next/image';
+import React from "react";
+import Image from "next/image";
 
 // Components
-import { BasicButton } from '../ buttons';
+import { BasicButton } from "../ buttons";
 
 // Assets
-import photo from '../../../public/images/landing/Smartphone-dark-mockup- 1.png'
+import photo from "../../../public/images/landing/Smartphone-dark-mockup- 1.png";
 
-const Hero = ({scroll}:any) => {
+const Hero = ({ scroll }: any) => {
   return (
     <section
       ref={scroll.targetRef}
@@ -23,7 +23,7 @@ const Hero = ({scroll}:any) => {
             AFANotes
           </p>
           <div className="hidden lg:block">
-            <BasicButton label="Try AFA Risk-Free" link="/try" />
+            <BasicButton label="Try AFA Risk-Free" link="/signup" />
           </div>
         </div>
         <div className="relative w-full flex items-center justify-center">
@@ -37,11 +37,11 @@ const Hero = ({scroll}:any) => {
           </div>
         </div>
         <div className="lg:hidden">
-          <BasicButton label="Try AFA Risk-Free" link="/try" />
+          <BasicButton label="Try AFA Risk-Free" link="/signup" />
         </div>
       </div>
     </section>
   );
-}
+};
 
 export default Hero;
