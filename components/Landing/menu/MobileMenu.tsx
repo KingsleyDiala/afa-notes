@@ -92,9 +92,11 @@ const Menu = ({
           </li>
         </Link>
       </ul>
-      <button className="border-[2px] py-2 px-6 rounded-md hover:bg-primary hover:text-accent transition-all duration-[.2s] ease-in border-accent text-primary bg-accent">
-        Try AFANotes
-      </button>
+      <Link href={'/signup'}>
+        <button className="border-[2px] py-2 px-6 rounded-md hover:bg-primary hover:text-accent transition-all duration-[.2s] ease-in border-accent text-primary bg-accent">
+          Try AFANotes
+        </button>
+      </Link>
     </nav>
   );
 };

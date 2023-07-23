@@ -23,12 +23,12 @@ interface SignupProp {
 
 function Signup({ progress }:SignupProp) {
   const emailForm = useForm({
-    initialValues: { email: "", company_name: "", team_members: ''},
+    initialValues: { email: "", name: "",},
     // functions will be used to validate values at corresponding key
     validate: {
       email: (value) => (/^\S+@\S+$/.test(value) ? null : "Invalid email"),
-      company_name: (value) =>
-        value.length < 2 ? "Input must have at least 2 letters" : null,
+      name: (value) =>
+        value.length < 2 ? "Name must have at least 2 letters" : null,
     },
   });
 
@@ -73,7 +73,14 @@ function Signup({ progress }:SignupProp) {
         >
           {(styles) => (
             <div style={styles}>
-              <div className="h-[250px] flex justify-center flex-col">
+              <div className="min-h-[250px] flex justify-center flex-col">
+                <TextInput
+                  size="xl"
+                  placeholder="Full name"
+                  withAsterisk
+                  {...emailForm.getInputProps("name")}
+                  mb={'xl'}
+                />
                 <TextInput
                   size="xl"
                   icon={<LiaEnvelopeSolid size={23} className="text-accent" />}

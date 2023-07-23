@@ -82,7 +82,7 @@ const Signup = () => {
               >
                 {(styles) => (
                   <div style={styles}>
-                    <FaUserCircle size={65} className='opacity-[0.9]' />
+                    <FaUserCircle size={65} className="opacity-[0.9]" />
                   </div>
                 )}
               </Transition>
@@ -182,18 +182,19 @@ const Signup = () => {
             <div className=" mb-[20px] lg:mb-0 xs:mt-[50px] sm:w-[90%] sm:mt-[20px] md:w-[60%] max-w-[600px] sm:flex sm:items-center ">
               <SignupFrom progress={progress} />
             </div>
-            {/* <button
-              className="cursor-pointer"
+            <button
+              className="cursor-pointer px-5 py-4 bg-accent-light rounded-lg"
+              onClick={() => setProgress(progress + 1)}
+            >
+              Increment
+            </button>
+            
+            <button
+              className="cursor-pointer px-5 py-4 bg-accent-light rounded-lg"
               onClick={() => setProgress(progress - 1)}
             >
               Decrement
             </button>
-            <button
-              className="cursor-pointer"
-              onClick={() => setProgress(progress + 1)}
-            >
-              Increment
-            </button> */}
           </div>
         </div>
         <div
