@@ -6,6 +6,10 @@ import { useState } from "react";
 import { LiaEnvelopeSolid } from "react-icons/lia";
 import { IoCopy } from "react-icons/io5";
 import { BiCheck } from "react-icons/bi";
+import { AiOutlineUser } from "react-icons/ai";
+import { BsGlobe } from 'react-icons/bs';
+import { PiBuildings } from 'react-icons/pi';
+
 
 // Components
 import {
@@ -75,11 +79,12 @@ function Signup({ progress }:SignupProp) {
             <div style={styles}>
               <div className="min-h-[250px] flex justify-center flex-col">
                 <TextInput
+                  icon={<AiOutlineUser size={23} className="text-accent" />}
                   size="xl"
                   placeholder="Full name"
                   withAsterisk
                   {...emailForm.getInputProps("name")}
-                  mb={'xl'}
+                  mb={"xl"}
                 />
                 <TextInput
                   size="xl"
@@ -159,9 +164,16 @@ function Signup({ progress }:SignupProp) {
             <div style={styles}>
               <div className="h-[250px] flex justify-center flex-col sm:w-full">
                 <TextInput
+                  icon={<BsGlobe size={23} className="text-accent" />}
+                  size="xl"
+                  placeholder="Your website"
+                  mb={"xl"}
+                />
+                <TextInput
                   size="xl"
                   rightSection={<p className="text-[rgba(0,0,0,.3)]">50</p>}
-                  placeholder="Ex: Acme Marketing or Acme Co"
+                  icon={<PiBuildings size={23} className="text-accent" />}
+                  placeholder="Company Name"
                   {...companyNameForm.getInputProps("company_name")}
                   className="sm:w-[470px] md:w-[600px]"
                 />

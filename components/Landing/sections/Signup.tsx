@@ -14,6 +14,7 @@ import { BiSolidEnvelope } from 'react-icons/bi';
 import { SiGnuprivacyguard } from 'react-icons/si';
 import { BsBuildingsFill } from 'react-icons/bs';
 import { FaUserCircle } from 'react-icons/fa';
+import { AiOutlineUser } from 'react-icons/ai';
 
 const Signup = () => {
   const [progress, setProgress] = useState<number>(0);

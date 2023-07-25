@@ -16,7 +16,7 @@ const Login = () => {
     <section className="bg-accent w-full min-h-[100vh] flex items-center justify-center">
       <div className="w-full h-full min-h-[100vh] bg-primary rounded-tr-[400px] relative flex flex-col justify-start items-center pb-[40px] xs:rounded-tr-[350px] sm:rounded-tr-[400px] md:rounded-tr-[500px] lg:rounded-tr-[600px] lg:pb-0">
         <div className="flex flex-col w-[90%] h-full">
-          <div className="w-[120px] flex items-center justify-center h-[120px] bg-primary border-accent rounded-full border-[10px] absolute top-[50px] right-[20px] sm:right-[50px] md:right-[80px] md:top-[60px] md:w-[150px] md:h-[150px] md:border-[12px] lg:hidden">
+          <div className="w-[120px] flex items-center justify-center h-[120px] bg-primary border-accent rounded-full border-[10px] absolute top-[50px] right-[20px] sm:right-[50px] md:right-[80px] md:top-[60px] md:w-[150px] md:h-[150px] md:border-[12px]">
             <BiLogIn size={65} />
     
           </div>
