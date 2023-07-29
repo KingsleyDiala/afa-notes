@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 // Component
 import Image from "next/image";
 import Link from 'next/link';
+import { Transition } from "@mantine/core";
 
 // Assets
 import logo from '../../../public/images/afa-note-logo.png';
@@ -25,7 +26,7 @@ const Menu = () => {
   return (
     <nav className="w-[260px] h-fit bg-primary drop-shadow-2xl flex flex-col px-[20px] py-[40px] items-start justify-center rounded-tr-2xl rounded-bl-2xl rounded-br-2xl z-[5] absolute sm:right-0">
       <div className="flex flex-col items-start justify-between h-full gap-y-20">
-        <div className="flex flex-col justify-center items-center gap-y-10 ">
+        <div className="flex flex-col justify-center items-center gap-y-14 ">
           <Link href={"/dashboard/billings"}>
             <div
               className={`flex justify-center items-center gap-x-5 rounded-2xl font-[600] transition-all duration-[.1] ease-in  ${
@@ -85,7 +86,7 @@ const Menu = () => {
 
 const MobileHeader = () => {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-  const ref = useClickOutside(() => setIsMenuOpen(true));
+  const ref = useClickOutside(() => setIsMenuOpen(false));
 
   const handleMenuClick = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -98,11 +99,13 @@ const MobileHeader = () => {
         className="absolute left-4 cursor-pointer sm:relative sm:left-0"
       >
         <HiOutlineMenuAlt2 size={24} />
-        {isMenuOpen && (
-          <div ref={ref} className=" transition-all duration-[.1s] ease-in">
+        {
+          <Transition mounted={isMenuOpen} transition="scale-y" duration={300} timingFunction="ease">
+            {(styles) => <div ref={ref} className=" transition-all duration-[.1s] ease-in" style={styles}>
             <Menu />
-          </div>
-        )}
+              </div>}
+          </Transition>
+        }
       </div>
       <div className="w-[60px] h-[60px]">
         <Image alt="Log" src={logo} width={100} height={100} />
