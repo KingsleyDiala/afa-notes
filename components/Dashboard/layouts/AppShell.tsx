@@ -1,0 +1,53 @@
+import React, { ReactNode } from 'react';
+import {
+  Header as Topbar,
+  Sidebar,
+  MobileTopbar,
+} from "@/components/Dashboard/layouts";
+
+// Component
+import { AppShell as Shell, Navbar, Header } from "@mantine/core";
+
+interface AppShellProps {
+  children: ReactNode;
+}
+
+
+const AppShell: React.FC<AppShellProps> = ({children}) => {
+  return (
+    <div>
+      <Shell
+        navbarOffsetBreakpoint={"sm"}
+        navbar={
+          <Navbar
+            width={{ base: 200 }}
+            height={"100vh"}
+            className="shadow-[0px_0px_20px_0px_rgba(0,0,0,0.1)] hidden md:block"
+            zIndex={1}
+            hiddenBreakpoint={"md"}
+          >
+            <Sidebar />
+          </Navbar>
+        }
+        header={
+          <Header height={100}>
+            <Topbar />
+            <MobileTopbar />
+          </Header>
+        }
+        styles={(theme) => ({
+          main: {
+            backgroundColor:
+              theme.colorScheme === "dark"
+                ? theme.colors.dark[8]
+                : theme.colors.gray[0],
+          },
+        })}
+      >
+        <main className="bg-light py-2 md:py-6 px-[10px] md:px-5 ">{children}</main>
+      </Shell>
+    </div>
+  );
+}
+
+export default AppShell;

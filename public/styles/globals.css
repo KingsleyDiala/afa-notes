@@ -45,6 +45,6 @@ body {
   height: 200px;
   border-radius: 10px;
 }
-	.mantine-MultiSelect-label {
+.mantine-MultiSelect-label {
     display: none;
   }

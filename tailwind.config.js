@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
+    "./app/**/*.{js,ts,jsx,tsx}",
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./utils/**/*.{js,ts,jsx,tsx,mdx}",
@@ -29,6 +30,7 @@ module.exports = {
       "gray-dark": "hsl(0, 0, 0, 77%)",
       gray: "#8492a6",
       "gray-light": "#d3dce6",
+      light: "#F8F6FB",
     },
     fontSize: {
       xs: "0.75rem",
@@ -48,6 +50,9 @@ module.exports = {
       },
       fontWeight: {
         bold: "800",
+      },
+      minHeight: {
+        "min-height": "calc(100vh - 100px)",
       },
     },
   },
