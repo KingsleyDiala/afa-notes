@@ -44,7 +44,7 @@ const AppShell: React.FC<AppShellProps> = ({children}) => {
           },
         })}
       >
-        <main className="bg-light py-2 md:py-6 px-[10px] md:px-5 ">{children}</main>
+        <main className="bg-light md:py-6 md:px-5 ">{children}</main>
       </Shell>
     </div>
   );

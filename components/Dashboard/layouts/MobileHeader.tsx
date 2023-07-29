@@ -1,17 +1,108 @@
-import React from 'react';
+import React, {useState} from 'react';
+
+// Hooks
+import { useClickOutside } from '@mantine/hooks';
+import { usePathname } from 'next/navigation';
 
 // Component
 import Image from "next/image";
+import Link from 'next/link';
 
 // Assets
 import logo from '../../../public/images/afa-note-logo.png';
-import { HiOutlineMenuAlt2 } from 'react-icons/hi'
+
+// Icons
+import { TfiReceipt } from 'react-icons/tfi';
+import { BsPersonGear } from 'react-icons/bs';
+import { VscUngroupByRefType } from 'react-icons/vsc';
+import { AiOutlineUsergroupAdd, AiOutlineArrowRight } from "react-icons/ai";
+import { HiOutlineMenuAlt2 } from "react-icons/hi";
+
+
+const Menu = () => {
+  const pathname = usePathname();
+
+  return (
+    <nav className="w-[260px] h-fit bg-primary drop-shadow-2xl flex flex-col px-[20px] py-[40px] items-start justify-center rounded-tr-2xl rounded-bl-2xl rounded-br-2xl z-[5] absolute sm:right-0">
+      <div className="flex flex-col items-start justify-between h-full gap-y-20">
+        <div className="flex flex-col justify-center items-center gap-y-10 ">
+          <Link href={"/dashboard/billings"}>
+            <div
+              className={`flex justify-center items-center gap-x-5 rounded-2xl font-[600] transition-all duration-[.1] ease-in  ${
+                pathname === "/dashboard/billings" ? "text-accent" : ""
+              }`}
+            >
+              <TfiReceipt size={39} className="opacity-[0.8]" />
+              <p className="md:text-[14px] opacity-80">Plans & Billings</p>
+            </div>
+          </Link>
+
+          <Link href={"/dashboard"}>
+            <div
+              className={`flex  justify-center items-center gap-x-5  rounded-2xl  ${
+                pathname === "/dashboard" ? "text-accent border-accent" : ""
+              } font-[600]`}
+            >
+              <BsPersonGear size={39} className="opacity-[0.8]" />
+              <p className="md:text-[14px] opacity-80">Account & Profile</p>
+            </div>
+          </Link>
+
+          <Link href={"/dashboard/roles"}>
+            <div
+              className={`flex justify-center items-center gap-x-5 rounded-2xl font-[600]  ${
+                pathname === "/dashboard/roles"
+                  ? "text-accent border-accent"
+                  : ""
+              }`}
+            >
+              <VscUngroupByRefType size={39} className="opacity-[0.8]" />
+              <p className="md:text-[14px] opacity-80">Manage Roles</p>
+            </div>
+          </Link>
+
+          <Link href={"/dashboard/invite-members"}>
+            <div
+              className={`flex justify-center items-center gap-x-5 rounded-2xl font-[600]  ${
+                pathname === "/dashboard/invite-members"
+                  ? "text-accent border-accent"
+                  : ""
+              }`}
+            >
+              <AiOutlineUsergroupAdd size={39} className="opacity-[0.8]" />
+              <p className="md:text-[14px] opacity-80">Invite Members</p>
+            </div>
+          </Link>
+        </div>
+        <div className="flex items-center gap-x-2 ml-3 text-accent cursor-pointer font-[600]">
+          <p>Sign Out</p>
+          <AiOutlineArrowRight size={21} />
+        </div>
+      </div>
+    </nav>
+  );
+};
 
 const MobileHeader = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+  const ref = useClickOutside(() => setIsMenuOpen(true));
+
+  const handleMenuClick = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
   return (
     <div className="md:hidden h-[90px] relative bg-primary flex items-center justify-center w-full sm:justify-between flex-row-reverse sm:px-7">
-      <div className="absolute left-4 cursor-pointer sm:relative sm:left-0">
+      <div
+        onClick={handleMenuClick}
+        className="absolute left-4 cursor-pointer sm:relative sm:left-0"
+      >
         <HiOutlineMenuAlt2 size={24} />
+        {isMenuOpen && (
+          <div ref={ref} className=" transition-all duration-[.1s] ease-in">
+            <Menu />
+          </div>
+        )}
       </div>
       <div className="w-[60px] h-[60px]">
         <Image alt="Log" src={logo} width={100} height={100} />
