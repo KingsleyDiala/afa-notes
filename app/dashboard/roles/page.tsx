@@ -11,7 +11,7 @@ const roles = () => {
       <div className="flex flex-col items-center justify-center gap-y-10">
         <div className="flex flex-col gap-y-2 ">
           <h5 className="text-[20px] font-[700] sm:text-[24px]">Manage Roles</h5>
-          <p className="text-textBody text-[13px] sm:text-[16px] lg:w-[80%]">
+          <p className="text-textBody text-[13px] sm:text-[16px] lg:w-[80%] md:text-[17px]">
             Manage members here,or set up o domain, so everyone with allowed
             email domains can join workspace automatically. You will be charged
             for each member added. Visit our guide for more information on how

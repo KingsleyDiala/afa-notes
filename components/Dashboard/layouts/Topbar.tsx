@@ -3,6 +3,7 @@ import React from 'react'
 // Component
 import { Indicator } from '@mantine/core';
 import Image from 'next/image';
+import Greeting from '../greeting';
 
 // Icons
 import { BsChatLeftText, BsBell } from "react-icons/bs";
@@ -18,9 +19,7 @@ const Topbar = () => {
         <Image src={logo} alt='Logo' width={69} height={69} priority />
       </div>
       <div className="w-[calc(100vw-180px)] flex items-center justify-between px-7">
-        <p className="text-[24px] font-[500]">
-          Good Morning, <strong>David Praise</strong>
-        </p>
+          <Greeting />
         <div className="flex items-center justify-center gap-x-10">
           <Indicator className="cursor-pointer" color='red' inline processing size={12}>
             <BsChatLeftText size={28} />
