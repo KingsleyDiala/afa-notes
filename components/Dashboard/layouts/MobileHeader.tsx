@@ -93,22 +93,32 @@ const MobileHeader = () => {
   };
 
   return (
-    <div className="md:hidden h-[90px] relative bg-primary flex items-center justify-center w-full sm:justify-between flex-row-reverse sm:px-7">
+    <div className="md:hidden h-[90px] relative bg-primary flex items-center justify-start w-full md:justify-between flex-row px-4 sm:flex-row-reverse">
       <div
         ref={ref}
         onClick={handleMenuClick}
-        className="absolute left-4 cursor-pointer sm:relative sm:left-0"
+        className=" cursor-pointer sm:relative sm:left-0 z-20"
       >
         <HiOutlineMenuAlt2 size={24} />
         {
-          <Transition mounted={isMenuOpen} transition="scale-y" duration={300} timingFunction="ease">
-            {(styles) => <div className=" transition-all duration-[.1s] ease-in" style={styles}>
-            <Menu />
-              </div>}
+          <Transition
+            mounted={isMenuOpen}
+            transition="scale-y"
+            duration={300}
+            timingFunction="ease"
+          >
+            {(styles) => (
+              <div
+                className=" transition-all duration-[.1s] ease-in"
+                style={styles}
+              >
+                <Menu />
+              </div>
+            )}
           </Transition>
         }
       </div>
-      <div className="w-[60px] h-[60px]">
+      <div className="w-[60px] h-[60px] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
         <Image alt="Log" src={logo} width={100} height={100} />
       </div>
     </div>
