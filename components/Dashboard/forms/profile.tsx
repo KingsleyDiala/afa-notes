@@ -1,3 +1,8 @@
+// Components
+import { ComponentOverlay } from "@/components/Landing/overlays";
+
+// Hooks
+import { useState } from "react";
 import {
   useForm,
   hasLength,
@@ -5,6 +10,7 @@ import {
 import {Group, TextInput, PasswordInput, Box } from "@mantine/core";
 
 export default function Profile() {
+  const [loading, setLoading] = useState<boolean>(false);
   const form = useForm({
     initialValues: {
       name: "",
@@ -25,12 +31,18 @@ export default function Profile() {
     },
   });
 
+  // Handle Submit
+  const handleSubmit = () => {
+    setLoading(true);
+  };
+
   return (
     <Box
-      className="sm:flex flex-wrap items-center gap-x-5 gap-y-5 sm:gap-y-10 lg:gap-x-10"
+      className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-5 sm:gap-y-10 lg:gap-x-10"
       component="form"
-      onSubmit={form.onSubmit(() => {})}
+      onSubmit={form.onSubmit(handleSubmit)}
     >
+      <ComponentOverlay visible={loading} />
       <TextInput
         label="Full name"
         placeholder="William Jones"

@@ -48,3 +48,12 @@ body {
 .mantine-MultiSelect-label {
     display: none;
   }
+
+.invitation .mantine-MultiSelect-input {
+  height: 350px;
+}
+
+.invitation .mantine-MultiSelect-value {
+  border-radius: 20px;
+  margin: 15px 7px;
+}

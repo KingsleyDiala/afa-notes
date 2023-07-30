@@ -1,4 +1,4 @@
-import { DEFAULT_THEME, LoadingOverlay } from "@mantine/core";
+import {  LoadingOverlay } from "@mantine/core";
 
 const customLoader = (
   <svg
@@ -32,7 +32,7 @@ interface OverlayProps {
 }
 
 const ComponentOverlay = ({ visible }:OverlayProps) => {
-  return <LoadingOverlay loader={customLoader} visible={visible? true : false} />;
+  return (<LoadingOverlay loader={customLoader} visible={visible? true : false} />);
 };
 
 export default ComponentOverlay;
