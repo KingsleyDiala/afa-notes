@@ -25,7 +25,7 @@ const Sidebar = () => {
             <div
               className={`flex flex-col justify-center items-center w-[140px] h-[110px] gap-y-3 hover:border-accent rounded-2xl hover:border-[2px] font-[600] transition-all duration-[.1] ease-in border-[2px] ${
                 pathname === "/dashboard/billings"
-                  ? "text-accent border-accent"
+                  ? "text-accent border-accent shadow-xl"
                   : "border-primary"
               }`}
             >
@@ -38,7 +38,7 @@ const Sidebar = () => {
             <div
               className={`flex flex-col justify-center items-center w-[140px] h-[110px] gap-y-3 hover:border-accent rounded-2xl border-[2px] ${
                 pathname === "/dashboard"
-                  ? "text-accent border-accent"
+                  ? "text-accent border-accent shadow-xl"
                   : "border-primary"
               } font-[600]`}
             >
@@ -51,7 +51,7 @@ const Sidebar = () => {
             <div
               className={`flex flex-col justify-center items-center w-[140px] h-[110px] gap-y-3 hover:border-accent rounded-2xl hover:border-[2px] font-[600] border-[2px] ${
                 pathname === "/dashboard/roles"
-                  ? "text-accent border-accent"
+                  ? "text-accent border-accent shadow-xl"
                   : "border-primary"
               }`}
             >
@@ -64,7 +64,7 @@ const Sidebar = () => {
             <div
               className={`flex flex-col justify-center items-center w-[140px] h-[110px] gap-y-3 hover:border-accent rounded-2xl hover:border-[2px] font-[600] border-[2px] ${
                 pathname === "/dashboard/invite-members"
-                  ? "text-accent border-accent"
+                  ? "text-accent border-accent shadow-xl"
                   : "border-primary"
               }`}
             >

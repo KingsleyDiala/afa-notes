@@ -66,7 +66,7 @@ const RolesTable = () => {
   };
 
   // Function to register the click outside ref for each item in the loop
-  const registerClickOutsideRef = (key: string) => {
+  const RegisterClickOutsideRef: any = (key:any) => {
     refs[key] = useClickOutside(() =>
       setMenuStates((prevStates) => ({ ...prevStates, [key]: false }))
     );
@@ -100,7 +100,7 @@ const RolesTable = () => {
         {[1, 2, 3, 4].map((item, index) => {
           const key = `menu-${index}`;
           const isMenuOpen = menuStates[key] || false;
-
+          <RegisterClickOutsideRef key={key} />;
           return (
             <div key={key}>
               <Divider w={"100%"} />
