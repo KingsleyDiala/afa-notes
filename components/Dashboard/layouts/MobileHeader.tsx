@@ -89,19 +89,20 @@ const MobileHeader = () => {
   const ref = useClickOutside(() => setIsMenuOpen(false));
 
   const handleMenuClick = () => {
-    setIsMenuOpen(!isMenuOpen);
+    setIsMenuOpen(prevState => !prevState);
   };
 
   return (
     <div className="md:hidden h-[90px] relative bg-primary flex items-center justify-center w-full sm:justify-between flex-row-reverse sm:px-7">
       <div
+        ref={ref}
         onClick={handleMenuClick}
         className="absolute left-4 cursor-pointer sm:relative sm:left-0"
       >
         <HiOutlineMenuAlt2 size={24} />
         {
           <Transition mounted={isMenuOpen} transition="scale-y" duration={300} timingFunction="ease">
-            {(styles) => <div ref={ref} className=" transition-all duration-[.1s] ease-in" style={styles}>
+            {(styles) => <div className=" transition-all duration-[.1s] ease-in" style={styles}>
             <Menu />
               </div>}
           </Transition>

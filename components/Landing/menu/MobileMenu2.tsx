@@ -7,6 +7,7 @@ import { HiOutlineMenuAlt2 } from "react-icons/hi";
 
 // Components
 import Link from "next/link";
+import { Transition } from "@mantine/core";
 
 
 const Menu2 = () => {
@@ -71,17 +72,27 @@ function MobileMenu2() {
     setIsMenuOpen(!isMenuOpen);
   };
   return (
-    <div className="relative">
+    <div ref={ref} className="relative">
       <HiOutlineMenuAlt2
         onClick={handleMenuClick}
         size={32}
         className="cursor-pointer"
       />
-      {isMenuOpen && (
-        <div ref={ref} className=" transition-all duration-[.1s] ease-in">
-          <Menu2 />
-        </div>
-      )}
+      <Transition
+        mounted={isMenuOpen}
+        transition="scale-y"
+        duration={400}
+        timingFunction="ease"
+      >
+        {(styles) => (
+          <div
+            style={styles}
+            className=" transition-all duration-[.1s] ease-in"
+          >
+            <Menu2 />
+          </div>
+        )}
+      </Transition>
     </div>
   );
 }

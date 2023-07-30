@@ -29,8 +29,8 @@ const Header = ({
 }: HeaderProps) => {
   return (
     <header className="items-center flex justify-center">
-      <div className="w-[95%] max-w-[1840px] h-[100px] flex items-center justify-center lg:justify-between relative">
-        <div className="absolute left-3 lg:hidden">
+      <div className="w-[95%] max-w-[1840px] h-[100px] flex items-center justify-start lg:justify-between relative">
+        <div className=" left-3 lg:hidden z-10">
           <MobileMenu
             hero={hero}
             benefits={benefits}
@@ -44,7 +44,7 @@ const Header = ({
           <Image
             width={60}
             height={60}
-            className="w-[60px]"
+            className="w-[60px] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 lg:relative lg:transform-none lg:left-0"
             src="/images/afa-note-logo.png"
             alt="Logo"
           />
