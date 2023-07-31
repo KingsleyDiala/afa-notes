@@ -24,7 +24,7 @@ const Menu = () => {
   const pathname = usePathname();
 
   return (
-    <nav className="w-[260px] h-fit bg-primary drop-shadow-2xl flex flex-col px-[20px] py-[40px] items-start justify-center rounded-tr-2xl rounded-bl-2xl rounded-br-2xl z-[5] absolute sm:right-0">
+    <nav className="w-[260px] h-[500px] bg-primary drop-shadow-2xl flex flex-col px-[20px] py-[40px] items-start justify-center rounded-tr-2xl rounded-bl-2xl rounded-br-2xl z-[5] absolute sm:right-0">
       <div className="flex flex-col items-start justify-between h-full gap-y-20">
         <div className="flex flex-col justify-center items-center gap-y-14 ">
           <Link href={"/dashboard/billings"}>
