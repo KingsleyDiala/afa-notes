@@ -30,9 +30,11 @@ const AppShell: React.FC<AppShellProps> = ({children}) => {
           </Navbar>
         }
         header={
-          <Header height={100}>
+          <Header fixed height={100}>
+            <div className='z-20'>
+              <MobileTopbar />
+            </div>
             <Topbar />
-            <MobileTopbar />
           </Header>
         }
         styles={(theme) => ({

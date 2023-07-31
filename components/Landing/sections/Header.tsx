@@ -22,7 +22,7 @@ interface HeaderProps {
 const Header = ({
   hero,
   benefits,
-  solutions,
+  solutions, 
   downloads,
   pricing,
   testimonials,
