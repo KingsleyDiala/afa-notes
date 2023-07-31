@@ -16,7 +16,6 @@ interface AppShellProps {
 const AppShell: React.FC<AppShellProps> = ({children}) => {
   return (
     <div>
-      <MediaQuery smallerThan="sm" styles={{ display: "none" }}>
         <Shell
           navbarOffsetBreakpoint={"sm"}
           navbar={
@@ -32,9 +31,7 @@ const AppShell: React.FC<AppShellProps> = ({children}) => {
           }
           header={
             <Header fixed height={100}>
-              <div className="z-20">
-                <MobileTopbar />
-              </div>
+              <MobileTopbar />
               <Topbar />
             </Header>
           }
@@ -49,13 +46,6 @@ const AppShell: React.FC<AppShellProps> = ({children}) => {
         >
           <main className="bg-light md:py-6 md:px-5">{children}</main>
         </Shell>
-      </MediaQuery>
-      <MediaQuery largerThan="sm" styles={{ display: "none" }}>
-        <>
-          <MobileTopbar />
-          <main className="bg-light py-6 px-5">{children}</main>
-        </>
-      </MediaQuery>
     </div>
   );
 }

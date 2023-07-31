@@ -109,7 +109,7 @@ const MobileHeader = () => {
           >
             {(styles) => (
               <div
-                className=" transition-all duration-[.1s] ease-in"
+                className=" transition-all duration-[.1s] ease-in rounded-tr-2xl rounded-bl-2xl rounded-br-2xl drop-shadow-2xl"
                 style={styles}
               >
                 <Menu />
