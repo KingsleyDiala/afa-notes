@@ -3,6 +3,8 @@ import '../public/styles/globals.css'
 import "../public/fonts/inter/inter.css";
 import type { Metadata } from 'next';
 import { MantineProvider } from '@mantine/core';
+import { Provider } from 'react-redux';
+import store from '@/redux/store';
 
 
 const metadata: Metadata = {
@@ -18,16 +20,13 @@ export default function RootLayout({
   
 
   return (
-    <MantineProvider
-        withGlobalStyles
-        withNormalizeCSS
-      >
+    <Provider store={store}>
+      <MantineProvider withGlobalStyles withNormalizeCSS>
         <html lang="en">
-        <body>
-          {children}
-        </body>
-      </html>
+          <body>{children}</body>
+        </html>
       </MantineProvider>
+    </Provider>
   );
 };
 
