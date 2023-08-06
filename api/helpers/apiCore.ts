@@ -173,7 +173,7 @@ class ApiCore {
   }
 
   // Checks if user is Authenticated
-  isUserAuthenticate = () => {
+  isUserAuthenticated = () => {
     const user = this.getLoggedInUser();
     if (!user) return false;
     const decoded:any = jwtDecode(user.token);

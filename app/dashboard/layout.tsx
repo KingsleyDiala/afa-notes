@@ -1,6 +1,10 @@
 "use client";
 import type { Metadata } from "next";
 
+// Authentication
+import { AuthProvider } from "@/auth/AuthContext";
+import PrivateRoutes from "@/auth/PrivateRoutes";
+
 // Components
 import AppShell from "@/components/Dashboard/layouts/AppShell";
 
@@ -15,10 +19,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body>
-        <AppShell>{children}</AppShell>
-      </body>
-    </html>
+    <PrivateRoutes>
+      <html lang="en">
+        <body>
+          <AppShell>{children}</AppShell>
+        </body>
+      </html>
+    </PrivateRoutes>
   );
 }
