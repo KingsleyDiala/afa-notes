@@ -46,7 +46,8 @@ function Login() {
           You can also{' '}
           <Link href={"#"}>
             <span className="underline">Continue with SMAL SSO</span>
-          </Link>
+          </Link> {' '}
+          or <Link className="underline" href={'/signup'}>Signup</Link>
         </p>
         <div className="mt-[30px] flex flex-col xs:flex-wrap xs:justify-center xs:flex-row gap-y-3 xs:gap-x-5 sm:justify-start">
           <Link href={"#"}>

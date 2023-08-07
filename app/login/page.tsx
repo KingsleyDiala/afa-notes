@@ -1,9 +1,11 @@
 'use client'
 import React from "react";
+import { ApiCore } from "@/api/helpers/apiCore";
 
 // Components
 import Image from "next/image";
 import { Login as LoginForm } from "@/components/Landing/forms";
+import { redirect } from "next/navigation";
 
 import Link from "next/link";
 
@@ -11,7 +13,15 @@ import Link from "next/link";
 import logo from "../../public/images/afa-note-logo.png";
 import { BiLogIn } from "react-icons/bi";
 
+// Instantiate ApiCore
+const api = new ApiCore();
+
 const Login = () => {
+  // Redirect to dashboard if user is logged in
+  if (api.isUserAuthenticated() === true) {
+    return redirect('/dashboard');
+  };
+
   return (
     <section className="bg-accent w-full min-h-[100vh] flex items-center justify-center">
       <div className="w-full h-full min-h-[100vh] bg-primary rounded-tr-[400px] relative flex flex-col justify-start items-center pb-[40px] xs:rounded-tr-[350px] sm:rounded-tr-[400px] md:rounded-tr-[500px] lg:rounded-tr-[600px] lg:pb-0">

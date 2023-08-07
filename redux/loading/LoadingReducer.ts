@@ -1,24 +1,32 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 // Types
-export interface initialStateType {
+interface initialStateType {
   loading: boolean;
+  location: string;
 };
 
-type payloadType = boolean;
+type loadingType = boolean;
+type locationType = string;
 
-const initialState: initialStateType = { loading: false };
+const initialState: initialStateType = { loading: false, location: '' };
 
 const loadingState = createSlice({
-  name: 'Loading',
+  name: 'Loading & Location',
   initialState,
   reducers: {
-    setLoading: (state, action: PayloadAction<payloadType>) => {
+    // Set loadig to true or false
+    setLoading: (state, action: PayloadAction<loadingType>) => {
       state.loading = action.payload
-    }
+    },
+    
+    // Set Location
+    setLocation: (state, action: PayloadAction<locationType>) => {
+      state.location = action.payload
+    },
   }
 });
 
 
-export const { setLoading } = loadingState.actions;
+export const { setLoading, setLocation } = loadingState.actions;
 export default loadingState.reducer;

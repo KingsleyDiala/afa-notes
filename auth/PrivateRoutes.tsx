@@ -1,7 +1,8 @@
 import React from "react";
 import { ApiCore } from "@/api/helpers/apiCore";
 import { usePathname, redirect } from "next/navigation";
-import { useUser } from "@/helpers/hooks";
+import { useUser, useRedux } from "@/helpers/hooks";
+import { setLocation } from "@/redux/loading/LoadingReducer";
 
 // Instantiate ApiCore
 const api = new ApiCore();
@@ -13,9 +14,12 @@ interface PrivateRouteProps {
 
 const PrivateRoutes = ({ children }: PrivateRouteProps) => {
   const [loggedInUser] = useUser();
-  
+  const { dispatch, selector} = useRedux();
+
+
   if (api.isUserAuthenticated() === false) {
-    return redirect('/login');
+    dispatch(setLocation(usePathname()));
+    redirect('/login');
   }
 
   // Check if user is has permitted Role

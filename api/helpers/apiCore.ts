@@ -10,6 +10,7 @@ axios.defaults.baseURL = config.api_url;
 const AUTH_SESSION_KEY = config.auth_session_key
 
 
+// initailize hooks;
 
 // Capturing errors
 axios.interceptors.response.use((response) => {
@@ -50,7 +51,7 @@ const setAuthorization = (token: string | null) => {
 
 // Get user with session key
 export const getUserFromCookie = () => {
-  const user = sessionStorage.getItem(AUTH_SESSION_KEY);
+  const user = typeof window != 'undefined' ? sessionStorage.getItem(AUTH_SESSION_KEY) : null;
   return user ? (typeof user == 'object' ? user : JSON.parse(user)) : null;
 };
 
@@ -151,16 +152,16 @@ class ApiCore {
 
   // Set Logged in user
   setLoggedInUser = (session: string) => {
-    if (session) {
+    if (session && typeof window != 'undefined') {
       sessionStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(session));
     } else {
-      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      typeof window != 'undefined' && sessionStorage.removeItem(AUTH_SESSION_KEY);
     }
   };
 
   // Update/Modify user in session
   setUserInSession = (modifiedUser:any) => {
-    const userInfo = sessionStorage.getItem(AUTH_SESSION_KEY);
+    const userInfo = typeof window != 'undefined'? sessionStorage.getItem(AUTH_SESSION_KEY) :null ;
     if (userInfo) {
       const { user, token } = JSON.parse(userInfo);
       return this.setLoggedInUser({ token, ...user, ...modifiedUser });
