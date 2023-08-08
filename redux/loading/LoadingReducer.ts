@@ -11,11 +11,11 @@ type locationType = string;
 
 const initialState: initialStateType = { loading: false, location: '' };
 
-const loadingState = createSlice({
+const loadingState: any = createSlice({
   name: 'Loading & Location',
   initialState,
   reducers: {
-    // Set loadig to true or false
+    // Set loading to true or false
     setLoading: (state, action: PayloadAction<loadingType>) => {
       state.loading = action.payload
     },

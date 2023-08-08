@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react';
+import { signOut, } from 'next-auth/react';
 
 // Hooks
 import { usePathname } from 'next/navigation';
@@ -16,6 +17,10 @@ import { AiOutlineUsergroupAdd, AiOutlineArrowRight } from "react-icons/ai";
 
 const Sidebar = () => {
   const pathname = usePathname();
+
+  const handleSignout = async () => {
+    await signOut({ redirect: true });
+  }
   
   return (
     <div className=" bg-primary h-full px-5 py-10">
@@ -73,7 +78,7 @@ const Sidebar = () => {
             </div>
           </Link>
         </div>
-        <div className="flex items-center gap-x-2 text-accent cursor-pointer font-[600]">
+        <div onClick={handleSignout} className="flex items-center gap-x-2 text-accent cursor-pointer font-[600]">
           <p>Sign Out</p>
           <AiOutlineArrowRight size={21} />
         </div>

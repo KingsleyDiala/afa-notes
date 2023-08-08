@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { MantineProvider } from '@mantine/core';
 import { Provider } from 'react-redux';
 import store from '@/redux/store';
+import { SessionProvider } from 'next-auth/react';
 
 
 const metadata: Metadata = {
@@ -20,13 +21,15 @@ export default function RootLayout({
   
 
   return (
-    <Provider store={store}>
-      <MantineProvider withGlobalStyles withNormalizeCSS>
-        <html lang="en">
-          <body>{children}</body>
-        </html>
-      </MantineProvider>
-    </Provider>
+    <SessionProvider>
+      <Provider store={store}>
+        <MantineProvider withGlobalStyles withNormalizeCSS>
+          <html lang="en">
+            <body>{children}</body>
+          </html>
+        </MantineProvider>
+      </Provider>
+    </SessionProvider>
   );
 };
 

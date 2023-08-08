@@ -1,19 +1,23 @@
+// Auth
+import { signIn } from 'next-auth/react';
+import { useSearchParams } from 'next/navigation'
+
 // Hooks
 import { useForm } from "@mantine/form";
 
 // Icons
 import { LiaEnvelopeSolid } from "react-icons/lia";
-import { TextInput, Box, Button } from "@mantine/core";
+import { TextInput, Box } from "@mantine/core";
 
 // Components
 import Link from "next/link";
-import { ButtonWithIcon } from "../ buttons";
 
 // Icons
 import { FcGoogle } from 'react-icons/fc';
 import { BiLogoMicrosoft } from "react-icons/bi";
 
 function Login() {
+  const searchParams = useSearchParams();
   const form = useForm({
     initialValues: { email: "" },
 
@@ -23,9 +27,22 @@ function Login() {
     },
   });
 
+  const callbackUrl = searchParams.get("callbackUrl");
+  
+  const handleLogin = async (values: any) => {
+    const result = await signIn('credentials', { callbackUrl: `${callbackUrl}`, redirect: false, email: values.email, password: 'welcome' });
+
+    if (result?.error) {
+      return form.setFieldError('email', 'Invalid Credentials');
+    };
+    if (result?.ok) {
+      window.location.replace(`${callbackUrl}`);
+    };
+  };
+
   return (
     <Box>
-      <form onSubmit={form.onSubmit(console.log)}>
+      <form onSubmit={form.onSubmit((values) => handleLogin(values))}>
         <TextInput
           size="xl"
           icon={<LiaEnvelopeSolid size={23} className="text-accent" />}
@@ -43,11 +60,10 @@ function Login() {
           </button>
         </div>
         <p className="mt-5 text-[15px] lg:mt-7">
-          You can also{' '}
-          <Link href={"#"}>
-            <span className="underline">Continue with SMAL SSO</span>
-          </Link> {' '}
-          or <Link className="underline" href={'/signup'}>Signup</Link>
+          You can also{" "}
+          <Link href={"/signup"}>
+            <span className="underline">set up an account</span>
+          </Link>
         </p>
         <div className="mt-[30px] flex flex-col xs:flex-wrap xs:justify-center xs:flex-row gap-y-3 xs:gap-x-5 sm:justify-start">
           <Link href={"#"}>
@@ -61,16 +77,19 @@ function Login() {
 
           <Link href={"#"}>
             <button className="w-full px-[10px] xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]">
-              <BiLogoMicrosoft size={18} className="md:transform md:scale-[1.2]"/>
+              <BiLogoMicrosoft
+                size={18}
+                className="md:transform md:scale-[1.2]"
+              />
               <p className="text-[12px] text-textBody sm:text-[13px]">
-                Continue with Google
+                Continue with Microsoft
               </p>
             </button>
           </Link>
         </div>
         <p className="mt-[30px] text-textBody text-[14px] sm:mt-[50px] lg:text-[20px]">
           By clicking “Continue with Email” above, you acknowledge that you have
-          read and understood, and agree to {' '}
+          read and understood, and agree to{" "}
           <span className="underline">AFAnotes Terms & Conditions</span> and
           Privacy Policy.
         </p>

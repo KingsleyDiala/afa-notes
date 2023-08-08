@@ -3,14 +3,17 @@ import React from 'react';
 import { Signup as SignupSection } from '@/components/Landing/sections';
 import { ApiCore } from '@/api/helpers/apiCore';
 import { redirect } from 'next/navigation';
+import { useSession } from 'next-auth/react';
 
 const Signup = () => {
+  const session = useSession();
   // Instantiate Api
   const api = new ApiCore();
 
-  if (api.isUserAuthenticated() === true) {
-    return redirect('/dashboard')
+  if (session.status = 'authenticated') {
+    return redirect('/dashboard');
   }
+
   return (
     <main>
       <SignupSection />

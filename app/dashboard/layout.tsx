@@ -19,10 +19,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <PrivateRoutes>
-      <body>
+      <>
         <AppShell>{children}</AppShell>
-      </body>
-    </PrivateRoutes>
+      </>
   );
 };

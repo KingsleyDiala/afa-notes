@@ -7,6 +7,9 @@ import Image from "next/image";
 import { Login as LoginForm } from "@/components/Landing/forms";
 import { redirect } from "next/navigation";
 
+// Hooks
+import { useSession } from "next-auth/react";
+
 import Link from "next/link";
 
 // Assets
@@ -17,8 +20,9 @@ import { BiLogIn } from "react-icons/bi";
 const api = new ApiCore();
 
 const Login = () => {
+  const session = useSession();
   // Redirect to dashboard if user is logged in
-  if (api.isUserAuthenticated() === true) {
+  if (session.status === 'authenticated') {
     return redirect('/dashboard');
   };
 
