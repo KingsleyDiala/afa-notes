@@ -20,11 +20,9 @@ export default function RootLayout({
 }) {
   return (
     <PrivateRoutes>
-      <html lang="en">
-        <body>
-          <AppShell>{children}</AppShell>
-        </body>
-      </html>
+      <body>
+        <AppShell>{children}</AppShell>
+      </body>
     </PrivateRoutes>
   );
-}
+};

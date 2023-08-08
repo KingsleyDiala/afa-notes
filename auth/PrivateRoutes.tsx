@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { ApiCore } from "@/api/helpers/apiCore";
 import { usePathname, redirect } from "next/navigation";
 import { useUser, useRedux } from "@/helpers/hooks";
@@ -10,12 +10,12 @@ const api = new ApiCore();
 // Types
 interface PrivateRouteProps {
   children: React.ReactNode;
-}
+};
 
 const PrivateRoutes = ({ children }: PrivateRouteProps) => {
   const [loggedInUser] = useUser();
   const { dispatch, selector} = useRedux();
-
+  
 
   if (api.isUserAuthenticated() === false) {
     dispatch(setLocation(usePathname()));
@@ -27,7 +27,7 @@ const PrivateRoutes = ({ children }: PrivateRouteProps) => {
   //   return redirect('/');
   // };
 
-  return <div>{children}</div>;
+  return <>{children}</>;
 };
 
 export default PrivateRoutes;

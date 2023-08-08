@@ -160,13 +160,13 @@ class ApiCore {
   };
 
   // Update/Modify user in session
-  setUserInSession = (modifiedUser:any) => {
-    const userInfo = typeof window != 'undefined'? sessionStorage.getItem(AUTH_SESSION_KEY) :null ;
+  setUserInSession = (modifiedUser: any) => {
+    const userInfo = typeof window != 'undefined' ? sessionStorage.getItem(AUTH_SESSION_KEY) : null;
     if (userInfo) {
       const { user, token } = JSON.parse(userInfo);
       return this.setLoggedInUser({ token, ...user, ...modifiedUser });
     }
-  }
+  };
 
   // Get logged in user
   getLoggedInUser = () => {

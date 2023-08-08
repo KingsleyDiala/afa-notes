@@ -13,7 +13,7 @@ function logout() {
   return api.create(`${baseUrl}`, {});
 }
 
-function signup(params: { email: string}) {
+function signup(params: {email: string}) {
   const baseUrl = "/register/";
   return api.create(`${baseUrl}`, params);
 }
