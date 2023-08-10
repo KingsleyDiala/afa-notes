@@ -1,6 +1,7 @@
 // Auth
 import { signIn } from 'next-auth/react';
 import { useSearchParams } from 'next/navigation'
+import { usePathname } from 'next/navigation';
 
 // Hooks
 import { useForm } from "@mantine/form";
@@ -27,17 +28,35 @@ function Login() {
     },
   });
 
-  const callbackUrl = searchParams.get("callbackUrl");
-  
-  const handleLogin = async (values: any) => {
-    const result = await signIn('credentials', { callbackUrl: `${callbackUrl}`, redirect: false, email: values.email, password: 'welcome' });
+  const callbackUrl: string | undefined | null = searchParams.get("callbackUrl");
+  const pathname = usePathname();
 
-    if (result?.error) {
-      return form.setFieldError('email', 'Invalid Credentials');
-    };
-    if (result?.ok) {
-      window.location.replace(`${callbackUrl}`);
-    };
+  const handleLogin = async (values: any) => {
+    try {
+      const response = await signIn("credentials", {
+        redirect: false,
+        email: values.email,
+        password: "welcome",
+      });
+
+      if (response?.error) {
+        return form.setFieldError("email", "Invalid Credentials");
+      }
+
+      if (callbackUrl) {
+        const callbackUrlPathname = new URL(callbackUrl).pathname;
+        if (response?.ok && pathname !== callbackUrlPathname) {
+          window.location.replace(`${callbackUrl}`);
+        } else {
+          window.location.replace("/dashboard");
+        }
+      } else {
+        window.location.replace("/dashboard"); // Redirect to default location if callbackUrl is null
+      }
+    } catch (error) {
+      console.error("Error during sign-in:", error);
+      // Handle the error as needed, e.g., display an error message to the user.
+    }
   };
 
   return (
