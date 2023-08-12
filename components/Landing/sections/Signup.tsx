@@ -1,5 +1,6 @@
 // Hooks
 import React, { useState } from 'react';
+import { useRedux } from '@/helpers/hooks';
 
 
 // Components
@@ -14,11 +15,10 @@ import { BiSolidEnvelope } from 'react-icons/bi';
 import { SiGnuprivacyguard } from 'react-icons/si';
 import { BsBuildingsFill } from 'react-icons/bs';
 import { FaUserCircle } from 'react-icons/fa';
-import { AiOutlineUser } from 'react-icons/ai';
 
 const Signup = () => {
-  const [progress, setProgress] = useState<number>(0);
-
+  const { selector, dispatch } = useRedux()
+  const progress: number = selector((state) => state.App.SignUpProgress.progress);
 
   return (
     <section className="bg-accent w-full min-h-[100vh] flex items-center justify-center">
@@ -181,9 +181,9 @@ const Signup = () => {
             </div>
             {/* SIGN UP FORM */}
             <div className=" mb-[20px] lg:mb-0 xs:mt-[50px] sm:w-[90%] sm:mt-[20px] md:w-[60%] max-w-[600px] sm:flex sm:items-center ">
-              <SignupFrom progress={progress} />
+              <SignupFrom />
             </div>
-            <button
+            {/* <button
               className="cursor-pointer px-5 py-4 bg-accent-light rounded-lg"
               onClick={() => setProgress(progress + 1)}
             >
@@ -195,7 +195,7 @@ const Signup = () => {
               onClick={() => setProgress(progress - 1)}
             >
               Decrement
-            </button>
+            </button> */}
           </div>
         </div>
         <div

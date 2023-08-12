@@ -1,4 +1,5 @@
-import {  LoadingOverlay } from "@mantine/core";
+import { LoadingOverlay } from "@mantine/core";
+import { Transition } from "@mantine/core";
 
 const customLoader = (
   <svg
@@ -32,7 +33,20 @@ interface OverlayProps {
 }
 
 const ComponentOverlay = ({ visible }:OverlayProps) => {
-  return (<LoadingOverlay loader={customLoader} visible={visible? true : false} />);
+  return (
+    <Transition
+          timingFunction="ease-in"
+          mounted={visible}
+          transition={"fade"}
+          duration={100}
+          exitDuration={100}
+        >
+      {(styles) => (
+        <div style={styles}>
+          <LoadingOverlay loader={customLoader} visible={true} />
+        </div>)}
+      </Transition>
+    );
 };
 
 export default ComponentOverlay;

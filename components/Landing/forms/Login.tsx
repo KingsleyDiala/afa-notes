@@ -4,21 +4,33 @@ import { useSearchParams } from 'next/navigation'
 import { usePathname } from 'next/navigation';
 
 // Hooks
-import { useForm } from "@mantine/form";
+import { hasLength, useForm } from "@mantine/form";
+import { useRedux } from '@/helpers/hooks';
 
 // Icons
 import { LiaEnvelopeSolid } from "react-icons/lia";
-import { TextInput, Box } from "@mantine/core";
 
 // Components
 import Link from "next/link";
+import { ComponentOverlay } from '../overlays';
+import { TextInput, Box, PinInput, Group } from "@mantine/core";
+import Transition from '@/components/Dashboard/animations/Transition';
 
 // Icons
 import { FcGoogle } from 'react-icons/fc';
 import { BiLogoMicrosoft } from "react-icons/bi";
 
+// Helpers
+import { setLoading } from '@/redux/loading/LoadingReducer';
+import { ApiCore } from '@/api/helpers/apiCore';
+import { useState } from 'react';
+
 function Login() {
+  const api = new ApiCore();
   const searchParams = useSearchParams();
+  const [progress, setProgress] = useState<number>(1);
+  const [userData, setUserData] = useState<any>({});
+
   const form = useForm({
     initialValues: { email: "" },
 
@@ -28,92 +40,209 @@ function Login() {
     },
   });
 
-  const callbackUrl: string | undefined | null = searchParams.get("callbackUrl");
+  const stepTwo = useForm({
+    initialValues: { otpCode: "", token: userData?.token },
+    // functions will be used to validate values at corresponding key
+    validate: {
+      otpCode: hasLength(6, "Must have 6 digits"),
+    },
+  });
+
+  const callbackUrl: string | undefined | null =
+    searchParams.get("callbackUrl");
   const pathname = usePathname();
+  const { dispatch, selector } = useRedux();
+  const loading: boolean = selector((state) => state.App.loadingState.loading);
 
-  const handleLogin = async (values: any) => {
-    try {
-      const response = await signIn("credentials", {
-        redirect: false,
-        email: values.email,
-        password: "welcome",
-      });
 
-      if (response?.error) {
-        return form.setFieldError("email", "Invalid Credentials");
-      }
-
-      if (callbackUrl) {
-        const callbackUrlPathname = new URL(callbackUrl).pathname;
-        if (response?.ok && pathname !== callbackUrlPathname) {
-          window.location.replace(`${callbackUrl}`);
-        } else {
-          window.location.replace("/dashboard");
+  // Handle first form submission then saves email address form step 2
+  const handleFormSubmit1 = (values: any) => {
+    dispatch(setLoading(true));
+    setTimeout(async () => {
+      try {
+        const response: any = await api.create('/auth/login', values);
+        console.log(response);
+        
+        // if response is 200 store the response to user state and move to step 2
+        if (response?.status === 200) {
+          // store the data in user Data state
+          setUserData((prev: any) => ({ ...prev, ...response.data }));
+          console.log(userData);
+          setProgress(progress => progress + 1);
         }
-      } else {
-        window.location.replace("/dashboard"); // Redirect to default location if callbackUrl is null
+        // if error 500 then email needs verification
+        // Move to step 2
+        else if (response?.response?.status === 500) {
+          setProgress((progress) => progress + 1);
+        }
+          // If error 400, user not found
+        else if (response?.response?.status === 400) {
+          form.setFieldError("email", `Account hasn't yet been verified! Check email.`);
+        };
+
+        dispatch(setLoading(false));
+
+      } catch (error) {
+        dispatch(setLoading(false));
+        console.error("Error during sign-in:", error);
+        // Handle the error as needed, e.g., display an error message to the user.
       }
-    } catch (error) {
-      console.error("Error during sign-in:", error);
-      // Handle the error as needed, e.g., display an error message to the user.
-    }
+    }, 1000);
+  };
+
+  // Handle second form submission then sends email from step one
+  // to server with given otp code from step two.
+  const handleFormSubmit2 = (values: any) => {
+    dispatch(setLoading(true));
+    setTimeout(async () => {
+      try {
+        const response = await signIn("credentials", {
+          redirect: false,
+          email: values.email,
+          password: "welcome",
+        });
+
+        if (response?.error) {
+          return (
+            form.setFieldError("email", "Invalid Credentials"),
+            dispatch(setLoading(false))
+          );
+        }
+
+        if (callbackUrl) {
+          const callbackUrlPathname = new URL(callbackUrl).pathname;
+          if (response?.ok && pathname !== callbackUrlPathname) {
+            window.location.replace(`${callbackUrl}`);
+            dispatch(setLoading(false));
+          } else {
+            window.location.replace("/dashboard");
+            dispatch(setLoading(false));
+          }
+        } else {
+          window.location.replace("/dashboard"); // Redirect to default location if callbackUrl is null
+          dispatch(setLoading(false));
+        }
+      } catch (error) {
+        dispatch(setLoading(false));
+        console.error("Error during sign-in:", error);
+        // Handle the error as needed, e.g., display an error message to the user.
+      }
+    }, 1000);
   };
 
   return (
-    <Box>
-      <form onSubmit={form.onSubmit((values) => handleLogin(values))}>
-        <TextInput
-          size="xl"
-          icon={<LiaEnvelopeSolid size={23} className="text-accent" />}
-          mt="sm"
-          placeholder="Email Address"
-          {...form.getInputProps("email")}
-          className="active:outline-accent"
-        />
-        <div className="flex justify-start items-center">
-          <button
-            className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent mt-[30px] md:hover:text-accent md:hover:bg-primary transition-all duration-[.2s] ease-in"
-            type="submit"
-          >
-            Continue with email
-          </button>
-        </div>
-        <p className="mt-5 text-[15px] lg:mt-7">
-          You can also{" "}
-          <Link href={"/signup"}>
-            <span className="underline">set up an account</span>
-          </Link>
-        </p>
-        <div className="mt-[30px] flex flex-col xs:flex-wrap xs:justify-center xs:flex-row gap-y-3 xs:gap-x-5 sm:justify-start">
-          <Link href={"#"}>
-            <button className="w-full xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]">
-              <FcGoogle size={18} className="md:transform md:scale-[1.2]" />
-              <p className="text-[12px] text-textBody sm:text-[13px]">
-                Continue with Google
-              </p>
-            </button>
-          </Link>
+    <>
+      <Transition
+        mounted={progress === 1}
+        entryTransition={"fade"}
+        duration={500}
+        exitDuration={300}
+      >
+        <Box className="relative">
+          <ComponentOverlay visible={loading} />
+          <form onSubmit={form.onSubmit((values) => handleFormSubmit1(values))}>
+            <TextInput
+              size="xl"
+              icon={<LiaEnvelopeSolid size={23} className="text-accent" />}
+              mt="sm"
+              placeholder="Email Address"
+              {...form.getInputProps("email")}
+              className="active:outline-accent"
+            />
+            <div className="flex justify-start items-center">
+              <button
+                className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent mt-[30px] md:hover:text-accent md:hover:bg-primary transition-all duration-[.2s] ease-in"
+                type="submit"
+              >
+                Continue with email
+              </button>
+            </div>
+            <p className="mt-5 text-[15px] lg:mt-7">
+              You can also{" "}
+              <Link href={"/signup"}>
+                <span className="underline">set up an account</span>
+              </Link>
+            </p>
+            <div className="mt-[30px] flex flex-col xs:flex-wrap xs:justify-center xs:flex-row gap-y-3 xs:gap-x-5 sm:justify-start">
+              <Link href={"#"}>
+                <button className="w-full xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]">
+                  <FcGoogle size={18} className="md:transform md:scale-[1.2]" />
+                  <p className="text-[12px] text-textBody sm:text-[13px]">
+                    Continue with Google
+                  </p>
+                </button>
+              </Link>
 
-          <Link href={"#"}>
-            <button className="w-full px-[10px] xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]">
-              <BiLogoMicrosoft
-                size={18}
-                className="md:transform md:scale-[1.2]"
+              <Link href={"#"}>
+                <button className="w-full px-[10px] xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]">
+                  <BiLogoMicrosoft
+                    size={18}
+                    className="md:transform md:scale-[1.2]"
+                  />
+                  <p className="text-[12px] text-textBody sm:text-[13px]">
+                    Continue with Microsoft
+                  </p>
+                </button>
+              </Link>
+            </div>
+            <p className="mt-[30px] text-textBody text-[14px] sm:mt-[50px] lg:text-[20px]">
+              By clicking “Continue with Email” above, you acknowledge that you
+              have read and understood, and agree to{" "}
+              <span className="underline">AFAnotes Terms & Conditions</span> and
+              Privacy Policy.
+            </p>
+          </form>
+        </Box>
+      </Transition>
+
+      {/* STEP 2 */}
+      <Transition
+        mounted={progress === 2}
+        entryTransition={"slide-right"}
+        duration={300}
+        exitDuration={300}
+      >
+        <form
+          className="relative"
+          onSubmit={stepTwo.onSubmit((values) => handleFormSubmit2(values))}
+        >
+          <ComponentOverlay visible={loading} />
+
+          <div className='w-full'>
+            <h4 className="text-[23px] font-[700] mt-5 md:text-[37px] lg:text-[43px]">
+              Check your email for a code
+            </h4>
+            <p className="text-[16px] mt-3 md:text-[24px] lg:text-[26px] lg:w-full">
+              We’ve sent a 6-digit code to testme@gmail.com. The code expires
+              shortly, so please enter it soon.
+            </p>
+          </div>
+
+          <div className="h-[250px] flex justify-center sm:items-center flex-col sm:w-full">
+            <Group position="center">
+              <PinInput
+                type={"number"}
+                length={6}
+                size="lg"
+                oneTimeCode
+                aria-label="One time code"
+                spacing={"xs"}
+                className=""
+                {...stepTwo.getInputProps("otpCode")}
               />
-              <p className="text-[12px] text-textBody sm:text-[13px]">
-                Continue with Microsoft
-              </p>
-            </button>
-          </Link>
-        </div>
-        <p className="mt-[30px] text-textBody text-[14px] sm:mt-[50px] lg:text-[20px]">
-          By clicking “Continue with Email” above, you acknowledge that you have
-          read and understood, and agree to{" "}
-          <span className="underline">AFAnotes Terms & Conditions</span> and
-          Privacy Policy.
-        </p>
-      </form>
-    </Box>
+            </Group>
+            <div className="flex justify-start items-center w-full">
+              <button
+                className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent mt-[30px] md:hover:text-accent md:hover:bg-primary transition-all duration-[.2s] ease-in sm:w-full"
+                type="submit"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        </form>
+      </Transition>
+    </>
   );
 }
 

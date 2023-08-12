@@ -21,5 +21,5 @@ const userState = createSlice({
   }
 });
 
-export default userState;
+export default userState.reducer;
 export const { setUser } = userState.actions;

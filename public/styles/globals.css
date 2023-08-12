@@ -57,3 +57,7 @@ body {
   border-radius: 20px;
   margin: 15px 7px;
 }
+
+.mantine-Notification-closeButton {
+  display: none;
+}

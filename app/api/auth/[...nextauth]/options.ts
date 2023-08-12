@@ -2,6 +2,9 @@ import GithubProvider from 'next-auth/providers/github';
 import Credentials from 'next-auth/providers/credentials';
 import { NextAuthOptions } from 'next-auth';
 import config from '@/config';
+import { ApiCore } from '@/api/helpers/apiCore';
+
+const api = new ApiCore();
 
 
 interface User {
@@ -35,6 +38,8 @@ const options: NextAuthOptions = {
           email: "donbuski2@gmail.com",
           password: "welcome",
         };
+
+        const userDB = await api.create('/auth/login', credentials)
 
         if (
           credentials?.email === user.email &&

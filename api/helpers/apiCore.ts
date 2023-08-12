@@ -3,14 +3,12 @@ import config from '@/config';
 import jwtDecode from 'jwt-decode';
 
 // Content types
-axios.defaults.headers.post["Content-Type"] = "application/json";
+axios.defaults.headers.post["Content-Type"] = "application/x-www-form-urlencoded";
 axios.defaults.baseURL = config.api_url;
 
 // Confidential
 const AUTH_SESSION_KEY = config.auth_session_key
 
-
-// initailize hooks;
 
 // Capturing errors
 axios.interceptors.response.use((response) => {
@@ -18,27 +16,34 @@ axios.interceptors.response.use((response) => {
 }, (error) => {
   let message: string;
   // Any response outside of 2xx causes this code to render
-  if (error && error.response && error.response.status === 404) {
-    window.location.href = '/not-found';
-  } else if (error && error.response && error.response.status === 403) {
-    window.location.href = '/access-denied';
-  } else {
-    switch (error.response) {
-      case 401:
-        message = 'Invalid credentials';
-      case 403:
-        message = 'Access forbidden';
-      case 404:
-        message = 'Sorry, the data you are looking for cannot be found.';
-        break;
-      default: {
-        message = error && error.response.data ? error.response.data['message'] : error.message
-          || error
+  if (error && error.response) {
+      switch (error.response.status) {
+        case 401:
+          message = '401: Invalid credentials';
+          break;
+        case 403:
+          message = '403: Access forbidden';
+          break;
+        case 404:
+          message = '404: Sorry, the data you are looking for cannot be found.';
+          break;
+        case 400:
+          message = '400: Bad Request, Try again!';
+          break;
+        default: {
+          message =
+            (error.response.data && error.response.data['message']) ||
+            error.message ||
+            'An error occurred';
+        }
       }
-    }
-    
-    return Promise.reject(message);
-  }
+    } else {
+      // Handle cases where error.response is not defined
+      message = error.message || 'An error occurred';
+  };
+  
+  return error;
+  
 });
 
 
@@ -98,8 +103,13 @@ class ApiCore {
   };
 
   // Post given data to url (Create new resource)
-  create = (url: string, data: any) => {
-    return axios.post(url, data);
+  create = async (url: string, data: any) => {
+    try {
+      const response = await axios.post(url, data);
+      return response
+    } catch (error) {
+      throw error;
+    }
   };
 
   // Updates patch data (Partial Changes)

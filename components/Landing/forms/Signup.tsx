@@ -1,6 +1,7 @@
 // Hooks
 import { hasLength, useForm } from "@mantine/form";
 import { useState } from "react";
+import { useRedux } from "@/helpers/hooks";
 
 // Icons
 import { LiaEnvelopeSolid } from "react-icons/lia";
@@ -10,6 +11,11 @@ import { AiOutlineUser } from "react-icons/ai";
 import { BsGlobe } from 'react-icons/bs';
 import { PiBuildings } from 'react-icons/pi';
 
+// Helper
+import { ApiCore } from "@/api/helpers/apiCore";
+import { setProgress } from "@/redux/progress/progressReducer";
+import { setLoading } from "@/redux/loading/LoadingReducer";
+import { setError } from "@/redux/Notification/NotificationReducer";
 
 // Components
 import {
@@ -20,54 +26,252 @@ import {
   TextInput,
   CopyButton,
 } from "@mantine/core";
+import { ComponentOverlay } from "../overlays";
 
-interface SignupProp {
-  progress: number;
-}
+// Types
 
-function Signup({ progress }:SignupProp) {
-  const emailForm = useForm({
-    initialValues: { email: "", name: "",},
+
+// Instantiate ApiCore
+const api = new ApiCore();
+
+function Signup() {
+
+  // State Values
+  const [user, setUser] = useState<any>({});
+  const { dispatch, selector } = useRedux();
+  const [data, setData] = useState([{ value: "", label: "" }]);
+  const progress: number = selector(
+    (state) => state.App.SignUpProgress.progress
+  );
+  const loading: boolean = selector((state) => state.App.loadingState.loading);
+
+  // Use form hook for form validation
+  const stepOne = useForm({
+    initialValues: { email: "", name: "" },
+
     // functions will be used to validate values at corresponding key
     validate: {
       email: (value) => (/^\S+@\S+$/.test(value) ? null : "Invalid email"),
-      name: (value) =>
-        value.length < 2 ? "Name must have at least 2 letters" : null,
+      name: (value) => {
+        const names = value.split(" ");
+        const validNames = names.every((name) => name.length >= 2);
+        return validNames && names.length > 1 ? null : "Both names must have at least 2 letters";
+      },
     },
   });
 
-  const pinForm = useForm({
-    initialValues: { pin: "", },
+  const stepTwo = useForm({
+    initialValues: { otpCode: "", token: user?.token },
     // functions will be used to validate values at corresponding key
     validate: {
-      pin: hasLength(6, 'Must have 6 digits'),
+      otpCode: hasLength(6, "Must have 6 digits"),
     },
   });
 
-  const companyNameForm = useForm({
-    initialValues: { company_name: "" },
+  const stepThree = useForm({
+    initialValues: { companyName: "", companyDomain: "" },
     // functions will be used to validate values at corresponding key
     validate: {
-      company_name: (value) =>
+      companyName: (value) =>
         value.length < 2 ? "Input must have at least 2 letters" : null,
     },
   });
 
-  const teamMembersForm = useForm({
+  const stepFour = useForm({
     initialValues: { team_members: "" },
     // functions will be used to validate values at corresponding key
     validate: {
-      team_members: (value) => (/^\S+@\S+$/.test(value) ? null : "Invalid email"),
+      team_members: (value) =>
+        /^\S+@\S+$/.test(value) ? null : "Invalid email",
     },
   });
 
-  const [data, setData] = useState([
-    { value: "", label: "" },
-  ]);
+  // Handle submit actions Step 1
+  const handleFormSubmit1 = (values: any) => {
+    dispatch(setLoading(true));
+    setTimeout(async () => {
+      try {
+        const url: string = "/auth/register/client";
+        const response:any = await api.create(url, values);
+
+        // Handle success response
+        if (response?.status === 200) {
+          setUser({ admin: response?.data?.admin, token: response?.data?.token });
+          dispatch(setProgress(progress + 1));
+          console.log(user);
+          console.log(response);
+        } else if (response?.response?.status === 409) {
+          stepOne.setFieldError("email", "User already exists!");
+        } else {
+          dispatch(
+            setError({
+              notify: true,
+              message: "Something went wrong. Contact support.",
+              title: '400 Bad Request',
+            })
+          );
+        }
+        dispatch(setLoading(false));
+      }
+      catch (error: any) {
+        // Handle AxiosError (failed request)
+        if (error.response) {
+          const status = error.response.status;
+          const data = error.response.data;
+
+          console.log(error.response);
+          
+
+          if (status === 409) {
+            stepOne.setFieldError("email", "User already exists!");
+          } else if (status === 400) {
+            console.log(data.error); // Log the specific error message
+            // Handle other error cases as needed
+          } else {
+            console.log(error); // Log unexpected errors
+          }
+        } else {
+          console.log(error); // Log other errors (e.g., network issues)
+        }
+        dispatch(setLoading(false));
+      }
+
+    }, 1000);
+  };
+
+  // Handle submit actions Step 1
+  const handleFormSubmit2 = (values: any) => {
+    
+    dispatch(setLoading(true));
+    setTimeout(async () => {
+      try {
+        const body = {...values, token: user.token}
+        const url: string = "/auth/account/otp/verify";
+        const response: any = await api.create(url, body);
+
+        // Handle success response
+        if (response.status === 200) {
+          setUser((prev: any) => ({ ...prev, ...response.data }));
+          dispatch(setProgress(progress + 1));
+          console.log(user);
+        } else if(response?.response?.status === 422) {
+          // Handle invalid otp code
+          stepTwo.setFieldError('otpCode', 'Invalid Code!')
+          console.log(response);
+        }
+        dispatch(setLoading(false));
+      }
+      catch (error: any) {
+        // Handle AxiosError (failed request)
+        if (error.response) {
+          const status = error.response.status;
+          const data = error.response.data;
+
+          if (status === 409) {
+            stepTwo.setFieldError("otpCode", "Invalid Code!");
+          } else if (status === 400) {
+            console.log(data.error); // Log the specific error message
+            // Handle other error cases as needed
+          } else {
+            console.log(error); // Log unexpected errors
+          }
+        } else {
+          console.log(error); // Log other errors (e.g., network issues)
+        }
+      }
+    }, 1000);
+  };
+
+  // Handle submit step 3
+  const handleFormSubmit3 = async (values: any) => {
+    dispatch(setLoading(true));
+    
+    setTimeout(async () => {
+      try {
+        const url: string = `/auth/register/client/${user?.token}`;
+        const response = await api.update(url, values);
+
+        // Handle success response
+        if (response.status === 200) {
+          setUser((prev: any) => ({ ...prev, ...response.data }));
+        
+          dispatch(setProgress(progress + 1));
+          console.log(user);
+        } else {
+          // Handle other success cases or unexpected responses
+          console.log(response);
+        }
+        dispatch(setLoading(false));
+      }
+      catch (error: any) {
+        // Handle AxiosError (failed request)
+        if (error.response) {
+          const status = error.response.status;
+          const data = error.response.data;
+
+          if (status === 409) {
+            stepOne.setFieldError("email", "User already exists!");
+          } else if (status === 400) {
+            console.log(data.error); // Log the specific error message
+            // Handle other error cases as needed
+          } else {
+            console.log(error); // Log unexpected errors
+          }
+        } else {
+          console.log(error); // Log other errors (e.g., network issues)
+        }
+        dispatch(setLoading(false));
+      }
+    }, 1000);
+  };
+
+  // Handle submit actions Step 1
+  const handleFormSubmit4 = async (values: any) => {
+    dispatch(setLoading(true));
+
+    setTimeout(async () => {
+      try {
+        const url: string = "/auth/register/client/collaborator/?id";
+        const response = await api.create(url, values);
+
+        // Handle success response
+        if (response.status === 200) {
+          setUser((prev: any) => ({ ...prev, ...response.data }));
+          dispatch(setLoading(false));
+          dispatch(setProgress(progress + 1));
+          console.log(user);
+        } else {
+          // Handle other success cases or unexpected responses
+          console.log(response);
+        }
+      } catch (error: any) {
+        // Handle AxiosError (failed request)
+        if (error.response) {
+          const status = error.response.status;
+          const data = error.response.data;
+
+          if (status === 409) {
+            stepOne.setFieldError("email", "User already exists!");
+          } else if (status === 400) {
+            console.log(data.error); // Log the specific error message
+            // Handle other error cases as needed
+          } else {
+            console.log(error); // Log unexpected errors
+          }
+        } else {
+          console.log(error); // Log other errors (e.g., network issues)
+        }
+      }
+    }, 1000);
+  };
 
   return (
     <>
-      <form onSubmit={emailForm.onSubmit(console.log)}>
+      <form
+        className="relative"
+        onSubmit={stepOne.onSubmit((values) => handleFormSubmit1(values))}
+      >
+        <ComponentOverlay visible={loading} />
         <Transition
           timingFunction="ease-in-out"
           mounted={progress === 0}
@@ -83,14 +287,14 @@ function Signup({ progress }:SignupProp) {
                   size="xl"
                   placeholder="Full name"
                   withAsterisk
-                  {...emailForm.getInputProps("name")}
+                  {...stepOne.getInputProps("name")}
                   mb={"xl"}
                 />
                 <TextInput
                   size="xl"
                   icon={<LiaEnvelopeSolid size={23} className="text-accent" />}
                   placeholder="Email"
-                  {...emailForm.getInputProps("email")}
+                  {...stepOne.getInputProps("email")}
                 />
 
                 <div className="flex justify-start items-center">
@@ -113,7 +317,11 @@ function Signup({ progress }:SignupProp) {
         </Transition>
       </form>
 
-      <form onSubmit={pinForm.onSubmit(console.log)}>
+      <form
+        className="relative"
+        onSubmit={stepTwo.onSubmit((values) => handleFormSubmit2(values))}
+      >
+        <ComponentOverlay visible={loading} />
         {/* STEP ONE */}
         <Transition
           timingFunction="ease-in-out"
@@ -134,7 +342,7 @@ function Signup({ progress }:SignupProp) {
                     aria-label="One time code"
                     spacing={"xs"}
                     className=""
-                    {...pinForm.getInputProps("pin")}
+                    {...stepTwo.getInputProps("otpCode")}
                   />
                 </Group>
                 <div className="flex justify-start items-center w-full">
@@ -151,7 +359,11 @@ function Signup({ progress }:SignupProp) {
         </Transition>
       </form>
 
-      <form onSubmit={companyNameForm.onSubmit(console.log)}>
+      <form
+        className="relative"
+        onSubmit={stepThree.onSubmit((values) => handleFormSubmit3(values))}
+      >
+        <ComponentOverlay visible={loading} />
         {/* STEP TWO */}
         <Transition
           timingFunction="ease-in-out"
@@ -168,13 +380,14 @@ function Signup({ progress }:SignupProp) {
                   size="xl"
                   placeholder="Your website"
                   mb={"xl"}
+                  {...stepThree.getInputProps("companyDomain")}
                 />
                 <TextInput
                   size="xl"
                   rightSection={<p className="text-[rgba(0,0,0,.3)]">50</p>}
                   icon={<PiBuildings size={23} className="text-accent" />}
                   placeholder="Company Name"
-                  {...companyNameForm.getInputProps("company_name")}
+                  {...stepThree.getInputProps("companyName")}
                   className="sm:w-[470px] md:w-[600px]"
                 />
                 <div className="flex justify-start items-center">
@@ -191,7 +404,11 @@ function Signup({ progress }:SignupProp) {
         </Transition>
       </form>
 
-      <form onSubmit={teamMembersForm.onSubmit(console.log)}>
+      <form
+        className="relative"
+        onSubmit={stepFour.onSubmit((values) => handleFormSubmit4(values))}
+      >
+        <ComponentOverlay visible={loading} />
         {/* STEP THREE */}
         <Transition
           timingFunction="ease-in-out"
@@ -215,7 +432,7 @@ function Signup({ progress }:SignupProp) {
                     setData((current) => [...current, item]);
                     return item;
                   }}
-                  // {...teamMembersForm.getInputProps('team_members')}
+                  // {...stepFour.getInputProps('team_members')}
                   className="sm:w-[470px] md:w-[600px]"
                 />
 

@@ -18,14 +18,14 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
   }) {
-  
-
   return (
     <SessionProvider>
       <Provider store={store}>
         <MantineProvider withGlobalStyles withNormalizeCSS>
           <html lang="en">
-            <body>{children}</body>
+            <body className="relative">
+              {children}
+            </body>
           </html>
         </MantineProvider>
       </Provider>
