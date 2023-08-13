@@ -1,3 +1,4 @@
+'use client'
 import { useState } from "react";
 import { FileButton as File, Button, Group, Text } from "@mantine/core";
 

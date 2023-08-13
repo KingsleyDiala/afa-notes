@@ -4,10 +4,10 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 type userType = [];
 
 interface initialStateProps {
-  user: userType;
+  loggedInUser: userType;
 }
 const initialState: initialStateProps = {
-  user: []
+  loggedInUser: []
 }
 
 const userState = createSlice({
@@ -15,11 +15,11 @@ const userState = createSlice({
   initialState,
   reducers: {
     // Set logged in user
-    setUser: (state, action: PayloadAction<userType>) => {
-      state.user = action.payload;
+    setLoggedInUser: (state, action: PayloadAction<userType>) => {
+      state.loggedInUser = action.payload;
     }
   }
 });
 
 export default userState.reducer;
-export const { setUser } = userState.actions;
+export const { setLoggedInUser } = userState.actions;

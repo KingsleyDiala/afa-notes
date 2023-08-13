@@ -1,12 +1,14 @@
 import { combineReducers } from "redux";
 
 // Reducers
-import loadingState from "./loading/LoadingReducer";
+import LoadingState from "./loading/LoadingReducer";
 import SignUpProgress from "./progress/progressReducer";
 import Notification from "./Notification/NotificationReducer";
+import Auth from "./Auth/AuthReducer";
 
 export const rootReducer = combineReducers({
-  loadingState,
+  Auth,
+  LoadingState,
   SignUpProgress,
   Notification,
 });

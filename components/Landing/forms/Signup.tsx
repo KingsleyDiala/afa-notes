@@ -3,6 +3,7 @@ import { hasLength, useForm } from "@mantine/form";
 import { useState } from "react";
 import { useRedux } from "@/helpers/hooks";
 
+
 // Icons
 import { LiaEnvelopeSolid } from "react-icons/lia";
 import { IoCopy } from "react-icons/io5";
@@ -43,7 +44,7 @@ function Signup() {
   const progress: number = selector(
     (state) => state.App.SignUpProgress.progress
   );
-  const loading: boolean = selector((state) => state.App.loadingState.loading);
+  const loading: boolean = selector((state) => state.App.LoadingState.loading);
 
   // Use form hook for form validation
   const stepOne = useForm({
@@ -78,10 +79,10 @@ function Signup() {
   });
 
   const stepFour = useForm({
-    initialValues: { team_members: "" },
+    initialValues: { emails: "" },
     // functions will be used to validate values at corresponding key
     validate: {
-      team_members: (value) =>
+      emails: (value) =>
         /^\S+@\S+$/.test(value) ? null : "Invalid email",
     },
   });
@@ -96,7 +97,7 @@ function Signup() {
 
         // Handle success response
         if (response?.status === 200) {
-          setUser({ admin: response?.data?.admin, token: response?.data?.token });
+          setUser({...response.data});
           dispatch(setProgress(progress + 1));
           console.log(user);
           console.log(response);
@@ -110,6 +111,7 @@ function Signup() {
               title: '400 Bad Request',
             })
           );
+          console.log(response);
         }
         dispatch(setLoading(false));
       }
@@ -184,17 +186,17 @@ function Signup() {
 
   // Handle submit step 3
   const handleFormSubmit3 = async (values: any) => {
+    const newValues = {...values, token: user.token}
     dispatch(setLoading(true));
-    
     setTimeout(async () => {
       try {
-        const url: string = `/auth/register/client/${user?.token}`;
-        const response = await api.update(url, values);
+        console.log(newValues);
+        const url: string = `/auth/register/client`;
+        const response = await api.update(url, newValues);
 
         // Handle success response
         if (response.status === 200) {
           setUser((prev: any) => ({ ...prev, ...response.data }));
-        
           dispatch(setProgress(progress + 1));
           console.log(user);
         } else {
@@ -226,20 +228,21 @@ function Signup() {
   };
 
   // Handle submit actions Step 1
-  const handleFormSubmit4 = async (values: any) => {
+  const handleFormSubmit4 = async (value: any) => {
+    const values = {...value, token: user.token}
     dispatch(setLoading(true));
 
     setTimeout(async () => {
       try {
-        const url: string = "/auth/register/client/collaborator/?id";
+        
+        const url: string = "/auth/register/client/collaborator/";
         const response = await api.create(url, values);
 
         // Handle success response
         if (response.status === 200) {
           setUser((prev: any) => ({ ...prev, ...response.data }));
           dispatch(setLoading(false));
-          dispatch(setProgress(progress + 1));
-          console.log(user);
+          window.location.href = '/dashboard';
         } else {
           // Handle other success cases or unexpected responses
           console.log(response);
@@ -432,7 +435,7 @@ function Signup() {
                     setData((current) => [...current, item]);
                     return item;
                   }}
-                  // {...stepFour.getInputProps('team_members')}
+                  {...stepFour.getInputProps('emails')}
                   className="sm:w-[470px] md:w-[600px]"
                 />
 

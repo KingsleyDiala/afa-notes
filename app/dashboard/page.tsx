@@ -1,16 +1,22 @@
-'use client'
-import React from 'react';
+
+// Hooks
+
 
 // Components
 import Image from 'next/image';
-import { ButtonFilled, ButtonOutlineIcon, FileButton } from '@/components/Dashboard/buttons';
+import { ButtonOutlineIcon, FileButton } from '@/components/Dashboard/buttons';
 import Profile  from '@/components/Dashboard/forms/profile';
 
 // Assets
 import profile from '../../public/images/dashboard/profile/Avatar__64.png'
 import { BsTrash } from 'react-icons/bs';
 
-const page = () => {
+// Helper 
+import { ApiCore } from '@/api/helpers/apiCore';
+const api = new ApiCore();
+
+const page = async () => {
+  
   return (
     <div className=" w-[100%] bg-primary flex items-center justify-center rounded-xl sm:px-3 ">
       <div className="flex flex-col justify-center items-center w-[95%] py-[30px] gap-y-10 sm:items-start sm:py-[40px]">
@@ -34,7 +40,9 @@ const page = () => {
               />
             </div>
             <div className="flex gap-x-3 items-center w-full justify-center sm:justify-start">
-              <FileButton />
+              <div >
+                <FileButton />
+              </div>
               <ButtonOutlineIcon
                 link="#"
                 label="Delete"

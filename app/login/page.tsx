@@ -25,6 +25,7 @@ const Login = () => {
   if (session.status === 'authenticated') {
     return redirect('/dashboard');
   };
+  
 
   return (
     <section className="bg-accent w-full min-h-[100vh] flex items-center justify-center">

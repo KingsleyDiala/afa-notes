@@ -1,3 +1,4 @@
+'use client'
 // Auth
 import { signIn } from 'next-auth/react';
 import { useSearchParams } from 'next/navigation'
@@ -6,6 +7,7 @@ import { usePathname } from 'next/navigation';
 // Hooks
 import { hasLength, useForm } from "@mantine/form";
 import { useRedux } from '@/helpers/hooks';
+import { useSession } from 'next-auth/react';
 
 // Icons
 import { LiaEnvelopeSolid } from "react-icons/lia";
@@ -24,12 +26,15 @@ import { BiLogoMicrosoft } from "react-icons/bi";
 import { setLoading } from '@/redux/loading/LoadingReducer';
 import { ApiCore } from '@/api/helpers/apiCore';
 import { useState } from 'react';
+import { setLoggedInUser } from '@/redux/Auth/AuthReducer';
+
 
 function Login() {
   const api = new ApiCore();
   const searchParams = useSearchParams();
   const [progress, setProgress] = useState<number>(1);
   const [userData, setUserData] = useState<any>({});
+  const { data: session, update } = useSession();
 
   const form = useForm({
     initialValues: { email: "" },
@@ -52,7 +57,7 @@ function Login() {
     searchParams.get("callbackUrl");
   const pathname = usePathname();
   const { dispatch, selector } = useRedux();
-  const loading: boolean = selector((state) => state.App.loadingState.loading);
+  const loading: boolean = selector((state) => state.App.LoadingState.loading);
 
 
   // Handle first form submission then saves email address form step 2
@@ -62,11 +67,15 @@ function Login() {
       try {
         const response: any = await api.create('/auth/login', values);
         console.log(response);
+
+        setUserData((prev: any) => ({ ...prev, email: values.email }));
         
         // if response is 200 store the response to user state and move to step 2
         if (response?.status === 200) {
           // store the data in user Data state
           setUserData((prev: any) => ({ ...prev, ...response.data }));
+          // Update access token Client side
+          update({...session, user: {...session?.user, accessToken: response.data.token}})
           console.log(userData);
           setProgress(progress => progress + 1);
         }
@@ -96,29 +105,29 @@ function Login() {
     dispatch(setLoading(true));
     setTimeout(async () => {
       try {
-        const response = await signIn("credentials", {
+        const response:any = await signIn("credentials", {
           redirect: false,
-          email: values.email,
-          password: "welcome",
+          token: userData?.token,
+          otpCode: values.otpCode,
         });
 
         if (response?.error) {
-          return (
-            form.setFieldError("email", "Invalid Credentials"),
-            dispatch(setLoading(false))
-          );
-        }
+          stepTwo.setFieldError("otpCode", "Invalid code! Check Email.")
+          console.log(response)
+        };
 
         if (callbackUrl) {
           const callbackUrlPathname = new URL(callbackUrl).pathname;
           if (response?.ok && pathname !== callbackUrlPathname) {
+            dispatch(setLoggedInUser(response?.data))
             window.location.replace(`${callbackUrl}`);
-            dispatch(setLoading(false));
           } else {
             window.location.replace("/dashboard");
-            dispatch(setLoading(false));
-          }
-        } else {
+          };
+
+          dispatch(setLoading(false));
+        }
+        else {
           window.location.replace("/dashboard"); // Redirect to default location if callbackUrl is null
           dispatch(setLoading(false));
         }
@@ -133,7 +142,7 @@ function Login() {
   return (
     <>
       <Transition
-        mounted={progress === 1}
+        mounted={progress < 2}
         entryTransition={"fade"}
         duration={500}
         exitDuration={300}
@@ -213,7 +222,7 @@ function Login() {
               Check your email for a code
             </h4>
             <p className="text-[16px] mt-3 md:text-[24px] lg:text-[26px] lg:w-full">
-              We’ve sent a 6-digit code to testme@gmail.com. The code expires
+              We’ve sent a 6-digit code to {userData?.email}. The code expires
               shortly, so please enter it soon.
             </p>
           </div>

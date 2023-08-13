@@ -6,6 +6,7 @@ import { MantineProvider } from '@mantine/core';
 import { Provider } from 'react-redux';
 import store from '@/redux/store';
 import { SessionProvider } from 'next-auth/react';
+import { AnimatePresence } from 'framer-motion';
 
 
 const metadata: Metadata = {
@@ -21,13 +22,13 @@ export default function RootLayout({
   return (
     <SessionProvider>
       <Provider store={store}>
-        <MantineProvider withGlobalStyles withNormalizeCSS>
-          <html lang="en">
-            <body className="relative">
-              {children}
-            </body>
-          </html>
-        </MantineProvider>
+        <AnimatePresence>
+          <MantineProvider withGlobalStyles withNormalizeCSS>
+            <html lang="en">
+              <body className="relative">{children}</body>
+            </html>
+          </MantineProvider>
+        </AnimatePresence>
       </Provider>
     </SessionProvider>
   );

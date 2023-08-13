@@ -44,6 +44,7 @@ interface TransitionProps {
   exitDuration: number;
   exitDelay?: number;
   entryDelay?: number;
+  forNotification?: boolean
 }
 
 const transitionVariants: { [key: string]: Variants } = {
@@ -126,6 +127,7 @@ const Transition: React.FC<TransitionProps> = ({
   children,
   entryDelay = 0, // Entry delay in milliseconds
   exitDelay = 0, // Exit delay in milliseconds
+  forNotification
 }) => {
   const variants = transitionVariants[entryTransition];
   const exitVariants = transitionVariants[exitTransition];
@@ -140,23 +142,53 @@ const Transition: React.FC<TransitionProps> = ({
 
   return (
     <>
-      {useMounted ? 
-        <motion.div
-      initial="hidden"
-      animate={useMounted ? "visible" : "hidden"}
-      exit="hidden" // Animate on exit
-      variants={variants}
-      transition={{
-        duration: duration / 1000,
-        delay: entryDelay / 1000,
-        exit: { duration: exitDuration / 1000, delay: exitDelay / 1000 },
-        exitBefore: exitDelay / 1000,
-      }}
-      className="w-full h-full"
-    >
-      {children}
-    </motion.div> : null
-      }
+      {forNotification ? (
+        <div>
+          {useMounted ? (
+            <motion.div
+              initial="hidden"
+              animate={useMounted ? "visible" : "hidden"}
+              exit="hidden" // Animate on exit
+              variants={variants}
+              transition={{
+                duration: duration / 1000,
+                delay: entryDelay / 1000,
+                exit: {
+                  duration: exitDuration / 1000,
+                  delay: exitDelay / 1000,
+                },
+                exitBefore: exitDelay / 1000,
+              }}
+              className="w-full h-full"
+            >
+              {children}
+            </motion.div>
+          ) : null}
+        </div>
+      ) : (
+        <div>
+          {mounted ? (
+            <motion.div
+              initial="hidden"
+              animate={mounted ? "visible" : "hidden"}
+              exit="hidden" // Animate on exit
+              variants={variants}
+              transition={{
+                duration: duration / 1000,
+                delay: entryDelay / 1000,
+                exit: {
+                  duration: exitDuration / 1000,
+                  delay: exitDelay / 1000,
+                },
+                exitBefore: exitDelay / 1000,
+              }}
+              className="w-full h-full"
+            >
+              {children}
+            </motion.div>
+          ) : null}
+        </div>
+      )}
     </>
   );
 };

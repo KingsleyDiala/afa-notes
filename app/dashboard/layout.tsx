@@ -40,9 +40,9 @@ export default function RootLayout({
               entryTransition={"slide-right"}
               duration={500}
               exitDuration={300}
+              key={index}
             >
               <Notification
-                key={index}
                 variant="success"
                 message={item.message}
               />
@@ -56,9 +56,9 @@ export default function RootLayout({
               entryTransition={"slide-right"}
               duration={500}
               exitDuration={300}
+              key={index}
             >
               <Notification
-                key={index}
                 variant="error"
                 message={item.message}
               />
@@ -68,6 +68,7 @@ export default function RootLayout({
           {/* RENDER WARNING NOTIFICATION */}
           {warning.map((item, index) => (
             <Transition
+              key={index}
               mounted={item.notify}
               entryTransition={"slide-right"}
               duration={100}
