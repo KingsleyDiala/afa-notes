@@ -10,15 +10,15 @@ import Profile from '@/components/Dashboard/forms/profile';
 import { Skeleton } from '@mantine/core';
 
 // Assets
-import profile from '../../public/images/dashboard/profile/Avatar__64.png'
+import profile from '../../public/images/dashboard/profile/Avatar__64.png';
 import { BsTrash } from 'react-icons/bs';
 
 
-// Helper 
+// Helper
 import { ApiCore } from '@/api/helpers/apiCore';
 
 
-const page = () => {
+const Page = () => {
   const { data: session } = useSession();
 
   return (
@@ -72,4 +72,4 @@ const page = () => {
   );
 }
 
-export default page;
+export default Page;
