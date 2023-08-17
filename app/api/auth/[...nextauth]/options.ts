@@ -73,6 +73,20 @@ const options: NextAuthOptions = {
     }),
   ],
   session: { strategy: "jwt" },
+  callbacks: {
+    async jwt({ token, user, trigger, session }) {
+      if (trigger === "update") {
+        return { ...token, ...session.user };
+      }
+
+      if (user) {
+        return { ...token, id: user.id, email: user.email, name: user.name };
+      }
+
+      return token;
+    },
+    // Other callbacks...
+  },
   secret: process.env.NEXTAUTH_SECRET as string,
   debug: process.env.NODE_ENV === "development",
   pages: {
