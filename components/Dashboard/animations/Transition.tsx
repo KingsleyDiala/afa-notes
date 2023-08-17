@@ -134,11 +134,13 @@ const Transition: React.FC<TransitionProps> = ({
 
   const [useMounted, setUseMounted] = useState<boolean>(mounted);
 
+  const mountedDependency = useMounted === true;
+
   useEffect(() => {
     setTimeout(() => {
       setUseMounted(false);
     }, 8000);
-  },[useMounted === true]);
+  },[mountedDependency]);
 
   return (
     <>
