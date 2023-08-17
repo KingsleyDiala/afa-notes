@@ -1,13 +1,13 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 // Types
-type userType = [];
+type userType = {};
 
 interface initialStateProps {
   loggedInUser: userType;
 }
 const initialState: initialStateProps = {
-  loggedInUser: []
+  loggedInUser: {}
 }
 
 const userState = createSlice({

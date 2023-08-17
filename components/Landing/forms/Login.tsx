@@ -30,6 +30,19 @@ import { setLoggedInUser } from '@/redux/Auth/AuthReducer';
 
 
 function Login() {
+
+  const [example, setExample] = useState<any>();
+
+  const test = async () => {
+    const response: any = await api.create("/auth/account/otp/validate", {
+      token:
+        "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY0ZDc0NTc2MmQ2YWRkZmNmNThmZjllYiIsIm5hbWUiOiJLaW5nc2xleSBEaWFsYSIsImVtYWlsIjoiZGlhbGFraW5nc2xleTJAZ21haWwuY29tIiwiZGlzcGxheU5hbWUiOiJLaW5nc2xleSBEaWFsYSIsIndvcmtzcGFjZUlEIjoiNjRkNzQ1NzYyZDZhZGRmY2Y1OGZmOWU5IiwidmVyaWZpZWQiOnRydWUsImlzQWRtaW4iOnRydWUsImlhdCI6MTY5MjAzMjc2MywiZXhwIjoxNjkyMjA1NTYzfQ.oZSTQOwAf6RImyvgK4eA10oVHcSjO9Xad-xXolQASzzw1s3yR-iXKcRUcZka3E99Ee-7v45_xRu0vjWP9lYxAEAjWaCy0fsSWuJz2Ot6KPRsAgcbHtmIAFTQh8F5jcXPa432W_mXYCMVUu-_kc2Zi0NlviYTtdv8OBrzHpeEVIW0_7TUj54l040N2oFg-sLD1X9bV27m_GzwjCmmr0GIX03cIXrjatngBggNL4wRPs1uAnylPGZRc-kuPsIwiPtISyyoQqBdhIJHl9Fp2pdMHso-JTi7gZ6sRE874YwpEWFA7ahvhu0EUIFeEOzX3DT7500lpObvWX8U9ziXMEhcPg",
+      otpCode: "688293",
+    });
+    setExample((prev: any) => ({...prev, response}))
+    console.log(response);
+  };
+
   const api = new ApiCore();
   const searchParams = useSearchParams();
   const [progress, setProgress] = useState<number>(1);
@@ -105,38 +118,68 @@ function Login() {
     dispatch(setLoading(true));
     setTimeout(async () => {
       try {
-        const response:any = await signIn("credentials", {
+        const response = await signIn("credentials", {
           redirect: false,
           token: userData?.token,
           otpCode: values.otpCode,
         });
 
-        if (response?.error) {
-          stepTwo.setFieldError("otpCode", "Invalid code! Check Email.")
-          console.log(response)
-        };
-
-        if (callbackUrl) {
-          const callbackUrlPathname = new URL(callbackUrl).pathname;
-          if (response?.ok && pathname !== callbackUrlPathname) {
-            dispatch(setLoggedInUser(response?.data))
-            window.location.replace(`${callbackUrl}`);
-          } else {
-            window.location.replace("/dashboard");
-          };
-
-          dispatch(setLoading(false));
+        if (!response?.error) {
+          console.log(response);
+          console.log('Success!')
+          if (callbackUrl) {
+            const callbackUrlPathname = new URL(callbackUrl).pathname;
+            if (pathname !== callbackUrlPathname) {
+              window.location.replace(`${callbackUrl}`);
+            } else {
+              window.location.replace("/dashboard");
+            }
+          } 
         }
         else {
-          window.location.replace("/dashboard"); // Redirect to default location if callbackUrl is null
-          dispatch(setLoading(false));
-        }
+            stepTwo.setFieldError("otpCode", `Invalid code! Check email.`)
+            console.log(response);
+            console.log('Error!')
+          }
+
+        dispatch(setLoading(false));
       } catch (error) {
         dispatch(setLoading(false));
         console.error("Error during sign-in:", error);
         // Handle the error as needed, e.g., display an error message to the user.
       }
     }, 1000);
+  };
+
+  // HANDLE GOOGLE SIGN IN
+  const handleGoogleSignIn = () => {
+
+    dispatch(setLoading(true));
+
+    setTimeout(async () => {
+      const response = await signIn("google");
+
+      // if (!response?.error) {
+      //   console.log(response);
+      //   console.log("Success!");
+
+      //   if (callbackUrl) {
+      //     const callbackUrlPathname = new URL(callbackUrl).pathname;
+      //     if (pathname !== callbackUrlPathname) {
+      //       window.location.replace(`${callbackUrl}`);
+      //     } else {
+      //       window.location.replace("/dashboard");
+      //     }
+      //   }
+
+      // } else {
+      //   console.log(response);
+      //   console.log("Error!");
+      // }
+      console.log(response);
+      dispatch(setLoading(false));
+    }, 1000)
+
   };
 
   return (
@@ -152,6 +195,7 @@ function Login() {
           <form onSubmit={form.onSubmit((values) => handleFormSubmit1(values))}>
             <TextInput
               size="xl"
+              autoFocus
               icon={<LiaEnvelopeSolid size={23} className="text-accent" />}
               mt="sm"
               placeholder="Email Address"
@@ -173,26 +217,25 @@ function Login() {
               </Link>
             </p>
             <div className="mt-[30px] flex flex-col xs:flex-wrap xs:justify-center xs:flex-row gap-y-3 xs:gap-x-5 sm:justify-start">
-              <Link href={"#"}>
-                <button className="w-full xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]">
-                  <FcGoogle size={18} className="md:transform md:scale-[1.2]" />
-                  <p className="text-[12px] text-textBody sm:text-[13px]">
-                    Continue with Google
-                  </p>
-                </button>
-              </Link>
+              <button
+                onClick={handleGoogleSignIn}
+                className="w-full xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]"
+              >
+                <FcGoogle size={18} className="md:transform md:scale-[1.2]" />
+                <p className="text-[12px] text-textBody sm:text-[13px]">
+                  Continue with Google
+                </p>
+              </button>
 
-              <Link href={"#"}>
-                <button className="w-full px-[10px] xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]">
-                  <BiLogoMicrosoft
-                    size={18}
-                    className="md:transform md:scale-[1.2]"
-                  />
-                  <p className="text-[12px] text-textBody sm:text-[13px]">
-                    Continue with Microsoft
-                  </p>
-                </button>
-              </Link>
+              <button className="w-full px-[10px] xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]">
+                <BiLogoMicrosoft
+                  size={18}
+                  className="md:transform md:scale-[1.2]"
+                />
+                <p className="text-[12px] text-textBody sm:text-[13px]">
+                  Continue with Microsoft
+                </p>
+              </button>
             </div>
             <p className="mt-[30px] text-textBody text-[14px] sm:mt-[50px] lg:text-[20px]">
               By clicking “Continue with Email” above, you acknowledge that you
@@ -202,6 +245,14 @@ function Login() {
             </p>
           </form>
         </Box>
+
+        <button
+          onClick={test}
+          className="w-full xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]"
+        >
+          <FcGoogle size={18} className="md:transform md:scale-[1.2]" />
+          <p className="text-[12px] text-textBody sm:text-[13px]">Test Api</p>
+        </button>
       </Transition>
 
       {/* STEP 2 */}
@@ -217,7 +268,7 @@ function Login() {
         >
           <ComponentOverlay visible={loading} />
 
-          <div className='w-full'>
+          <div className="w-full">
             <h4 className="text-[23px] font-[700] mt-5 md:text-[37px] lg:text-[43px]">
               Check your email for a code
             </h4>

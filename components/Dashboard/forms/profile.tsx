@@ -1,6 +1,7 @@
 'use client'
 // Components
 import { ComponentOverlay } from "@/components/Landing/overlays";
+import { Group, TextInput, PasswordInput, Box } from "@mantine/core";
 
 // Hooks
 import { useState } from "react";
@@ -8,9 +9,11 @@ import {
   useForm,
   hasLength,
 } from "@mantine/form";
-import {Group, TextInput, PasswordInput, Box } from "@mantine/core";
+import { useSession } from "next-auth/react";
 
 export default function Profile() {
+  const session = useSession();
+  
   const [loading, setLoading] = useState<boolean>(false);
   const form = useForm({
     initialValues: {

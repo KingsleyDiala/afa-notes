@@ -12,7 +12,7 @@ module.exports = {
       xs: "320px",
       375: "375px",
       sm: "500px",
-      md: "768px",
+      md: "769px",
       lg: "1128px",
       xl: "1440px",
     },
