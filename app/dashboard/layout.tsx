@@ -1,13 +1,13 @@
-"use client";
+import options from "../api/auth/[...nextauth]/options";
 import type { Metadata } from "next";
 
 // Redux
 import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
 
 // Hooks
-import { useRedux } from "@/helpers/hooks";
-import { useEffect } from "react";
-import { useSession } from "next-auth/react";
+import { getServerSession } from "next-auth";
+import useRedux from "@/helpers/hooks/useServerRedux";
+
 
 // Components
 import AppShell from "@/components/Dashboard/layouts/AppShell";
@@ -15,19 +15,19 @@ import Notification from "@/components/Dashboard/notifications/Notification";
 import Transition from "@/components/Dashboard/animations/Transition";
 import { ComponentOverlay } from "@/components/Landing/overlays";
 
-const metadata: Metadata = {
+export const metadata: Metadata = {
   title: "AFA Notes",
   description: "Keep your organization in the loop.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
   }) {
-  const { data: session } = useSession();
+  const session = await getServerSession(options);
 
-  const { selector, dispatch } = useRedux();
+  const { selector } = useRedux();
   const success = selector((state) => state.App.Notification.success);
   const warning = selector((state) => state.App.Notification.warning);
   const error = selector((state) => state.App.Notification.error);

@@ -1,6 +1,7 @@
-'use client'
+
 import React from "react";
 import { ApiCore } from "@/api/helpers/apiCore";
+import options from "../api/auth/[...nextauth]/options";
 
 // Components
 import Image from "next/image";
@@ -8,7 +9,7 @@ import { Login as LoginForm } from "@/components/Landing/forms";
 import { redirect } from "next/navigation";
 
 // Hooks
-import { useSession } from "next-auth/react";
+import { getServerSession } from "next-auth";
 
 import Link from "next/link";
 
@@ -19,13 +20,15 @@ import { BiLogIn } from "react-icons/bi";
 // Instantiate ApiCore
 const api = new ApiCore();
 
-const Login = () => {
-  const session = useSession();
-  // Redirect to dashboard if user is logged in
-  if (session.status === 'authenticated') {
-    return redirect('/dashboard');
+// Check if user logged in before displaying page
+// If user is logged in, redirect to dashboard
+
+const Login = async () => {
+  const session = await getServerSession(options);
+
+  if (session) {
+    redirect('/dashboard');
   };
-  
 
   return (
     <section className="bg-accent w-full min-h-[100vh] flex items-center justify-center">

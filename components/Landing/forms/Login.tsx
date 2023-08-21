@@ -177,8 +177,7 @@ function Login() {
       //   console.log("Error!");
       // }
       console.log(response);
-      dispatch(setLoading(false));
-    }, 1000)
+    }, 1000);
 
   };
 

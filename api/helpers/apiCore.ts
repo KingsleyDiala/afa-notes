@@ -19,7 +19,7 @@ axios.interceptors.response.use((response) => {
   if (error && error.response) {
       switch (error.response.status) {
         case 401:
-          message = '401: Invalid credentials';
+          message = "401: Invalid credentials / unauthorized";
           break;
         case 403:
           message = '403: Access forbidden';

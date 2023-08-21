@@ -1,3 +1,4 @@
+'use client';
 import React from 'react';
 import { Notification as NotificationComponent } from "@mantine/core";
 import { AiOutlineCheck } from 'react-icons/ai';

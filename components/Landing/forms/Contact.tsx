@@ -1,4 +1,5 @@
-import React, {useState} from "react";
+"use client";
+import React, { useState } from "react";
 
 // Components
 import {
@@ -15,7 +16,7 @@ import { ComponentOverlay } from "../overlays";
 // Data
 import countries from "@/constants/Landing/countries";
 
-// Types 
+// Types
 interface FormData {
   first_name: string;
   last_name: string;
@@ -50,9 +51,9 @@ const Contact = () => {
     },
   });
 
-  const handleSubmit = (event:any) => {
+  const handleSubmit = (event: any) => {
     setLoading(true);
-  }
+  };
 
   return (
     <>

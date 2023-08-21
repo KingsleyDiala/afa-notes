@@ -1,3 +1,4 @@
+'use client'
 // Hooks
 import { hasLength, useForm } from "@mantine/form";
 import { useState } from "react";

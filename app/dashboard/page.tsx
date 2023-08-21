@@ -1,25 +1,27 @@
-'use client'
+import options from '../api/auth/[...nextauth]/options';
+
 // Hooks
-import { useSession } from 'next-auth/react';
 import { getServerSession } from 'next-auth';
 
 // Components
 import Image from 'next/image';
 import { ButtonOutlineIcon, FileButton } from '@/components/Dashboard/buttons';
 import Profile from '@/components/Dashboard/forms/profile';
-import { Skeleton } from '@mantine/core';
 
 // Assets
 import profile from '../../public/images/dashboard/profile/Avatar__64.png';
 import { BsTrash } from 'react-icons/bs';
-
+import { redirect } from 'next/navigation';
 
 // Helper
-import { ApiCore } from '@/api/helpers/apiCore';
 
 
-const Page = () => {
-  const { data: session } = useSession();
+const Page = async () => {
+  const session = await getServerSession(options);
+
+  if (!session) {
+    redirect('/login');
+  }
 
   return (
     <div className=" w-[100%] bg-primary flex items-center justify-center rounded-xl sm:px-3 ">
@@ -43,9 +45,7 @@ const Page = () => {
                   width={130}
                   height={130}
                 />
-              ) : (
-                <Skeleton circle mb="xl" className='w-full h-full'/>
-              )}
+              ) : null}
             </div>
             <div className="flex gap-x-3 items-center w-full justify-center sm:justify-start">
               <div>
