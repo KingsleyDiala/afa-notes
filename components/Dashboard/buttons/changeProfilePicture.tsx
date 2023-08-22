@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import React, { useState, ChangeEvent, useRef } from 'react';
 
 

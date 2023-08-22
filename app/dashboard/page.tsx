@@ -5,7 +5,7 @@ import { getServerSession } from 'next-auth';
 
 // Components
 import Image from 'next/image';
-import { ButtonOutlineIcon, FileButton } from '@/components/Dashboard/buttons';
+import { ButtonOutlineIcon } from '@/components/Dashboard/buttons';
 import Profile from '@/components/Dashboard/forms/profile';
 import {ChangeProfilePicture} from '@/components/Dashboard/buttons';
 
