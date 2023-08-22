@@ -13,7 +13,7 @@ const AUTH_SESSION_KEY = config.auth_session_key
 // Capturing errors
 axios.interceptors.response.use((response) => {
   return response;
-}, (error) => {
+}, (error:any) => {
   let message: string;
   // Any response outside of 2xx causes this code to render
   if (error && error.response) {
@@ -45,7 +45,7 @@ axios.interceptors.response.use((response) => {
       message = error.message || 'An error occurred';
   };
   
-  return error;
+  return message;
   
 });
 
