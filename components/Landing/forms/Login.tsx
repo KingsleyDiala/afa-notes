@@ -215,6 +215,8 @@ function Login() {
                 <span className="underline">set up an account</span>
               </Link>
             </p>
+          </form>
+          <>
             <div className="mt-[30px] flex flex-col xs:flex-wrap xs:justify-center xs:flex-row gap-y-3 xs:gap-x-5 sm:justify-start">
               <button
                 onClick={handleGoogleSignIn}
@@ -242,16 +244,16 @@ function Login() {
               <span className="underline">AFAnotes Terms & Conditions</span> and
               Privacy Policy.
             </p>
-          </form>
+          </>
         </Box>
 
-        <button
+        {/* <button
           onClick={test}
           className="w-full xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]"
         >
           <FcGoogle size={18} className="md:transform md:scale-[1.2]" />
           <p className="text-[12px] text-textBody sm:text-[13px]">Test Api</p>
-        </button>
+        </button> */}
       </Transition>
 
       {/* STEP 2 */}

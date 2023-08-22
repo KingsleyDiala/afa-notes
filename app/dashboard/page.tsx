@@ -7,6 +7,7 @@ import { getServerSession } from 'next-auth';
 import Image from 'next/image';
 import { ButtonOutlineIcon, FileButton } from '@/components/Dashboard/buttons';
 import Profile from '@/components/Dashboard/forms/profile';
+import {ChangeProfilePicture} from '@/components/Dashboard/buttons';
 
 // Assets
 import profile from '../../public/images/dashboard/profile/Avatar__64.png';
@@ -49,7 +50,7 @@ const Page = async () => {
             </div>
             <div className="flex gap-x-3 items-center w-full justify-center sm:justify-start">
               <div>
-                <FileButton />
+                <ChangeProfilePicture />
               </div>
               <ButtonOutlineIcon
                 link="#"
