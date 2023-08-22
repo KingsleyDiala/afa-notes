@@ -13,7 +13,7 @@ const AUTH_SESSION_KEY = config.auth_session_key
 // Capturing errors
 axios.interceptors.response.use((response) => {
   return response;
-}, (error: any) => {
+}, (error:any) => {
   let message: string;
   // Any response outside of 2xx causes this code to render
   if (error && error.response) {
@@ -30,6 +30,9 @@ axios.interceptors.response.use((response) => {
         case 400:
           message = '400: Bad Request, Try again!';
           break;
+        case 409:
+          message = '409: The request could not be completed due to a conflict with existing data.';
+          break;
         default: {
           message =
             (error.response.data && error.response.data['message']) ||
@@ -43,6 +46,7 @@ axios.interceptors.response.use((response) => {
   };
   
   return message;
+  
 });
 
 

@@ -71,10 +71,10 @@ function Signup() {
   });
 
   const stepThree = useForm({
-    initialValues: { companyName: "", companyDomain: "" },
+    initialValues: { businessName: "", businessDomain: "" },
     // functions will be used to validate values at corresponding key
     validate: {
-      companyName: (value) =>
+      businessName: (value) =>
         value.length < 2 ? "Input must have at least 2 letters" : null,
     },
   });
@@ -380,19 +380,19 @@ function Signup() {
             <div style={styles}>
               <div className="h-[250px] flex justify-center flex-col sm:w-full">
                 <TextInput
-                  icon={<BsGlobe size={23} className="text-accent" />}
-                  size="xl"
-                  placeholder="Your website"
-                  mb={"xl"}
-                  {...stepThree.getInputProps("companyDomain")}
-                />
-                <TextInput
                   size="xl"
                   rightSection={<p className="text-[rgba(0,0,0,.3)]">50</p>}
                   icon={<PiBuildings size={23} className="text-accent" />}
                   placeholder="Company Name"
-                  {...stepThree.getInputProps("companyName")}
+                  {...stepThree.getInputProps("businessName")}
                   className="sm:w-[470px] md:w-[600px]"
+                />
+                <TextInput
+                  icon={<BsGlobe size={23} className="text-accent" />}
+                  size="xl"
+                  placeholder="Your website"
+                  mb={"xl"}
+                  {...stepThree.getInputProps("businessDomain")}
                 />
                 <div className="flex justify-start items-center">
                   <button
