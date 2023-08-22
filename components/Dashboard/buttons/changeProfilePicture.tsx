@@ -2,7 +2,7 @@
 import React, { useState, ChangeEvent, useRef } from 'react';
 
 
-const changeProfilePicture = () => {
+const ChangeProfilePicture = () => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -34,4 +34,4 @@ const changeProfilePicture = () => {
   );
 };
 
-export default changeProfilePicture;
+export default ChangeProfilePicture;

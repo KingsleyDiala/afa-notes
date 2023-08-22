@@ -3,7 +3,7 @@ import { RootState, AppDispatch } from "@/redux/store";
 
 type Selector<T> = (state: RootState) => T;
 
-const useRedux = () => {
+const useServerRedux = () => {
   const { dispatch } = store;
 
   const selector = <T>(selectFunction: Selector<T>): T => {
@@ -14,4 +14,4 @@ const useRedux = () => {
   return { dispatch, selector };
 };
 
-export default useRedux;
+export default useServerRedux;

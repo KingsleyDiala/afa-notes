@@ -6,7 +6,7 @@ import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
 
 // Hooks
 import { getServerSession } from "next-auth";
-import useRedux from "@/helpers/hooks/useServerRedux";
+import { useServerRedux } from "@/helpers/hooks/";
 
 
 // Components
@@ -16,7 +16,7 @@ import Transition from "@/components/Dashboard/animations/Transition";
 import { ComponentOverlay } from "@/components/Landing/overlays";
 
 export const metadata: Metadata = {
-  title: "AFA Notes",
+  title: "Dashboard | AFA Notes",
   description: "Keep your organization in the loop.",
 };
 
@@ -25,12 +25,10 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
   }) {
+  
   const session = await getServerSession(options);
 
-  const { selector } = useRedux();
-  const success = selector((state) => state.App.Notification.success);
-  const warning = selector((state) => state.App.Notification.warning);
-  const error = selector((state) => state.App.Notification.error);
+  const { success, warning, error } = alertState();
 
   return (
     <>
@@ -90,3 +88,13 @@ export default async function RootLayout({
     </>
   );
 };
+
+
+function alertState() {
+  const { selector } = useServerRedux();
+  const success = selector((state) => state.App.Notification.success);
+  const warning = selector((state) => state.App.Notification.warning);
+  const error = selector((state) => state.App.Notification.error);
+
+  return {success, warning, error}
+}
