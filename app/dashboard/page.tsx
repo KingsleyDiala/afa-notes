@@ -45,6 +45,7 @@ const Page = async () => {
                   alt="Profile Picture"
                   width={130}
                   height={130}
+                  priority
                 />
               ) : null}
             </div>
