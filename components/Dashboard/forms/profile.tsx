@@ -1,7 +1,7 @@
 'use client'
 // Components
 import { ComponentOverlay } from "@/components/Landing/overlays";
-import { Group, TextInput, PasswordInput, Box } from "@mantine/core";
+import { Group, TextInput, Select, Box, Divider } from "@mantine/core";
 
 // Hooks
 import { useState } from "react";
@@ -11,70 +11,328 @@ import {
 } from "@mantine/form";
 import { useSession } from "next-auth/react";
 
+// Data
+import countries from "@/constants/Landing/countries";
+
+// Types
+interface formDataType {
+  businessCity: string;
+  businessCountry: string;
+  businessDomain: string;
+  businessName: string;
+  businessPhone: string;
+  businessState: string;
+  businessStreet: string;
+  businessTaxId: string;
+  businessZipCode: string;
+  city: string;
+  country: string;
+  displayName: string;
+  fullName: string;
+  phone: string;
+  state: string;
+  status: string;
+  street: string;
+  zipCode: string;
+}
+
 export default function Profile() {
   const session = useSession();
   
   const [loading, setLoading] = useState<boolean>(false);
   const form = useForm({
     initialValues: {
-      name: "",
-      password: '',
-      confirmPassword: '',
+      fullName: "",
+      displayName: '',
+      phone: "",
+      status: '',
+      street: '',
+      city: '',
+      zipCode: '',
+      state: '',
+      country: '',
+      businessPhone: "",
+      businessDomain: '',
+      businessName: '',
+      businessTaxId: '',
+      businessStreet: '',
+      businessCity: '',
+      businessZipCode: '',
+      businessState: '',
+      businessCountry: '',
     },
 
     validate: {
-      password: (password) => {
-  const hasUpperCase = /[A-Z]/.test(password); // Check for at least one capital letter
-  const hasNumber = /\d/.test(password); // Check for at least one number
-  const isLengthValid = password.length >= 8; // Check for a minimum length of 8 characters
-
-  return hasUpperCase && hasNumber && isLengthValid ? null : 'Password must be at least 8 characters with capital letter and one digit.';
-},
-      confirmPassword: (value, values) => value !== values.password ? 'Passwords did not match' : null,
-      name: hasLength({ min: 2 }, "Name must be at least 2 characters long"),
+      fullName: hasLength({ min: 2 }, "Name must be at least 2 characters long"),
+      phone: (value) => {
+        if (value && !/^\d{1,12}$/.test(value)) {
+          return "Please enter a valid phone number.";
+        }
+        return null; // Validation passed
+      },
+      businessPhone: (value) => {
+        if (value && !/^\d{1,12}$/.test(value)) {
+          return "Please enter a valid phone number.";
+        }
+        return null; // Validation passed
+      },
+      businessDomain: (value) => {
+        if (value && !/^([a-z0-9]+(-[a-z0-9]+)*\.)+[a-z]{2,}$/.test(value)) {
+          return "Please enter a valid domain name.";
+        }
+        return null; // Validation passed
+      },
     },
   });
 
+  const [statusData, setStatusData] = useState([
+    { value: "In a meeting", label: "In a meeting" },
+    { value: "Commuting", label: "Commuting" },
+    { value: "Out sick", label: "Out sick" },
+    { value: "Vacationing", label: "Vacationing" },
+    { value: "Working remotely", label: "Working remotely" },
+    { value: "Away", label: "Away" },
+    { value: "Available", label: "Available" },
+  ]);
+
   // Handle Submit
-  const handleSubmit = () => {
+  const handleFormSubmit = async (values: formDataType) => {
+    const formData = {
+      data: {
+        fullName: values.fullName,
+        displayName: values.displayName,
+        status: values.status,
+        personalAddress: {
+          street: values.street,
+          city: values.city,
+          zipCode: values.zipCode,
+          country: values.country,
+        },
+        personalNumber: values.phone,
+        businessName: values.businessName,
+        businessDomain: values.businessDomain,
+        businessTaxId: values.businessTaxId,
+        businessPhone: values.businessPhone,
+        businessAddress: {
+          street: values.businessStreet,
+          city: values.businessCity,
+          zipCode: values.businessZipCode,
+          state: values.businessState,
+          country: values.businessCountry,
+        }
+      }
+    }
     setLoading(true);
+    setTimeout(() => {
+      window.sessionStorage.setItem('user', JSON.stringify({ formData }));
+      setLoading(false);
+    }, 1000);
   };
 
   return (
     <Box
-      className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-5 sm:gap-y-10 lg:gap-x-10"
+      className="relative"
       component="form"
-      onSubmit={form.onSubmit(handleSubmit)}
+      onSubmit={form.onSubmit((values) => handleFormSubmit(values))}
     >
       <ComponentOverlay visible={loading} />
-      <TextInput
-        label="Full name"
-        placeholder="William Jones"
-        {...form.getInputProps("name")}
-        className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-        size="lg"
-        radius={"md"}
+
+      {/* PERSONAL INFORMATION */}
+      <Divider
+        my="xs"
+        label="Personal information"
+        labelPosition="center"
+        className="w-full mb-7 lg:max-w-[840px]"
+        size={"xs"}
+      />
+      <div className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-5 sm:gap-y-10 lg:gap-x-10">
+        <TextInput
+          label="Full name"
+          placeholder="William Jones"
+          {...form.getInputProps("fullName")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="Display name"
+          placeholder="William Jones"
+          {...form.getInputProps("displayName")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <Select
+          radius={"md"}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          label="Status"
+          size="lg"
+          data={statusData}
+          placeholder="Create or select status"
+          searchable
+          creatable
+          getCreateLabel={(query) => `+ Create ${query}`}
+          onCreate={(query) => {
+            const value = query;
+            const item = { value: query, label: query };
+            setStatusData((current) => [...current, item]);
+            return value;
+          }}
+          {...form.getInputProps("status")}
+        />
+
+        <TextInput
+          label="Phone"
+          placeholder="Enter Phone number"
+          {...form.getInputProps("phone")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="Address"
+          placeholder="Enter Address"
+          {...form.getInputProps("street")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="City"
+          placeholder="Enter City"
+          {...form.getInputProps("city")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="State"
+          placeholder="Enter State (optional)"
+          {...form.getInputProps("state")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="ZipCode"
+          placeholder="Enter Zip code or Postcode"
+          {...form.getInputProps("zipCode")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <Select
+          data={countries}
+          label="Country"
+          placeholder="Select your country"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+          searchable
+          {...form.getInputProps("country")}
+        />
+      </div>
+
+      {/* BUSINESS INFORMATION  */}
+      <Divider
+        my="xs"
+        label="Business information"
+        labelPosition="center"
+        className="w-full mb-7 mt-10 lg:max-w-[840px]"
+        size={"xs"}
       />
 
-      <PasswordInput
-        mt="lg"
-        label="Password"
-        placeholder="Password"
-        {...form.getInputProps("password")}
-        className="sm:min-w-[320px] sm:mt-0 lg:min-w-[400px]"
-        size="lg"
-        radius={"md"}
-      />
+      <div className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-5 sm:gap-y-10 lg:gap-x-10">
+        <TextInput
+          label="Business name"
+          placeholder="Enter Business name"
+          {...form.getInputProps("businessName")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
 
-      <PasswordInput
-        mt="lg"
-        label="Confirm password"
-        placeholder="Confirm password"
-        {...form.getInputProps("confirmPassword")}
-        className="sm:min-w-[320px] sm:mt-0 lg:min-w-[400px]"
-        size="lg"
-        radius={"md"}
-      />
+        <TextInput
+          label="Business domain"
+          placeholder="Enter Business domain"
+          {...form.getInputProps("businessDomain")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="Business tax ID"
+          placeholder="Enter Business tax ID"
+          {...form.getInputProps("businessTaxId")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="Business Phone"
+          placeholder="Enter Business Phone"
+          {...form.getInputProps("businessPhone")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="Business Address"
+          placeholder="Enter Business address"
+          {...form.getInputProps("businessStreet")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="City"
+          placeholder="Enter City"
+          {...form.getInputProps("businessCity")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="State"
+          placeholder="Enter State (optional)"
+          {...form.getInputProps("businessState")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="Zip Code"
+          placeholder="Enter Zip code or Postcode"
+          {...form.getInputProps("businessZipCode")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <Select
+          data={countries}
+          label="Country"
+          placeholder="Select Enter country"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+          searchable
+          {...form.getInputProps("businessCountry")}
+        />
+      </div>
 
       <Group className="mt-10 sm:min-w-[100%] flex justify-center items-center sm:justify-start">
         <button

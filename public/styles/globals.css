@@ -41,16 +41,20 @@ body {
 }
 }
 
-.mantine-MultiSelect-input {
+/* .mantine-MultiSelect-input {
   height: 200px;
   border-radius: 10px;
 }
 .mantine-MultiSelect-label {
     display: none;
-  }
+  } */
 
 .invitation .mantine-MultiSelect-input {
   height: 350px;
+}
+
+.invitation .mantine-MultiSelect-label {
+  display: none;
 }
 
 .invitation .mantine-MultiSelect-value {
@@ -61,3 +65,4 @@ body {
 .mantine-Notification-closeButton {
   display: none;
 }
+
