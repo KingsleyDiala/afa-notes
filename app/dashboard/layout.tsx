@@ -28,7 +28,7 @@ export default async function RootLayout({
   
   const session = await getServerSession(options);
 
-  const { success, warning, error } = alertState();
+  const { success, warning, error } = AlertState();
 
   return (
     <>
@@ -90,7 +90,7 @@ export default async function RootLayout({
 };
 
 
-function alertState() {
+function AlertState() {
   const { selector } = useServerRedux();
   const success = selector((state) => state.App.Notification.success);
   const warning = selector((state) => state.App.Notification.warning);
