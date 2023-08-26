@@ -38,6 +38,9 @@ interface formDataType {
 
 export default function Profile() {
   const session = useSession();
+
+  console.log(session.data);
+  
   
   const [loading, setLoading] = useState<boolean>(false);
   const form = useForm({

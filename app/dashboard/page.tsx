@@ -18,11 +18,12 @@ import { redirect } from 'next/navigation';
 
 
 const Page = async () => {
-  const session = await getServerSession(options);
+  const session = await getServerSession();
 
   if (!session) {
     redirect('/login');
   }
+
 
   return (
     <div className=" w-[100%] bg-primary flex items-center justify-center rounded-xl sm:px-3 ">

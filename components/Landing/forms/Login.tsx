@@ -157,26 +157,29 @@ function Login() {
     dispatch(setLoading(true));
 
     setTimeout(async () => {
-      const response = await signIn("google");
+      const response: any = await signIn("google");
 
-      // if (!response?.error) {
-      //   console.log(response);
-      //   console.log("Success!");
+      if (!response?.error) {
+        console.log("Success!");
 
-      //   if (callbackUrl) {
-      //     const callbackUrlPathname = new URL(callbackUrl).pathname;
-      //     if (pathname !== callbackUrlPathname) {
-      //       window.location.replace(`${callbackUrl}`);
-      //     } else {
-      //       window.location.replace("/dashboard");
-      //     }
-      //   }
+        sessionStorage.setItem(
+          "user",
+          JSON.stringify(response?.OAuthProfile)
+        );
 
-      // } else {
-      //   console.log(response);
-      //   console.log("Error!");
-      // }
-      console.log(response);
+        // if (callbackUrl) {
+        //   const callbackUrlPathname = new URL(callbackUrl).pathname;
+        //   if (pathname !== callbackUrlPathname) {
+        //     window.location.replace(`${callbackUrl}`);
+        //   } else {
+        //     window.location.replace("/dashboard");
+        //   }
+        // }
+
+      } else {
+        console.log(response);
+        console.log("Error!");
+      }
     }, 1000);
 
   };
