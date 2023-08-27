@@ -87,7 +87,7 @@ const options: NextAuthOptions = {
     async jwt({ token, user, trigger, session, account, profile }) {
 
       if (account?.provider === "google" && profile) {
-        const url = "/auth/sso";
+        const url = "https://api.afanotes.com/api/v1/auth/user/";
         // Data to server
         const data = {
           fullname: profile.name,
