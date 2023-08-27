@@ -14,11 +14,15 @@ import AppShell from "@/components/Dashboard/layouts/AppShell";
 import Notification from "@/components/Dashboard/notifications/Notification";
 import Transition from "@/components/Dashboard/animations/Transition";
 import { ComponentOverlay } from "@/components/Landing/overlays";
+import { ApiCore } from "@/api/helpers/apiCore";
+import FetchApi from "@/utils/FetchApi";
 
 export const metadata: Metadata = {
   title: "Dashboard | AFA Notes",
   description: "Keep your organization in the loop.",
 };
+
+const api = new ApiCore();
 
 export default async function RootLayout({
   children,
@@ -26,12 +30,13 @@ export default async function RootLayout({
   children: React.ReactNode;
   }) {
   
-  const session = await getServerSession(options);
+  const session: any = await getServerSession(options);
 
   const { success, warning, error } = AlertState();
 
+
   return (
-    <>
+    <FetchApi>
       {session ? (
         <AppShell>
           <>
@@ -81,11 +86,11 @@ export default async function RootLayout({
           {children}
         </AppShell>
       ) : (
-          <div className="w-full h-[100vh] flex justify-center items-center">
-              <ComponentOverlay visible={true} />
-          </div>
+        <div className="w-full h-[100vh] flex justify-center items-center">
+          <ComponentOverlay visible={true} />
+        </div>
       )}
-    </>
+    </FetchApi>
   );
 };
 
