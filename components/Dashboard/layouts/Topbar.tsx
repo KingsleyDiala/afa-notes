@@ -1,13 +1,16 @@
-import React from 'react';
+import {useState} from 'react';
 import { useSession } from 'next-auth/react';
 
 // Component
 import { Indicator, Skeleton } from '@mantine/core';
 import Image from 'next/image';
 import Greeting from '../greeting';
+import Transition from '../animations/Transition';
+import SignOut from '@/auth/utils/SignOut';
 
 // Icons
 import { BsChatLeftText, BsBell } from "react-icons/bs";
+import { GoSignOut } from 'react-icons/go';
 
 // Assets
 import photo from '../../../public/images/dashboard/profile/placeholder.png';
@@ -15,6 +18,12 @@ import logo from '../../../public/images/afa-note-logo.png'
 
 const Topbar = () => {
   const { data: session } = useSession();
+  const [ProfileDropdown, setProfileDropdown] = useState<boolean>(false);
+
+  const handleProfileDropdown = () => {
+    setProfileDropdown(prev => !prev);
+  }
+
   return (
     <div className="hidden md:flex h-[100px] items-center justify-end bg-primary w-full ">
       <div className="absolute left-10">
@@ -43,17 +52,30 @@ const Topbar = () => {
             <BsBell size={28} />
           </Indicator>
 
-          <div className="relative w-[60px] h-[60px] cursor-pointer rounded-full flex justify-center items-center overflow-hidden">
-            {session?.user ? (
-              <Image
-                src={session?.user?.image || photo}
-                alt="Profile Picture"
-                width={130}
-                height={130}
-              />
-            ) : (
-              <Skeleton circle mb="xl" className="w-full h-full" />
-            )}
+          <div className="relative">
+            <div
+              onClick={handleProfileDropdown}
+              className="relative w-[60px] h-[60px] cursor-pointer rounded-full flex justify-center items-center overflow-hidden"
+            >
+              {session?.user ? (
+                <Image
+                  src={session?.user?.image || photo}
+                  alt="Profile Picture"
+                  width={130}
+                  height={130}
+                />
+              ) : (
+                <Skeleton circle mb="xl" className="w-full h-full" />
+              )}
+            </div>
+            <Transition className='mt-2' duration={200} entryTransition='scale-y' mounted={ProfileDropdown} exitDuration={200}>
+              <div onClick={() => SignOut()} className="flex flex-col gap-y-2 items-center justify-center px-3 py-2 rounded-lg bg-primary right-0 z-[10] absolute shadow-[0px_2px_5px_1px_rgba(0,0,0,0.1)]">
+                <div className="flex items-center justify-between gap-x-2 text-accent cursor-pointer font-[600] w-[200px] hover:bg-accent-light transition-all ease-in-out duration-200 bg-opacity-2 px-5 py-2 rounded-md">
+                  <p>Sign Out </p>
+                  <GoSignOut size={21} />
+                </div>
+              </div>
+            </Transition>
           </div>
         </div>
       </div>

@@ -46,7 +46,8 @@ interface TransitionProps {
   exitDuration: number;
   exitDelay?: number;
   entryDelay?: number;
-  forNotification?: boolean
+  forNotification?: boolean;
+  className?: string;
 }
 
 const transitionVariants: { [key: string]: Variants } = {
@@ -129,7 +130,8 @@ const Transition: React.FC<TransitionProps> = ({
   children,
   entryDelay = 0, // Entry delay in milliseconds
   exitDelay = 0, // Exit delay in milliseconds
-  forNotification
+  forNotification,
+  className
 }) => {
   const variants = transitionVariants[entryTransition];
   const exitVariants = transitionVariants[exitTransition];
@@ -147,7 +149,7 @@ const Transition: React.FC<TransitionProps> = ({
   return (
     <>
       {forNotification ? (
-        <div>
+        <div className={className}>
           {useMounted ? (
             <motion.div
               initial="hidden"
@@ -170,7 +172,7 @@ const Transition: React.FC<TransitionProps> = ({
           ) : null}
         </div>
       ) : (
-        <div>
+        <div className={className}>
           {mounted ? (
             <motion.div
               initial="hidden"
