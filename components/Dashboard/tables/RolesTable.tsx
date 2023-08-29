@@ -1,7 +1,7 @@
 import React, {useState, useRef} from 'react';
 
 // Hooks
-import { useClickOutside } from '@mantine/hooks';
+import { useClickOutside } from '@/helpers/hooks';
 
 // Component
 import { ButtonFilled } from '../buttons';
@@ -67,9 +67,7 @@ const RolesTable = () => {
 
   // Function to register the click outside ref for each item in the loop
   const RegisterClickOutsideRef: any = (key:any) => {
-    refs[key] = useClickOutside(() =>
-      setMenuStates((prevStates) => ({ ...prevStates, [key]: false }))
-    );
+    
   };
 
   // UseClickOutside triggers this function to set state to false
@@ -100,7 +98,6 @@ const RolesTable = () => {
         {[1, 2, 3, 4].map((item, index) => {
           const key = `menu-${index}`;
           const isMenuOpen = menuStates[key] || false;
-          <RegisterClickOutsideRef key={key} />;
           return (
             <div key={key}>
               <Divider w={"100%"} />

@@ -10,10 +10,6 @@ const Signup = () => {
   // Instantiate Api
   const api = new ApiCore();
 
-  if (session.status === 'authenticated') {
-    return redirect('/dashboard');
-  }
-
   return (
     <main>
       <SignupSection />

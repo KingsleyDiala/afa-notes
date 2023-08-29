@@ -31,7 +31,7 @@ export default function SignupLayout({
         {/* RENDER SUCCESS NOTIFICATION */}
         {success.map((item, index) => (
           <Transition
-            mounted={item.notify}
+            mounted={item?.notify || false}
             entryTransition={"slide-right"}
             duration={200}
             exitDuration={1000}
@@ -40,8 +40,8 @@ export default function SignupLayout({
           >
             <Notification
               variant="success"
-              message={item.message}
-              title={item.title}
+              message={item?.message}
+              title={item?.title}
             />
           </Transition>
         ))}
@@ -49,7 +49,7 @@ export default function SignupLayout({
         {/* RENDER ERROR NOTIFICATION */}
         {error.map((item, index) => (
           <Transition
-            mounted={item.notify}
+            mounted={item?.notify || false}
             entryTransition={"slide-right"}
             duration={200}
             exitDuration={1000}
@@ -58,8 +58,8 @@ export default function SignupLayout({
           >
             <Notification
               variant="error"
-              message={item.message}
-              title={item.title}
+              message={item?.message}
+              title={item?.title}
             />
           </Transition>
         ))}
@@ -67,7 +67,7 @@ export default function SignupLayout({
         {/* RENDER WARNING NOTIFICATION */}
         {warning.map((item, index) => (
           <Transition
-            mounted={item.notify}
+            mounted={item?.notify || false}
             entryTransition={"slide-right"}
             duration={200}
             exitDuration={1000}
@@ -76,8 +76,8 @@ export default function SignupLayout({
           >
             <Notification
               variant="warning"
-              message={item.message}
-              title={item.title}
+              message={item?.message}
+              title={item?.title}
             />
           </Transition>
         ))}

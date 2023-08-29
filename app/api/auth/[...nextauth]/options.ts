@@ -4,6 +4,7 @@ import GoogleProvider from 'next-auth/providers/google';
 import { NextAuthOptions } from 'next-auth';
 import { ApiCore } from '@/api/helpers/apiCore';
 import { getSession } from 'next-auth/react';
+import Profile from '@/components/Dashboard/forms/profile';
 
 
 const api = new ApiCore();
@@ -87,18 +88,21 @@ const options: NextAuthOptions = {
     async jwt({ token, user, trigger, session, account, profile }) {
 
       if (account?.provider === "google" && profile) {
-        const url = "https://api.afanotes.com/api/v1/auth/user/";
+        const url = "https://api.afanotes.com/api/v1/auth/sso";
         // Data to server
         const data = {
           fullname: profile.name,
           email: profile.email,
-          image: profile.image,
+          imageURL: profile.picture,
           isEmailVerified: profile.email_verified,
         };
+
+        console.log('This is the data sent to api',)
 
         const response = await api.create(url, data);
 
         if (response.status === 200) {
+          console.log('This is the object on success!', response.data)
           token.apiToken = response.data.token;
         } else {
           throw Error(`Problem contacting api Endpoint: ${url}`);

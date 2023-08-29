@@ -2,9 +2,9 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 
 // Types
-type success = { notify: boolean; title?: string; message: string };
-type error = { notify: boolean; title?: string; message: string };
-type warning = { notify: boolean; title?: string; message: string };
+type success = { notify: boolean; title?: string; message: string } | null;
+type error = { notify: boolean; title?: string; message: string } | null;
+type warning = { notify: boolean; title?: string; message: string } | null;
 
 interface initialStateProps {
   success: success[];
@@ -14,9 +14,9 @@ interface initialStateProps {
 
 // Initial STATE
 const initialState: initialStateProps = {
-  success: [{ notify: false, title: '', message: '' }],
-  error: [{ notify: false, title: '', message: '' }],
-  warning: [{notify: false, title: '', message: ''}],
+  success: [],
+  error: [],
+  warning: [],
 };
 
 const Notification = createSlice({

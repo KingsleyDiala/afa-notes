@@ -4,10 +4,10 @@ import jwtDecode from 'jwt-decode';
 
 // Content types
 axios.defaults.headers.post["Content-Type"] = "application/x-www-form-urlencoded";
-axios.defaults.baseURL = config.api_url;
+axios.defaults.baseURL = process.env.NEXT_PUBLIC_API_URL as string;
 
 // Confidential
-const AUTH_SESSION_KEY = config.auth_session_key
+const AUTH_SESSION_KEY = config.auth_session_key as string
 
 
 // Capturing errors

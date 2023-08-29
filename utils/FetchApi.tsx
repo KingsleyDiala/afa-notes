@@ -1,6 +1,14 @@
 'use client'
+// Hooks
 import { useSession } from "next-auth/react";
+import { useEffect } from "react";
+
+// components
+import { useRedux } from "@/helpers/hooks";
+
+// Helpers
 import { ApiCore } from "@/api/helpers/apiCore";
+import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
 
 const api = new ApiCore();
 export { api };
@@ -16,7 +24,8 @@ const FetchApi = ({children}: {children:ReactNode}) => {
 
 export default FetchApi;
 
-async function getUserInfo () {
+async function getUserInfo() {
+  const {dispatch} = useRedux();
   const session: any = useSession();
   // GET USER INFO AND STORE ON REDUX
   const token: string = session.data?.user.apiToken;
@@ -24,7 +33,7 @@ async function getUserInfo () {
 
   const response: any = token && url && await api.get(url, {});
 
-  console.log(response?.data);
+  response && dispatch(setLoggedInUser(response.data));
   
-
+  return response && response.data;
 };

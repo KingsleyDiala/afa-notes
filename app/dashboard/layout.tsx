@@ -34,35 +34,34 @@ export default async function RootLayout({
 
   const { success, warning, error } = AlertState();
 
-
   return (
     <FetchApi>
       {session ? (
         <AppShell>
-          <>
+          <div className="w-fit h-fit flex flex-col justify-end space-y-4 absolute bottom-6 right-3 z-50">
             {/* RENDER SUCCESS NOTIFICATION */}
             {success.map((item, index) => (
               <Transition
-                mounted={item.notify}
+                mounted={item?.notify || false}
                 entryTransition={"slide-right"}
                 duration={500}
                 exitDuration={300}
                 key={index}
               >
-                <Notification variant="success" message={item.message} />
+                <Notification variant="success" message={item?.message} />
               </Transition>
             ))}
 
             {/* RENDER ERROR NOTIFICATION */}
             {error.map((item, index) => (
               <Transition
-                mounted={item.notify}
+                mounted={item?.notify || false}
                 entryTransition={"slide-right"}
                 duration={500}
                 exitDuration={300}
                 key={index}
               >
-                <Notification variant="error" message={item.message} />
+                <Notification variant="error" message={item?.message} />
               </Transition>
             ))}
 
@@ -70,7 +69,7 @@ export default async function RootLayout({
             {warning.map((item, index) => (
               <Transition
                 key={index}
-                mounted={item.notify}
+                mounted={item?.notify || false}
                 entryTransition={"slide-right"}
                 duration={100}
                 exitDuration={300}
@@ -78,11 +77,11 @@ export default async function RootLayout({
                 <Notification
                   key={index}
                   variant="warning"
-                  message={item.message}
+                  message={item?.message}
                 />
               </Transition>
             ))}
-          </>
+          </div>
           {children}
         </AppShell>
       ) : (
