@@ -35,8 +35,6 @@ function AddMember({members}:{members: DefaultUsers[]}) {
   const [loading, setLoading] = useState<boolean>(false);
   const { selector, dispatch } = useRedux();
 
-  console.log(members)
-
   // Users in company
   const users: UsersType[] | undefined = selector(state => state.App.Auth.loggedInUser?.users);
   // Logged in user
