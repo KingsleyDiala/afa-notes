@@ -18,8 +18,8 @@ import { ApiCore } from "@/api/helpers/apiCore";
 import FetchApi from "@/utils/FetchApi";
 
 export const metadata: Metadata = {
-  title: "Dashboard | AFA Notes",
-  description: "Keep your organization in the loop.",
+  title: "Account & Profile | Dashboard | AFA Notes",
+  description: "Manage Account and profile information.",
 };
 
 const api = new ApiCore();
@@ -82,7 +82,7 @@ export default async function RootLayout({
               </Transition>
             ))}
           </div>
-          {children}
+            {children}
         </AppShell>
       ) : (
         <div className="w-full h-[100vh] flex justify-center items-center">

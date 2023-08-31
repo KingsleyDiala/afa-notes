@@ -1,6 +1,6 @@
 'use client';
 import { LoadingOverlay } from "@mantine/core";
-import { Transition } from "@mantine/core";
+import { Transition } from "@headlessui/react";
 
 const customLoader = (
   <svg
@@ -36,18 +36,17 @@ interface OverlayProps {
 const ComponentOverlay = ({ visible }:OverlayProps) => {
   return (
     <Transition
-          timingFunction="ease-in"
-          mounted={visible}
-          transition={"fade"}
-          duration={100}
-          exitDuration={100}
-        >
-      {(styles) => (
-        <div style={styles}>
-          <LoadingOverlay loader={customLoader} visible={true} />
-        </div>)}
-      </Transition>
-    );
+      show={visible}
+      enter="transition-opacity duration-200"
+      enterFrom="opacity-0"
+      enterTo="opacity-100"
+      leave="transition-opacity duration-500"
+      leaveFrom="opacity-100"
+      leaveTo="opacity-0"
+    >
+      <LoadingOverlay loader={customLoader} visible={true} />
+    </Transition>
+  );
 };
 
 export default ComponentOverlay;

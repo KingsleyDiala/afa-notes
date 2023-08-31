@@ -37,7 +37,7 @@ const Page = () => {
               Profile Settings
             </h2>
             <p className="text-[12px] xs:text-[17px] opacity-70">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              Manage your account and profile information.
             </p>
           </div>
 

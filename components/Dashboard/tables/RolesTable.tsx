@@ -2,7 +2,6 @@
 import React, { useState, useRef } from "react";
 
 // Hooks
-import { useClickOutside } from "@/helpers/hooks";
 import { useRedux } from "@/helpers/hooks";
 
 // Component
@@ -155,7 +154,7 @@ const RolesTable = () => {
           enter="transition-opacity duration-200"
           enterFrom="opacity-0"
           enterTo="opacity-100"
-          leave="transition-opacity duration-0"
+          leave="transition-opacity duration-100"
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >

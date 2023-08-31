@@ -10,7 +10,8 @@ import Transition from '@/components/Dashboard/animations/Transition';
 // Hooks
 import {useRedux} from '@/helpers/hooks';
 
-const roles = () => {
+const
+  Roles = () => {
   const { selector } = useRedux();
 
   const success = selector((state) => state.App.Notification.success);
@@ -91,4 +92,4 @@ const roles = () => {
   );
 };
 
-export default roles;
+export default Roles;
