@@ -1,0 +1,179 @@
+'use Client';
+// Hooks
+import { useDisclosure } from "@mantine/hooks";
+import { useForm } from "@mantine/form";
+import { useState, useEffect } from "react";
+import { useRedux } from "@/helpers/hooks";
+import { useSession } from "next-auth/react";
+
+// Components
+import { Modal, Group, MultiSelect } from "@mantine/core";
+import { ButtonFilled } from "../../buttons";
+import { ComponentOverlay } from "@/components/Landing/overlays";
+
+// Helper
+import { ApiCore } from "@/api/helpers/apiCore";
+import { setError, setSuccess } from "@/redux/Notification/NotificationReducer";
+
+// Types
+import { UsersType } from "@/types";
+import { LoggedInUserType } from "@/types";
+interface DefaultUsers {
+  value: string;
+  label: string;
+};
+
+interface formData {
+  team_members: string[];
+}
+
+const api = new ApiCore();
+
+
+function AddMember({members}:{members: DefaultUsers[]}) {
+  const [opened, { open, close }] = useDisclosure(false);
+  const [loading, setLoading] = useState<boolean>(false);
+  const { selector, dispatch } = useRedux();
+
+  console.log(members)
+
+  // Users in company
+  const users: UsersType[] | undefined = selector(state => state.App.Auth.loggedInUser?.users);
+  // Logged in user
+  const loggedInUser: LoggedInUserType | null = selector(
+    (state) => state.App.Auth.loggedInUser
+  );
+
+  const {data: session}: {data: any} = useSession();
+  
+  // Default Data to display
+  const [data, setData] = useState<DefaultUsers[] | []>([]);
+  const [reload, setReload] = useState<boolean>(false)
+
+  const usersEmailArray: string[] = [];
+
+  //Save all user email to data
+  if (users) {
+    users?.map((user) => {
+      usersEmailArray.push(`${user.email}`);
+    });
+  }
+  
+
+  // Use Form hook
+  const form = useForm({
+    initialValues: { team_members: [] },
+    // functions will be used to validate values at corresponding key
+    validate: {
+      team_members: (value) => {
+        const invalidEmails = value.filter((email) => !/^\S+@\S+$/.test(email));
+        if (invalidEmails.length > 0) {
+          return "Invalid email(s)";
+        }
+      },
+    },
+  });
+
+  // Check if arrays have the same emails
+  function arrayHasSameEmails(array1: string[], array2:string[]) {
+    if (array1.length !== array2.length) {
+      return false; // Different lengths, cannot have the same values
+    }
+
+    return array1.every((value: string) => array2.includes(value));
+  }
+
+  // Check if email is registered to a user on workspace
+  // Returns true or false
+  function emailExists(emailToCheck:string, emailArray:DefaultUsers[]): boolean {
+    return emailArray.some((obj) => obj.value === emailToCheck);
+  };
+
+  // Handle form submission to DB
+  const handleSubmit = (values:formData) => {
+    setLoading(true);
+    setTimeout(async () => {
+      try {
+        const url = "/auth/register/client/collaborator";
+        const newUrl =
+          "http://localhost:8080/api/v1/auth/register/client/collaborator";
+        const data = {
+          email: values.team_members,
+          token: session?.user?.apiToken
+        }
+        
+
+        if (arrayHasSameEmails(values.team_members, usersEmailArray)) {
+          form.setFieldError('team_members', 'No new email added. Check again!')
+        } else {
+          // Send data to server
+          const response = await api.update(url, data);
+          // close modal
+          close();
+          // Display notification
+          dispatch(setSuccess({notify: true, message:'Invitation has been sent!', title:'Invitation successful!'}))
+        }
+        
+      } catch (error) {
+        console.log('Error sending invited emails to server!',error);
+      };
+      setLoading(false);
+    }, 1000)
+  };
+
+  return (
+    <>
+      <Modal size={"100"} opened={opened} onClose={close} centered>
+        {/* Modal content */}
+        <div className="flex flex-col items-center justify-center gap-y-5 w-full">
+          <div>
+            <h5 className="text-dark text-bold text-h5">Add new Member</h5>
+          </div>
+          <div>
+            <form className="relative" onSubmit={form.onSubmit((values) => handleSubmit(values))}>
+              <ComponentOverlay visible={loading} />
+              {/* STEP THREE */}
+              <div className="min-h-[50px] flex justify-center flex-col invitation">
+                <MultiSelect
+                  size="xl"
+                  data={data}
+                  placeholder="example@email.com"
+                  searchable
+                  creatable
+                  getCreateLabel={(query: any) => `+ Add ${query}`}
+                  onCreate={(query: any) => {
+                    if (emailExists(query, members)) {
+                      form.setFieldError('team_members', `${query} is already a member of the team`);
+                      return null;
+                    } else {
+                      const item = { value: query, label: query };
+                      setData((current) => [...current, item]);
+                      return item;
+                    }
+                  }}
+                  {...form.getInputProps('team_members')}
+                  className=" lg:w-[800px]"
+                />
+
+                <div className="flex justify-start items-center gap-x-3 gap-y-3 flex-col mt-[30px] sm:flex-row">
+                  <button
+                    className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent  md:hover:text-accent md:hover:bg-primary transition-all duration-[.2s] ease-in sm:max-w-[300px]"
+                    type="submit"
+                  >
+                    Send Invite
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </Modal>
+
+      <Group position="center">
+        <ButtonFilled onclick={() => {open(), setReload(true);}} label="Add Members" />
+      </Group>
+    </>
+  );
+}
+
+export default AddMember;

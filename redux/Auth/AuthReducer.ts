@@ -1,49 +1,10 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-
-interface User {
-  personalInfo?: {
-    fullname: string;
-    email: string;
-    displayName: string;
-    image: string;
-    verified: boolean;
-    personalNumber: string;
-    role: string;
-    personalAddress: {
-      street: string;
-      city: string;
-      state: string
-      zipCode: string
-      country: string;
-    };
-    isActive: boolean;
-    status: string;
-    isTerminated: boolean;
-    companyId: string;
-    userId: string
-    registration_date: string;
-  };
-  businessInfo?: {
-    businessPhone: string;
-    businessName: string;
-    businessDomain: string;
-    businessTaxId: string;
-    businessAddress: {
-      street: string;
-      city: string;
-      state: string
-      zipCode: string
-      country: string;
-    };
-    subscription: string;
-    billingInformation: string;
-  };
-  users?: {}[];
-}
+import { UsersType } from "@/types";
+import { LoggedInUserType } from "@/types";
 
 interface initialStateProps {
-  loggedInUser: User | null;
+  loggedInUser: LoggedInUserType | null;
 }
 const initialState: initialStateProps = {
   loggedInUser: null
@@ -54,7 +15,7 @@ const userState = createSlice({
   initialState,
   reducers: {
     // Set logged in user
-    setLoggedInUser: (state, action: PayloadAction<User>) => {
+    setLoggedInUser: (state, action: PayloadAction<LoggedInUserType>) => {
       state.loggedInUser = action.payload;
     }
   }

@@ -1,6 +1,7 @@
 export interface BasicButtonProps {
   label: string;
-  link: string;
+  link?: string;
   styles?: any;
   outlined?: boolean;
+  onclick?: () => void;
 };
