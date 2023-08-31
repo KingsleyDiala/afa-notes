@@ -16,8 +16,7 @@ import { ApiCore } from "@/api/helpers/apiCore";
 import { setError, setSuccess } from "@/redux/Notification/NotificationReducer";
 
 // Types
-import { UsersType } from "@/types";
-import { LoggedInUserType } from "@/types";
+import { UsersType, LoggedInUserType } from "@/types";
 interface DefaultUsers {
   value: string;
   label: string;
@@ -128,7 +127,10 @@ function AddMember({members}:{members: DefaultUsers[]}) {
             <h5 className="text-dark text-bold text-h5">Add new Member</h5>
           </div>
           <div>
-            <form className="relative" onSubmit={form.onSubmit((values) => handleSubmit(values))}>
+            <form
+              className="relative"
+              onSubmit={form.onSubmit((values) => handleSubmit(values))}
+            >
               <ComponentOverlay visible={loading} />
               {/* STEP THREE */}
               <div className="min-h-[50px] flex justify-center flex-col invitation">
@@ -141,7 +143,10 @@ function AddMember({members}:{members: DefaultUsers[]}) {
                   getCreateLabel={(query: any) => `+ Add ${query}`}
                   onCreate={(query: any) => {
                     if (emailExists(query, members)) {
-                      form.setFieldError('team_members', `${query} is already a member of the team`);
+                      form.setFieldError(
+                        "team_members",
+                        `${query} is already a member of the team`
+                      );
                       return null;
                     } else {
                       const item = { value: query, label: query };
@@ -149,7 +154,7 @@ function AddMember({members}:{members: DefaultUsers[]}) {
                       return item;
                     }
                   }}
-                  {...form.getInputProps('team_members')}
+                  {...form.getInputProps("team_members")}
                   className=" lg:w-[800px]"
                 />
 
@@ -168,10 +173,18 @@ function AddMember({members}:{members: DefaultUsers[]}) {
       </Modal>
 
       <Group position="center">
-        <ButtonFilled onclick={() => {open(), setReload(true);}} label="Add Members" />
+        <button
+          className={`flex items-center justify-center px-[10px] xs:px-[25px] py-[10px] xs:py-[14px] sm:py-3 sm:px-7 lg:py-4 lg:px-10 bg-accent text-primary border-[1px] border-accent text-center text-[10px] sm:text-[16px] gap-x-[5px] sm:gap-x-[10px] font-[550] rounded-md md:hover:transform xs:text-[14px] xs:w-fit transition-all duration-[.2s] ease-in min-w-[85px] hover:bg-primary hover:text-accent`}
+          onClick={() => {
+            open(), setReload(true);
+          }}
+        >
+          <p className="font-normal">Add Member</p>
+        </button>
       </Group>
     </>
   );
 }
 
 export default AddMember;
+
