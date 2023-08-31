@@ -11,7 +11,7 @@ import Notification from '@/components/Dashboard/notifications/Notification';
 import { useRedux } from '@/helpers/hooks';
 
 
-const page = () => {
+const Page = () => {
   const { selector } = useRedux();
 
   const success = selector((state) => state.App.Notification.success);
@@ -79,4 +79,4 @@ const page = () => {
   );
 }
 
-export default page;
+export default Page;
