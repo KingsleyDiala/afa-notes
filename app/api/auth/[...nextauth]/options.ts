@@ -52,7 +52,7 @@ const options: NextAuthOptions = {
       },
       async authorize(credentials) {
         const response: any = await api.create(
-          "/auth/account/otp/validate",
+          "/auth/validate-otp",
           credentials
         );
         if (response.status === 200) {

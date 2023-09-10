@@ -93,7 +93,7 @@ function Signup() {
     dispatch(setLoading(true));
     setTimeout(async () => {
       try {
-        const url: string = "/auth/register/client";
+        const url: string = "/auth/register";
         const response:any = await api.create(url, values);
 
         // Handle success response
@@ -149,7 +149,7 @@ function Signup() {
     setTimeout(async () => {
       try {
         const body = {...values, token: user.token}
-        const url: string = "/auth/account/otp/verify";
+        const url: string = "/auth/verify-otp";
         const response: any = await api.create(url, body);
 
         // Handle success response
@@ -192,7 +192,7 @@ function Signup() {
     setTimeout(async () => {
       try {
         console.log(newValues);
-        const url: string = `/auth/register/client`;
+        const url: string = `/auth/register/update-company-details`;
         const response = await api.update(url, newValues);
 
         // Handle success response
@@ -236,7 +236,7 @@ function Signup() {
     setTimeout(async () => {
       try {
         
-        const url: string = "/auth/register/client/collaborator/";
+        const url: string = "/auth/register/client/collaborator";
         const response = await api.create(url, values);
 
         // Handle success response
