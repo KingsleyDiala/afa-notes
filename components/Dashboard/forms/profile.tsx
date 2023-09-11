@@ -58,6 +58,7 @@ export default function Profile() {
   // Initialize api class
   const api = new ApiCore();
 
+
   const form = useForm({
     // Initial input values
     initialValues: {
@@ -66,20 +67,20 @@ export default function Profile() {
       displayName: user?.personalInfo?.displayName || "",
       phone: user?.personalInfo?.personalNumber || "",
       status: user?.personalInfo?.status || "",
-      street: user?.personalInfo?.personalAddress.street || "",
-      city: user?.personalInfo?.personalAddress.city || "",
-      zipCode: user?.personalInfo?.personalAddress.zipCode || "",
-      state: user?.personalInfo?.personalAddress.state || "",
-      country: user?.personalInfo?.personalAddress.country || "",
+      street: user?.personalInfo?.personalAddress?.street || "",
+      city: user?.personalInfo?.personalAddress?.city || "",
+      zipCode: user?.personalInfo?.personalAddress?.zipCode || "",
+      state: user?.personalInfo?.personalAddress?.state || "",
+      country: user?.personalInfo?.personalAddress?.country || "",
       businessPhone: user?.businessInfo?.businessPhone || "",
       businessDomain: user?.businessInfo?.businessDomain || "",
       businessName: user?.businessInfo?.businessName || "",
       businessTaxId: user?.businessInfo?.businessTaxId || "",
-      businessStreet: user?.businessInfo?.businessAddress.street || "",
-      businessCity: user?.businessInfo?.businessAddress.city || "",
-      businessZipCode: user?.businessInfo?.businessAddress.zipCode || "",
-      businessState: user?.businessInfo?.businessAddress.state || "",
-      businessCountry: user?.businessInfo?.businessAddress.country || "",
+      businessStreet: user?.businessInfo?.businessAddress?.street || "",
+      businessCity: user?.businessInfo?.businessAddress?.city || "",
+      businessZipCode: user?.businessInfo?.businessAddress?.zipCode || "",
+      businessState: user?.businessInfo?.businessAddress?.state || "",
+      businessCountry: user?.businessInfo?.businessAddress?.country || "",
     },
 
     validate: {
@@ -155,7 +156,7 @@ export default function Profile() {
     
     setTimeout(async () => {
       // api url
-      const url = "/auth/profile/user/";
+      const url = "/auth/profile/user-company-update";
       // Send request to server
       const response = await api.update(url, formData);
       // Check if successful
@@ -179,6 +180,7 @@ export default function Profile() {
     }, 1000);
     
   };
+
 
   return (
       <Box

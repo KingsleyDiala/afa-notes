@@ -7,6 +7,8 @@ import { Provider } from 'react-redux';
 import store from '@/redux/store';
 import { SessionProvider } from 'next-auth/react';
 import { AnimatePresence } from 'framer-motion';
+import { ComponentOverlay } from '@/components/Landing/overlays';
+import { useEffect, useState } from 'react';
 
 
 const metadata: Metadata = {
@@ -19,18 +21,31 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
   }) {
+  
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setIsLoading(false);
+    }, 500)
+
+    return () => clearTimeout(timeout);
+  }, []);
+
   return (
-    <SessionProvider>
-      <Provider store={store}>
-        <AnimatePresence>
-          <MantineProvider withGlobalStyles withNormalizeCSS>
-            <html lang="en">
-              <body className="relative">{children}</body>
-            </html>
-          </MantineProvider>
-        </AnimatePresence>
-      </Provider>
-    </SessionProvider>
+      <SessionProvider>
+        <Provider store={store}>
+          <AnimatePresence>
+            <MantineProvider withGlobalStyles withNormalizeCSS>
+              <html lang="en">
+                <body className="relative">
+                  {isLoading ? <ComponentOverlay visible={true} /> : children}
+                </body>
+              </html>
+            </MantineProvider>
+          </AnimatePresence>
+        </Provider>
+      </SessionProvider>
   );
 };
 

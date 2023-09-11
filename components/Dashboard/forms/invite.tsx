@@ -113,7 +113,7 @@ const Invite = () => {
           );
         } else {
           // Send data to server
-          const response = await api.update(newUrl, data);
+          const response = await api.update(url, data);
           
           if (response.status === 200) {
             // close modal
