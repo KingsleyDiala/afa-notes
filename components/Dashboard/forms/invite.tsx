@@ -14,9 +14,11 @@ import { ComponentOverlay } from '@/components/Landing/overlays';
 // Helpers
 import { ApiCore } from '@/api/helpers/apiCore';
 import { setSuccess } from '@/redux/Notification/NotificationReducer';
+import { showSuccessNotification } from '@/utils/NotificationService';
 
 // Types
 import { UsersType, LoggedInUserType } from '@/types';
+
 interface DefaultUsers {
   value: string;
   label: string;
@@ -111,17 +113,14 @@ const Invite = () => {
           );
         } else {
           // Send data to server
-          const response = await api.update(url, data);
-          // close modal
-          close();
-          // Display notification
-          dispatch(
-            setSuccess({
-              notify: true,
-              message: "Invitation has been sent!",
-              title: "Invitation successful!",
-            })
-          );
+          const response = await api.update(newUrl, data);
+          
+          if (response.status === 200) {
+            // close modal
+            close();
+            // Display notification
+            showSuccessNotification("Invitation has been sent!");
+          }
         }
       } catch (error) {
         console.log("Error sending invited emails to server!", error);

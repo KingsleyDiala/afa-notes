@@ -8,12 +8,11 @@ import { useSession } from "next-auth/react";
 
 // Components
 import { Modal, Group, MultiSelect } from "@mantine/core";
-import { ButtonFilled } from "../../buttons";
 import { ComponentOverlay } from "@/components/Landing/overlays";
 
 // Helper
 import { ApiCore } from "@/api/helpers/apiCore";
-import { setError, setSuccess } from "@/redux/Notification/NotificationReducer";
+import { showSuccessNotification } from "@/utils/NotificationService";
 
 // Types
 import { UsersType, LoggedInUserType } from "@/types";
@@ -32,14 +31,10 @@ const api = new ApiCore();
 function AddMember({members}:{members: DefaultUsers[]}) {
   const [opened, { open, close }] = useDisclosure(false);
   const [loading, setLoading] = useState<boolean>(false);
-  const { selector, dispatch } = useRedux();
+  const { selector } = useRedux();
 
   // Users in company
   const users: UsersType[] | undefined = selector(state => state.App.Auth.loggedInUser?.users);
-  // Logged in user
-  const loggedInUser: LoggedInUserType | null = selector(
-    (state) => state.App.Auth.loggedInUser
-  );
 
   const {data: session}: {data: any} = useSession();
   
@@ -108,7 +103,7 @@ function AddMember({members}:{members: DefaultUsers[]}) {
           // close modal
           close();
           // Display notification
-          dispatch(setSuccess({notify: true, message:'Invitation has been sent!', title:'Invitation successful!'}))
+          showSuccessNotification("Invitation has been sent!");
         }
         
       } catch (error) {

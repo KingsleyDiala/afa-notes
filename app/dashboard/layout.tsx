@@ -16,6 +16,7 @@ import Transition from "@/components/Dashboard/animations/Transition";
 import { ComponentOverlay } from "@/components/Landing/overlays";
 import { ApiCore } from "@/api/helpers/apiCore";
 import FetchApi from "@/utils/FetchApi";
+import { NotificationLayout } from "@/components/Dashboard/utils";
 
 export const metadata: Metadata = {
   title: "Account & Profile | Dashboard | AFA Notes",
@@ -36,59 +37,61 @@ export default async function RootLayout({
 
   return (
     <FetchApi>
-      {session ? (
-        <AppShell>
-          <div className="w-fit h-fit flex flex-col justify-end space-y-4 absolute bottom-6 right-3 z-50">
-            {/* RENDER SUCCESS NOTIFICATION */}
-            {success.map((item, index) => (
-              <Transition
-                mounted={item?.notify || false}
-                entryTransition={"slide-right"}
-                duration={500}
-                exitDuration={300}
-                key={index}
-              >
-                <Notification variant="success" message={item?.message} />
-              </Transition>
-            ))}
-
-            {/* RENDER ERROR NOTIFICATION */}
-            {error.map((item, index) => (
-              <Transition
-                mounted={item?.notify || false}
-                entryTransition={"slide-right"}
-                duration={500}
-                exitDuration={300}
-                key={index}
-              >
-                <Notification variant="error" message={item?.message} />
-              </Transition>
-            ))}
-
-            {/* RENDER WARNING NOTIFICATION */}
-            {warning.map((item, index) => (
-              <Transition
-                key={index}
-                mounted={item?.notify || false}
-                entryTransition={"slide-right"}
-                duration={100}
-                exitDuration={300}
-              >
-                <Notification
+      <NotificationLayout>
+        {session ? (
+          <AppShell>
+            <div className="w-fit h-fit flex flex-col justify-end space-y-4 absolute bottom-6 right-3 z-50">
+              {/* RENDER SUCCESS NOTIFICATION */}
+              {success.map((item, index) => (
+                <Transition
+                  mounted={item?.notify || false}
+                  entryTransition={"slide-right"}
+                  duration={500}
+                  exitDuration={300}
                   key={index}
-                  variant="warning"
-                  message={item?.message}
-                />
-              </Transition>
-            ))}
-          </div>
+                >
+                  <Notification variant="success" message={item?.message} />
+                </Transition>
+              ))}
+
+              {/* RENDER ERROR NOTIFICATION */}
+              {error.map((item, index) => (
+                <Transition
+                  mounted={item?.notify || false}
+                  entryTransition={"slide-right"}
+                  duration={500}
+                  exitDuration={300}
+                  key={index}
+                >
+                  <Notification variant="error" message={item?.message} />
+                </Transition>
+              ))}
+
+              {/* RENDER WARNING NOTIFICATION */}
+              {warning.map((item, index) => (
+                <Transition
+                  key={index}
+                  mounted={item?.notify || false}
+                  entryTransition={"slide-right"}
+                  duration={100}
+                  exitDuration={300}
+                >
+                  <Notification
+                    key={index}
+                    variant="warning"
+                    message={item?.message}
+                  />
+                </Transition>
+              ))}
+            </div>
             {children}
-        </AppShell>
-      ) : (
-        <div className="w-full h-[100vh] flex justify-center items-center">
-          <ComponentOverlay visible={true} />
-        </div>
-      )}
+          </AppShell>
+        ) : (
+          <div className="w-full h-[100vh] flex justify-center items-center">
+            <ComponentOverlay visible={true} />
+          </div>
+        )}
+      </NotificationLayout>
     </FetchApi>
   );
 };
