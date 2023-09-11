@@ -2,7 +2,7 @@
 // Auth
 import { signIn } from 'next-auth/react';
 import { useSearchParams } from 'next/navigation'
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 // Hooks
 import { hasLength, useForm } from "@mantine/form";
@@ -26,7 +26,6 @@ import { BiLogoMicrosoft } from "react-icons/bi";
 import { setLoading } from '@/redux/loading/LoadingReducer';
 import { ApiCore } from '@/api/helpers/apiCore';
 import { useState } from 'react';
-import { setLoggedInUser } from '@/redux/Auth/AuthReducer';
 
 
 function Login() {
@@ -36,6 +35,7 @@ function Login() {
   const [progress, setProgress] = useState<number>(1);
   const [userData, setUserData] = useState<any>({});
   const { data: session, update } = useSession();
+  const router = useRouter();
 
   const form = useForm({
     initialValues: { email: "" },
@@ -67,7 +67,6 @@ function Login() {
     const timeout = setTimeout(async () => {
       try {
         const response: any = await api.create('/auth/login', values);
-        console.log(response);
 
         setUserData((prev: any) => ({ ...prev, email: values.email }));
         
@@ -77,18 +76,27 @@ function Login() {
           setUserData((prev: any) => ({ ...prev, ...response.data }));
           // Update access token Client side
           update({...session, user: {...session?.user, accessToken: response.data.token}})
-          console.log(userData);
           setProgress(progress => progress + 1);
         }
         // if error 500 then email needs verification
         // Move to step 2
         else if (response?.response?.status === 500) {
-          setProgress((progress) => progress + 1);
+          form.setFieldError(
+            "email",
+            `Account hasn't yet been verified! Check email.`
+          );
         }
           // If error 400, user not found
-        else if (response?.response?.status === 400) {
-          form.setFieldError("email", `Account hasn't yet been verified! Check email.`);
+        else if (
+          response?.response?.status === 401 ||
+          response === "401: Invalid credentials / unauthorized"
+        ) {
+          form.setFieldError(
+            "email",
+            `No user with that email found!`
+          );
         };
+
 
         dispatch(setLoading(false));
 
@@ -97,7 +105,7 @@ function Login() {
         console.error("Error during sign-in:", error);
         // Handle the error as needed, e.g., display an error message to the user.
       }
-    }, 1000);
+    }, 500);
 
     return () => clearTimeout(timeout);
   };
@@ -115,20 +123,17 @@ function Login() {
         });
 
         if (!response?.error) {
-          console.log(response);
-          console.log('Success!')
           if (callbackUrl) {
             const callbackUrlPathname = new URL(callbackUrl).pathname;
             if (pathname !== callbackUrlPathname) {
-              window.location.replace(`${callbackUrl}`);
+              router.push(`${callbackUrl}`);
             } else {
-              window.location.replace("/dashboard");
+              router.push("/dashboard");
             }
           } 
         }
         else {
             stepTwo.setFieldError("otpCode", `Invalid code! Check email.`)
-            console.log(response);
             console.log('Error!')
           }
 
@@ -138,7 +143,7 @@ function Login() {
         console.error("Error during sign-in:", error);
         // Handle the error as needed, e.g., display an error message to the user.
       }
-    }, 1000);
+    }, 500);
 
     return () => clearTimeout(timeout);
   };
@@ -152,7 +157,6 @@ function Login() {
       const response: any = await signIn("google");
 
       if (!response?.error) {
-        console.log("Success!");
 
         sessionStorage.setItem(
           "user",
@@ -163,7 +167,7 @@ function Login() {
         console.log(response);
         console.log("Error!");
       }
-    }, 1000);
+    }, 500);
 
     return () => clearTimeout(timeout);
   };

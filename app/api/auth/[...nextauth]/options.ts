@@ -52,22 +52,17 @@ const options: NextAuthOptions = {
       },
       async authorize(credentials) {
         const response: any = await api.create(
-          "/auth/account/otp/validate",
+          "/auth/validate-otp",
           credentials
         );
+        // If otp code is valid return user
         if (response.status === 200) {
-          const session = await getSession();
-          const sessionData = {
-            name: response.data.users[0].name,
-            email: response.data.users[0].email,
-            image: response.data.users[0].image,
-          };
-          if (session) {
-            session.user = sessionData;
-          }
           return {
+            name: response.data.data[0].personalInfo.fullname,
+            email: response.data.data[0].personalInfo.email,
+            image: response.data.data[0].personalInfo.image.imageURL,
+            apiToken: credentials?.token,
             ...response.data,
-            token: credentials?.token,
             // Include other user data properties as needed
           };
         } else {
@@ -76,19 +71,20 @@ const options: NextAuthOptions = {
       },
     }),
   ],
-  session: { strategy: "jwt" },
+  session: {
+    strategy: "jwt",
+    maxAge: 60 * 60 * 24,
+  },
   callbacks: {
-
     // SIGN IN CALLBACK
     async signIn({ account, profile, user }) {
-      return true
+      return true;
     },
 
     // JWT CALLBACK
     async jwt({ token, user, trigger, session, account, profile }) {
-
       if (account?.provider === "google" && profile) {
-        const url = "https://api.afanotes.com/api/v1/auth/sso";
+        const url = `${process.env.API_URL}/auth/sso`;
         // Data to server
         const data = {
           fullname: profile.name,
@@ -97,12 +93,10 @@ const options: NextAuthOptions = {
           isEmailVerified: profile.email_verified,
         };
 
-        console.log('This is the data sent to api',)
-
         const response = await api.create(url, data);
 
         if (response.status === 200) {
-          console.log('This is the object on success!', response.data)
+          console.log("This is the object on success!", response.data);
           token.apiToken = response.data.token;
         } else {
           throw Error(`Problem contacting api Endpoint: ${url}`);
@@ -111,7 +105,11 @@ const options: NextAuthOptions = {
 
       if (account) {
         token.accessToken = account.access_token;
-        token.isEmailVerified = profile?.email_verified
+        token.isEmailVerified = profile?.email_verified;
+        token.email = user.email;
+        token.name = user.name;
+        token.picture = user.image;
+        token.apiToken = user.apiToken;
       }
       if (trigger === "update") {
         return { ...token, ...session.user };
@@ -127,7 +125,7 @@ const options: NextAuthOptions = {
     // SESSION CALLBACK
     async session({ session, token, user }) {
       if (token) {
-        session.user = {...user, ...session.user, ...token,};
+        session.user = { ...user, ...session.user, ...token };
       }
       return session;
     },

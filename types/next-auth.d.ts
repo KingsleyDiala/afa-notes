@@ -11,6 +11,20 @@ interface CustomProfile extends Profile {
 }
 interface CustomUser extends User {
   apiToken?: string;
+  data?: {
+    personalInfo: {
+      userId: string;
+      fullname: string;
+      email: string;
+      displayName: string;
+      image: {
+        filename: string;
+        profileId: string;
+        imageURL: string;
+        createdAt: string;
+      };
+    };
+  }[];
   // Add other properties as needed
 }
 
@@ -21,5 +35,19 @@ declare module "next-auth" {
   }
   interface User {
     apiToken?: string;
+    data?: {
+      personalInfo: {
+        userId: string;
+        fullname: string;
+        email: string;
+        displayName: string;
+        image: {
+          filename: string;
+          profileId: string;
+          imageURL: string;
+          createdAt: string;
+        };
+      };
+    }[];
   }
 };
