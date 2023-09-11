@@ -48,7 +48,7 @@ export default function Home() {
   });
 
   return (
-    <main>
+    <main className="w-full h-full">
       <ScrollToTop />
       <Header hero={hero} benefits={benefits} solutions={solutions} downloads={downloads} pricing={pricing} testimonials={testimonials} />
       <Hero scroll={hero} />
