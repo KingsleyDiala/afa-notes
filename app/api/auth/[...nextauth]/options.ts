@@ -84,7 +84,7 @@ const options: NextAuthOptions = {
     // JWT CALLBACK
     async jwt({ token, user, trigger, session, account, profile }) {
       if (account?.provider === "google" && profile) {
-        const url = `${process.env.API_URL}/auth/sso`;
+        const url = `/auth/sso`;
         // Data to server
         const data = {
           fullname: profile.name,
