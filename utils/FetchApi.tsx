@@ -17,9 +17,7 @@ import React, { ReactNode } from 'react'
 
 const FetchApi = ({children}: {children:ReactNode}) => {
   
-  useEffect(() => {
     getUserInfo();
-  }, []);
   
   return (
     <>{children}</>

@@ -14,7 +14,6 @@ import AppShell from "@/components/Dashboard/layouts/AppShell";
 import Notification from "@/components/Dashboard/notifications/Notification";
 import Transition from "@/components/Dashboard/animations/Transition";
 import { ComponentOverlay } from "@/components/Landing/overlays";
-import { ApiCore } from "@/api/helpers/apiCore";
 import FetchApi from "@/utils/FetchApi";
 import { NotificationLayout } from "@/components/Dashboard/utils";
 

@@ -1,3 +1,4 @@
+'use client'
 // Hooks
 import React, { useState } from 'react';
 import { useRedux } from '@/helpers/hooks';

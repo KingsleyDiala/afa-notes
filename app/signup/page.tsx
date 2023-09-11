@@ -1,14 +1,21 @@
-'use client'
+
 import React from 'react';
 import { Signup as SignupSection } from '@/components/Landing/sections';
-import { ApiCore } from '@/api/helpers/apiCore';
+import { Metadata } from 'next';
+import { getServerSession } from 'next-auth';
 import { redirect } from 'next/navigation';
-import { useSession } from 'next-auth/react';
 
-const Signup = () => {
-  const session = useSession();
-  // Instantiate Api
-  const api = new ApiCore();
+export const metadata: Metadata = {
+  title: "Sign Up | AFA Notes",
+  description: "Create new account.",
+};
+
+const Signup = async () => {
+
+  const session = await getServerSession();
+
+  // Redirect to dashboard if user in session
+  if (session) redirect('/dashboard');
 
   return (
     <main>

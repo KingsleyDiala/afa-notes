@@ -62,7 +62,7 @@ function Login() {
 
 
   // Handle first form submission then saves email address form step 2
-  const handleStepOne = (values: any) => {
+  const handleSubmitStepOne = (values: any) => {
     dispatch(setLoading(true));
     const timeout = setTimeout(async () => {
       try {
@@ -104,7 +104,7 @@ function Login() {
 
   // Handle second form submission then sends email from step one
   // to server with given otp code from step two.
-  const handleStepTwo = (values: any) => {
+  const handleSubmitStepTwo = (values: any) => {
     dispatch(setLoading(true));
     const timeout = setTimeout(async () => {
       try {
@@ -178,7 +178,7 @@ function Login() {
       >
         <Box className="relative">
           <ComponentOverlay visible={loading} />
-          <form onSubmit={form.onSubmit((values) => handleStepOne(values))}>
+          <form onSubmit={form.onSubmit((values) => handleSubmitStepOne(values))}>
             <TextInput
               size="xl"
               autoFocus
@@ -252,7 +252,7 @@ function Login() {
       >
         <form
           className="relative"
-          onSubmit={stepTwo.onSubmit((values) => handleStepTwo(values))}
+          onSubmit={stepTwo.onSubmit((values) => handleSubmitStepTwo(values))}
         >
           <ComponentOverlay visible={loading} />
 
