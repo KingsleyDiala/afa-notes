@@ -12,6 +12,7 @@ import { BiCheck } from "react-icons/bi";
 import { AiOutlineUser } from "react-icons/ai";
 import { BsGlobe } from 'react-icons/bs';
 import { PiBuildings } from 'react-icons/pi';
+import Link from "next/link";
 
 // Helper
 import { ApiCore } from "@/api/helpers/apiCore";
@@ -89,9 +90,9 @@ function Signup() {
   });
 
   // Handle submit actions Step 1
-  const handleFormSubmit1 = (values: any) => {
+  const handleSubmitStepOne = (values: any) => {
     dispatch(setLoading(true));
-    setTimeout(async () => {
+    const timeout = setTimeout(async () => {
       try {
         const url: string = "/auth/register/client";
         const response:any = await api.create(url, values);
@@ -139,14 +140,16 @@ function Signup() {
         dispatch(setLoading(false));
       }
 
-    }, 1000);
+    }, 500);
+
+    return () => clearTimeout(timeout);
   };
 
   // Handle submit actions Step 1
-  const handleFormSubmit2 = (values: any) => {
+  const handleSubmitStepTwo = (values: any) => {
     
     dispatch(setLoading(true));
-    setTimeout(async () => {
+    const timeout = setTimeout(async () => {
       try {
         const body = {...values, token: user.token}
         const url: string = "/auth/account/otp/verify";
@@ -182,14 +185,16 @@ function Signup() {
           console.log(error); // Log other errors (e.g., network issues)
         }
       }
-    }, 1000);
+    }, 500);
+
+    return () => clearTimeout(timeout);
   };
 
   // Handle submit step 3
-  const handleFormSubmit3 = async (values: any) => {
+  const handleSubmitStepThree = async (values: any) => {
     const newValues = {...values, token: user.token}
     dispatch(setLoading(true));
-    setTimeout(async () => {
+    const timeout = setTimeout(async () => {
       try {
         console.log(newValues);
         const url: string = `/auth/register/client`;
@@ -225,15 +230,17 @@ function Signup() {
         }
         dispatch(setLoading(false));
       }
-    }, 1000);
+    }, 500);
+
+    return () => clearTimeout(timeout);
   };
 
   // Handle submit actions Step 1
-  const handleFormSubmit4 = async (value: any) => {
+  const handleSubmitStepFour = async (value: any) => {
     const values = {...value, token: user.token}
     dispatch(setLoading(true));
 
-    setTimeout(async () => {
+    const timeout = setTimeout(async () => {
       try {
         
         const url: string = "/auth/register/client/collaborator/";
@@ -266,14 +273,16 @@ function Signup() {
           console.log(error); // Log other errors (e.g., network issues)
         }
       }
-    }, 1000);
+    }, 500);
+
+    return () => clearTimeout(timeout);
   };
 
   return (
     <>
       <form
         className="relative"
-        onSubmit={stepOne.onSubmit((values) => handleFormSubmit1(values))}
+        onSubmit={stepOne.onSubmit((values) => handleSubmitStepOne(values))}
       >
         <ComponentOverlay visible={loading} />
         <Transition
@@ -309,7 +318,13 @@ function Signup() {
                     Continue with email
                   </button>
                 </div>
-                <p className="mt-[30px] text-textBody text-[14px] sm:mt-[50px] lg:text-[20px]">
+                <p className="mt-[20px] text-textBody text-[14px] sm:mt-[20px] lg:text-[17px]">
+                  Already have an account?{" "}
+                  <span className="underline hover:text-accent">
+                    <Link href={'/login'}>Sign in</Link>
+                  </span>
+                </p>
+                <p className="mt-[30px] text-textBody text-[14px] sm:mt-[30px] lg:text-[20px]">
                   By clicking “Continue with Email” above, you acknowledge that
                   you have read and understood, and agree to{" "}
                   <span className="underline">AFAnotes Terms & Conditions</span>{" "}
@@ -323,7 +338,7 @@ function Signup() {
 
       <form
         className="relative"
-        onSubmit={stepTwo.onSubmit((values) => handleFormSubmit2(values))}
+        onSubmit={stepTwo.onSubmit((values) => handleSubmitStepTwo(values))}
       >
         <ComponentOverlay visible={loading} />
         {/* STEP ONE */}
@@ -365,7 +380,7 @@ function Signup() {
 
       <form
         className="relative"
-        onSubmit={stepThree.onSubmit((values) => handleFormSubmit3(values))}
+        onSubmit={stepThree.onSubmit((values) => handleSubmitStepThree(values))}
       >
         <ComponentOverlay visible={loading} />
         {/* STEP TWO */}
@@ -410,7 +425,7 @@ function Signup() {
 
       <form
         className="relative"
-        onSubmit={stepFour.onSubmit((values) => handleFormSubmit4(values))}
+        onSubmit={stepFour.onSubmit((values) => handleSubmitStepFour(values))}
       >
         <ComponentOverlay visible={loading} />
         {/* STEP THREE */}
@@ -436,7 +451,7 @@ function Signup() {
                     setData((current) => [...current, item]);
                     return item;
                   }}
-                  {...stepFour.getInputProps('emails')}
+                  {...stepFour.getInputProps("emails")}
                   className="sm:w-[470px] md:w-[600px]"
                 />
 

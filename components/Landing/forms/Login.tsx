@@ -31,18 +31,6 @@ import { setLoggedInUser } from '@/redux/Auth/AuthReducer';
 
 function Login() {
 
-  const [example, setExample] = useState<any>();
-
-  const test = async () => {
-    const response: any = await api.create("/auth/account/otp/validate", {
-      token:
-        "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY0ZDc0NTc2MmQ2YWRkZmNmNThmZjllYiIsIm5hbWUiOiJLaW5nc2xleSBEaWFsYSIsImVtYWlsIjoiZGlhbGFraW5nc2xleTJAZ21haWwuY29tIiwiZGlzcGxheU5hbWUiOiJLaW5nc2xleSBEaWFsYSIsIndvcmtzcGFjZUlEIjoiNjRkNzQ1NzYyZDZhZGRmY2Y1OGZmOWU5IiwidmVyaWZpZWQiOnRydWUsImlzQWRtaW4iOnRydWUsImlhdCI6MTY5MjAzMjc2MywiZXhwIjoxNjkyMjA1NTYzfQ.oZSTQOwAf6RImyvgK4eA10oVHcSjO9Xad-xXolQASzzw1s3yR-iXKcRUcZka3E99Ee-7v45_xRu0vjWP9lYxAEAjWaCy0fsSWuJz2Ot6KPRsAgcbHtmIAFTQh8F5jcXPa432W_mXYCMVUu-_kc2Zi0NlviYTtdv8OBrzHpeEVIW0_7TUj54l040N2oFg-sLD1X9bV27m_GzwjCmmr0GIX03cIXrjatngBggNL4wRPs1uAnylPGZRc-kuPsIwiPtISyyoQqBdhIJHl9Fp2pdMHso-JTi7gZ6sRE874YwpEWFA7ahvhu0EUIFeEOzX3DT7500lpObvWX8U9ziXMEhcPg",
-      otpCode: "688293",
-    });
-    setExample((prev: any) => ({...prev, response}))
-    console.log(response);
-  };
-
   const api = new ApiCore();
   const searchParams = useSearchParams();
   const [progress, setProgress] = useState<number>(1);
@@ -74,9 +62,9 @@ function Login() {
 
 
   // Handle first form submission then saves email address form step 2
-  const handleFormSubmit1 = (values: any) => {
+  const handleStepOne = (values: any) => {
     dispatch(setLoading(true));
-    setTimeout(async () => {
+    const timeout = setTimeout(async () => {
       try {
         const response: any = await api.create('/auth/login', values);
         console.log(response);
@@ -110,13 +98,15 @@ function Login() {
         // Handle the error as needed, e.g., display an error message to the user.
       }
     }, 1000);
+
+    return () => clearTimeout(timeout);
   };
 
   // Handle second form submission then sends email from step one
   // to server with given otp code from step two.
-  const handleFormSubmit2 = (values: any) => {
+  const handleStepTwo = (values: any) => {
     dispatch(setLoading(true));
-    setTimeout(async () => {
+    const timeout = setTimeout(async () => {
       try {
         const response = await signIn("credentials", {
           redirect: false,
@@ -149,6 +139,8 @@ function Login() {
         // Handle the error as needed, e.g., display an error message to the user.
       }
     }, 1000);
+
+    return () => clearTimeout(timeout);
   };
 
   // HANDLE GOOGLE SIGN IN
@@ -156,7 +148,7 @@ function Login() {
 
     dispatch(setLoading(true));
 
-    setTimeout(async () => {
+    const timeout = setTimeout(async () => {
       const response: any = await signIn("google");
 
       if (!response?.error) {
@@ -167,21 +159,13 @@ function Login() {
           JSON.stringify(response?.OAuthProfile)
         );
 
-        // if (callbackUrl) {
-        //   const callbackUrlPathname = new URL(callbackUrl).pathname;
-        //   if (pathname !== callbackUrlPathname) {
-        //     window.location.replace(`${callbackUrl}`);
-        //   } else {
-        //     window.location.replace("/dashboard");
-        //   }
-        // }
-
       } else {
         console.log(response);
         console.log("Error!");
       }
     }, 1000);
 
+    return () => clearTimeout(timeout);
   };
 
   return (
@@ -194,7 +178,7 @@ function Login() {
       >
         <Box className="relative">
           <ComponentOverlay visible={loading} />
-          <form onSubmit={form.onSubmit((values) => handleFormSubmit1(values))}>
+          <form onSubmit={form.onSubmit((values) => handleStepOne(values))}>
             <TextInput
               size="xl"
               autoFocus
@@ -268,7 +252,7 @@ function Login() {
       >
         <form
           className="relative"
-          onSubmit={stepTwo.onSubmit((values) => handleFormSubmit2(values))}
+          onSubmit={stepTwo.onSubmit((values) => handleStepTwo(values))}
         >
           <ComponentOverlay visible={loading} />
 

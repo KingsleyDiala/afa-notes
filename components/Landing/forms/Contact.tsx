@@ -53,6 +53,12 @@ const Contact = () => {
 
   const handleSubmit = (event: any) => {
     setLoading(true);
+    const timeout = setTimeout(() => {
+
+      setLoading(false);
+    }, 500);
+
+    return () => clearTimeout(timeout);
   };
 
   return (
