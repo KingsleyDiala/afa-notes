@@ -9,6 +9,7 @@ import { SessionProvider } from 'next-auth/react';
 import { AnimatePresence } from 'framer-motion';
 import { ComponentOverlay } from '@/components/Landing/overlays';
 import { useEffect, useState } from 'react';
+import Transition from '@/components/Dashboard/animations/Transition';
 
 
 const metadata: Metadata = {
@@ -27,7 +28,7 @@ export default function RootLayout({
   useEffect(() => {
     const timeout = setTimeout(() => {
       setIsLoading(false);
-    }, 500)
+    }, 300)
 
     return () => clearTimeout(timeout);
   }, []);
@@ -39,7 +40,14 @@ export default function RootLayout({
             <MantineProvider withGlobalStyles withNormalizeCSS>
               <html lang="en">
                 <body className="relative">
-                  {isLoading ? <ComponentOverlay visible={true} /> : children}
+                {isLoading ? <ComponentOverlay visible={true} /> : (
+                  <Transition
+                    mounted={isLoading === false}
+                    entryTransition={"fade"}
+                    duration={500}
+                    exitDuration={300}
+                  >{children}</Transition>
+                  )}
                 </body>
               </html>
             </MantineProvider>
