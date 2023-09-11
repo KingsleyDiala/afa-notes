@@ -23,7 +23,6 @@ export const metadata: Metadata = {
   description: "Manage Account and profile information.",
 };
 
-const api = new ApiCore();
 
 export default async function RootLayout({
   children,

@@ -84,7 +84,7 @@ function AddMember({members}:{members: DefaultUsers[]}) {
   // Handle form submission to DB
   const handleSubmit = (values:formData) => {
     setLoading(true);
-    setTimeout(async () => {
+    const timeout = setTimeout(async () => {
       try {
         const url = "/auth/register/client/collaborator";
         const newUrl =
@@ -107,10 +107,12 @@ function AddMember({members}:{members: DefaultUsers[]}) {
         }
         
       } catch (error) {
-        console.log('Error sending invited emails to server!',error);
+        console.log('Error sending invited emails to server!', error);
       };
       setLoading(false);
-    }, 1000)
+    }, 500);
+
+    return () => clearTimeout(timeout);
   };
 
   return (

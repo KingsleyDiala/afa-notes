@@ -154,7 +154,7 @@ export default function Profile() {
       },
     };
     
-    setTimeout(async () => {
+    const timeout = setTimeout(async () => {
       // api url
       const url = "/auth/profile/user-company-update";
       // Send request to server
@@ -177,8 +177,9 @@ export default function Profile() {
         console.log('Error updating Information: ', response.data)
         setLoading(false);
       }
-    }, 1000);
+    }, 500);
     
+    return () => clearTimeout(timeout);
   };
 
 

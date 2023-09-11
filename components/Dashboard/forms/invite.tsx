@@ -37,7 +37,7 @@ const Invite = () => {
   const [reload, setReload] = useState<boolean>(false);
 
   const [loading, setLoading] = useState<boolean>(false);
-  const { selector, dispatch } = useRedux();
+  const { selector } = useRedux();
 
   // Users in company
   const users: UsersType[] | undefined = selector(
@@ -96,7 +96,7 @@ const Invite = () => {
   // Handle Submit request
   const handleSubmit = (values: formData) => {
     setLoading(true);
-    setTimeout(async () => {
+    const timeout = setTimeout(async () => {
       try {
         const url = "/auth/register/client/collaborator";
         const newUrl =
@@ -126,7 +126,9 @@ const Invite = () => {
         console.log("Error sending invited emails to server!", error);
       }
       setLoading(false);
-    }, 1000);
+    }, 500);
+
+    return () => clearTimeout(timeout);
   };
 
   return (

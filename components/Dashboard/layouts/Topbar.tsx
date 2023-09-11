@@ -1,4 +1,4 @@
-import {useState} from 'react';
+
 import { useSession } from 'next-auth/react';
 import {useHover} from '@/helpers/hooks';
 
@@ -8,6 +8,7 @@ import Image from 'next/image';
 import Greeting from '../greeting';
 import Transition from '../animations/Transition';
 import SignOut from '@/auth/utils/SignOut';
+import Link from 'next/link';
 
 // Icons
 import { BsChatLeftText, BsBell } from "react-icons/bs";
@@ -24,7 +25,9 @@ const Topbar = () => {
   return (
     <div className="hidden md:flex h-[100px] items-center justify-end bg-primary w-full ">
       <div className="absolute left-10">
-        <Image src={logo} alt="Logo" width={69} height={69} priority />
+        <Link href={'/'}>
+          <Image src={logo} alt="Logo" width={69} height={69} priority />
+        </Link>
       </div>
       <div className="w-[calc(100vw-180px)] flex items-center justify-between px-7">
         <Greeting />
@@ -50,9 +53,7 @@ const Topbar = () => {
           </Indicator>
 
           <div ref={ref} className="relative">
-            <div
-              className="relative w-[60px] h-[60px] cursor-pointer rounded-full flex justify-center items-center overflow-hidden"
-            >
+            <div className="relative w-[60px] h-[60px] cursor-pointer rounded-full flex justify-center items-center overflow-hidden">
               {session?.user ? (
                 <Image
                   src={session?.user?.image || photo}
@@ -71,9 +72,7 @@ const Topbar = () => {
               mounted={hovered}
               exitDuration={200}
             >
-              <div
-                className="flex flex-col gap-y-2 items-center justify-center px-3 py-2 rounded-lg bg-primary right-0 z-[10] absolute shadow-[0px_2px_5px_1px_rgba(0,0,0,0.1)]"
-              >
+              <div className="flex flex-col gap-y-2 items-center justify-center px-3 py-2 rounded-lg bg-primary right-0 z-[10] absolute shadow-[0px_2px_5px_1px_rgba(0,0,0,0.1)]">
                 <div
                   onClick={() => SignOut()}
                   className="flex items-center justify-between gap-x-2 text-accent cursor-pointer font-[600] w-[200px] hover:bg-accent-light transition-all ease-in-out duration-200 bg-opacity-2 px-5 py-2 rounded-md"
