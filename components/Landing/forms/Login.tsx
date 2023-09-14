@@ -154,7 +154,7 @@ function Login() {
     dispatch(setLoading(true));
 
     const timeout = setTimeout(async () => {
-      const response: any = await signIn("google");
+      const response: any = await signIn("google", {redirect: true});
 
       if (!response?.error) {
 

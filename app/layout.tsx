@@ -34,26 +34,38 @@ export default function RootLayout({
   }, []);
 
   return (
-      <SessionProvider>
-        <Provider store={store}>
-          <AnimatePresence>
-            <MantineProvider withGlobalStyles withNormalizeCSS>
-              <html lang="en">
-                <body className="relative">
-                {isLoading ? <ComponentOverlay visible={true} /> : (
+    <SessionProvider>
+      <Provider store={store}>
+        <AnimatePresence>
+          <MantineProvider withGlobalStyles withNormalizeCSS>
+            <html lang="en">
+              <body className="relative">
+                {isLoading ? (
+                  <Transition
+                    className='w-[100vw] h-[100vh]'
+                    mounted={isLoading === true}
+                    entryTransition={"fade"}
+                    duration={100}
+                    exitDuration={100}
+                  >
+                    <ComponentOverlay visible={true} />
+                  </Transition>
+                ) : (
                   <Transition
                     mounted={isLoading === false}
                     entryTransition={"fade"}
                     duration={500}
                     exitDuration={300}
-                  >{children}</Transition>
-                  )}
-                </body>
-              </html>
-            </MantineProvider>
-          </AnimatePresence>
-        </Provider>
-      </SessionProvider>
+                  >
+                    {children}
+                  </Transition>
+                )}
+              </body>
+            </html>
+          </MantineProvider>
+        </AnimatePresence>
+      </Provider>
+    </SessionProvider>
   );
 };
 

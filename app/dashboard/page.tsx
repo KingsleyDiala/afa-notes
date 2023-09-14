@@ -28,6 +28,7 @@ const Page = () => {
   const warning = selector((state) => state.App.Notification.warning);
   const error = selector((state) => state.App.Notification.error);
 
+
   return (
     <div className=" w-[100%] bg-primary flex items-center justify-center rounded-xl sm:px-3 ">
       <div className="flex flex-col justify-center items-center w-[95%] py-[30px] gap-y-10 sm:items-start sm:py-[40px]">

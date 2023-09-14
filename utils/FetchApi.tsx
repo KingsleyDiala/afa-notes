@@ -1,7 +1,6 @@
 'use client'
 // Hooks
 import { useSession } from "next-auth/react";
-import { useEffect } from "react";
 
 // components
 import { useRedux } from "@/helpers/hooks";

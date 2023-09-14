@@ -96,27 +96,21 @@ const options: NextAuthOptions = {
         const response = await api.create(url, data);
 
         if (response.status === 200) {
-          console.log("This is the object on success!", response.data);
-          token.apiToken = response.data.token;
+
+          if (account) {
+            token.email = user.email;
+            token.name = user.name;
+            token.picture = user.image;
+            token.apiToken = response.data.token;
+          }
+          
         } else {
           throw Error(`Problem contacting api Endpoint: ${url}`);
         }
       }
 
-      if (account) {
-        token.accessToken = account.access_token;
-        token.isEmailVerified = profile?.email_verified;
-        token.email = user.email;
-        token.name = user.name;
-        token.picture = user.image;
-        token.apiToken = user.apiToken;
-      }
       if (trigger === "update") {
         return { ...token, ...session.user };
-      }
-
-      if (user) {
-        return { ...token, id: user.id, email: user.email, name: user.name };
       }
 
       return token;
@@ -132,7 +126,7 @@ const options: NextAuthOptions = {
     // Other callbacks...
   },
 
-  secret: process.env.NEXTAUTH_SECRET as string,
+  secret: process.env.NEXTAUTH_SECRET,
   debug: process.env.NODE_ENV === "development",
   pages: {
     signIn: "/login",

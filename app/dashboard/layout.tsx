@@ -1,15 +1,11 @@
 import options from "../api/auth/[...nextauth]/options";
 import type { Metadata } from "next";
 
-// Redux
-import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
-
 // Hooks
 import { getServerSession } from "next-auth";
 import { useServerRedux } from "@/helpers/hooks/";
 
-
-// Components
+// Components;
 import AppShell from "@/components/Dashboard/layouts/AppShell";
 import Notification from "@/components/Dashboard/notifications/Notification";
 import Transition from "@/components/Dashboard/animations/Transition";
@@ -102,4 +98,4 @@ function AlertState() {
   const error = selector((state) => state.App.Notification.error);
 
   return {success, warning, error}
-}
+};
