@@ -12,6 +12,7 @@ import Transition from "@/components/Dashboard/animations/Transition";
 import { ComponentOverlay } from "@/components/Landing/overlays";
 import FetchApi from "@/utils/FetchApi";
 import { NotificationLayout } from "@/components/Dashboard/utils";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Account & Profile | Dashboard | AFA Notes",
@@ -24,8 +25,12 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
   }) {
-  
+
   const session: any = await getServerSession(options);
+  
+  if (!session) {
+    redirect('/login?callbackUrl=/dashboard');
+  }
 
   const { success, warning, error } = AlertState();
 
