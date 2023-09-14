@@ -156,17 +156,17 @@ function Login() {
     const timeout = setTimeout(async () => {
       const response: any = await signIn("google", {redirect: true});
 
-      if (!response?.error) {
+      // if (!response?.error) {
 
-        sessionStorage.setItem(
-          "user",
-          JSON.stringify(response?.OAuthProfile)
-        );
+      //   sessionStorage.setItem(
+      //     "user",
+      //     JSON.stringify(response?.OAuthProfile)
+      //   );
 
-      } else {
-        console.log(response);
-        console.log("Error!");
-      }
+      // } else {
+      //   console.log(response);
+      //   console.log("Error!");
+      // }
     }, 500);
 
     return () => clearTimeout(timeout);
