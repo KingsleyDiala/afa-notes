@@ -3,8 +3,6 @@ import Credentials from 'next-auth/providers/credentials';
 import GoogleProvider from 'next-auth/providers/google';
 import { NextAuthOptions } from 'next-auth';
 import { ApiCore } from '@/api/helpers/apiCore';
-import { getSession } from 'next-auth/react';
-import Profile from '@/components/Dashboard/forms/profile';
 
 
 const api = new ApiCore();
@@ -96,14 +94,12 @@ const options: NextAuthOptions = {
         const response = await api.create(url, data);
 
         if (response.status === 200) {
-
           if (account) {
             token.email = user.email;
             token.name = user.name;
             token.picture = user.image;
             token.apiToken = response.data.token;
           }
-          
         } else {
           throw Error(`Problem contacting api Endpoint: ${url}`);
         }
@@ -126,7 +122,7 @@ const options: NextAuthOptions = {
     // Other callbacks...
   },
 
-  secret: process.env.NEXTAUTH_SECRET,
+  secret: process.env.NEXT_PUBLIC_SECRET,
   debug: process.env.NODE_ENV === "development",
   pages: {
     signIn: "/login",
