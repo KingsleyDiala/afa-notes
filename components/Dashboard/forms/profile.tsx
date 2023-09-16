@@ -1,19 +1,16 @@
-'use client'
+"use client";
 // Components
 import { ComponentOverlay } from "@/components/Landing/overlays";
 import { Group, TextInput, Select, Box, Divider } from "@mantine/core";
 
 // Hooks
 import { useState } from "react";
-import {
-  useForm,
-  hasLength,
-} from "@mantine/form";
+import { useForm, hasLength } from "@mantine/form";
 import { useSession } from "next-auth/react";
 import { useRedux } from "@/helpers/hooks";
 
 // Helpers
-import { ApiCore } from "@/api/helpers/apiCore";
+import { ApiCore } from "@/helpers/api/apiCore";
 import { setError, setSuccess } from "@/redux/Notification/NotificationReducer";
 import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
 
@@ -43,8 +40,6 @@ interface formDataType {
   email: string;
 }
 
-
-
 export default function Profile() {
   // Get current session
   const session = useSession();
@@ -58,12 +53,11 @@ export default function Profile() {
   // Initialize api class
   const api = new ApiCore();
 
-
   const form = useForm({
     // Initial input values
     initialValues: {
       fullName: user?.personalInfo?.fullname || "",
-      email: user?.personalInfo?.email || '',
+      email: user?.personalInfo?.email || "",
       displayName: user?.personalInfo?.displayName || "",
       phone: user?.personalInfo?.personalNumber || "",
       status: user?.personalInfo?.status || "",
@@ -153,7 +147,7 @@ export default function Profile() {
         },
       },
     };
-    
+
     const timeout = setTimeout(async () => {
       // api url
       const url = "/auth/profile/user-company-update";
@@ -162,9 +156,15 @@ export default function Profile() {
       // Check if successful
       if (response.status === 200) {
         dispatch(setLoggedInUser(response.data));
-        dispatch(setSuccess({notify: true, message:'Profile updated!', title:'Success!'}))
+        dispatch(
+          setSuccess({
+            notify: true,
+            message: "Profile updated!",
+            title: "Success!",
+          })
+        );
         setLoading(false);
-      } 
+      }
       // If unsuccessful, return error with notification
       else {
         dispatch(
@@ -174,237 +174,236 @@ export default function Profile() {
             title: "DB Error",
           })
         );
-        console.log('Error updating Information: ', response.data)
+        console.log("Error updating Information: ", response.data);
         setLoading(false);
       }
     }, 500);
-    
+
     return () => clearTimeout(timeout);
   };
 
-
   return (
-      <Box
-        className="relative"
-        component="form"
-        onSubmit={form.onSubmit((values) => handleFormSubmit(values))}>
-        
-        <ComponentOverlay visible={loading} />
+    <Box
+      className="relative"
+      component="form"
+      onSubmit={form.onSubmit((values) => handleFormSubmit(values))}
+    >
+      <ComponentOverlay visible={loading} />
 
-        {/* PERSONAL INFORMATION SECTION */}
-        <Divider
-          my="xs"
-          label="Personal information"
-          labelPosition="center"
-          className="w-full mb-7 lg:max-w-[840px]"
-          size={"xs"}
-        />
-        <div className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-5 sm:gap-y-10 lg:gap-x-10">
-          <TextInput
-            label="Full name"
-            placeholder="William Jones"
-            {...form.getInputProps("fullName")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
-
-          <TextInput
-            label="Display name"
-            placeholder="William Jones"
-            {...form.getInputProps("displayName")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
-
-          <TextInput
-            label="Email"
-            placeholder="Enter Email"
-            {...form.getInputProps("email")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
-
-          <Select
-            radius={"md"}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            label="Status"
-            size="lg"
-            data={statusData}
-            placeholder="Create or select status"
-            searchable
-            creatable
-            getCreateLabel={(query) => `+ Create ${query}`}
-            onCreate={(query) => {
-              const value = query;
-              const item = { value: query, label: query };
-              setStatusData((current) => [...current, item]);
-              return value;
-            }}
-            {...form.getInputProps("status")}
-          />
-
-          <TextInput
-            label="Phone"
-            placeholder="Enter Phone number"
-            {...form.getInputProps("phone")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
-
-          <TextInput
-            label="Address"
-            placeholder="Enter Address"
-            {...form.getInputProps("street")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
-
-          <TextInput
-            label="City"
-            placeholder="Enter City"
-            {...form.getInputProps("city")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
-
-          <TextInput
-            label="State"
-            placeholder="Enter State (optional)"
-            {...form.getInputProps("state")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
-
-          <TextInput
-            label="ZipCode"
-            placeholder="Enter Zip code or Postcode"
-            {...form.getInputProps("zipCode")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
-
-          <Select
-            data={countries}
-            label="Country"
-            placeholder="Select your country"
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-            searchable
-            {...form.getInputProps("country")}
-          />
-        </div>
-
-        {/* BUSINESS INFORMATION  */}
-        <Divider
-          my="xs"
-          label="Business information"
-          labelPosition="center"
-          className="w-full mb-7 mt-10 lg:max-w-[840px]"
-          size={"xs"}
+      {/* PERSONAL INFORMATION SECTION */}
+      <Divider
+        my="xs"
+        label="Personal information"
+        labelPosition="center"
+        className="w-full mb-7 lg:max-w-[840px]"
+        size={"xs"}
+      />
+      <div className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-5 sm:gap-y-10 lg:gap-x-10">
+        <TextInput
+          label="Full name"
+          placeholder="William Jones"
+          {...form.getInputProps("fullName")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
         />
 
-        <div className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-5 sm:gap-y-10 lg:gap-x-10">
-          <TextInput
-            label="Business name"
-            placeholder="Enter Business name"
-            {...form.getInputProps("businessName")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
+        <TextInput
+          label="Display name"
+          placeholder="William Jones"
+          {...form.getInputProps("displayName")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
 
-          <TextInput
-            label="Business domain"
-            placeholder="Enter Business domain"
-            {...form.getInputProps("businessDomain")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
+        <TextInput
+          label="Email"
+          placeholder="Enter Email"
+          {...form.getInputProps("email")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
 
-          <TextInput
-            label="Business tax ID"
-            placeholder="Enter Business tax ID"
-            {...form.getInputProps("businessTaxId")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
+        <Select
+          radius={"md"}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          label="Status"
+          size="lg"
+          data={statusData}
+          placeholder="Create or select status"
+          searchable
+          creatable
+          getCreateLabel={(query) => `+ Create ${query}`}
+          onCreate={(query) => {
+            const value = query;
+            const item = { value: query, label: query };
+            setStatusData((current) => [...current, item]);
+            return value;
+          }}
+          {...form.getInputProps("status")}
+        />
 
-          <TextInput
-            label="Business Phone"
-            placeholder="Enter Business Phone"
-            {...form.getInputProps("businessPhone")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
+        <TextInput
+          label="Phone"
+          placeholder="Enter Phone number"
+          {...form.getInputProps("phone")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
 
-          <TextInput
-            label="Business Address"
-            placeholder="Enter Business address"
-            {...form.getInputProps("businessStreet")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
+        <TextInput
+          label="Address"
+          placeholder="Enter Address"
+          {...form.getInputProps("street")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
 
-          <TextInput
-            label="City"
-            placeholder="Enter City"
-            {...form.getInputProps("businessCity")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
+        <TextInput
+          label="City"
+          placeholder="Enter City"
+          {...form.getInputProps("city")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
 
-          <TextInput
-            label="State"
-            placeholder="Enter State (optional)"
-            {...form.getInputProps("businessState")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
+        <TextInput
+          label="State"
+          placeholder="Enter State (optional)"
+          {...form.getInputProps("state")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
 
-          <TextInput
-            label="Zip Code"
-            placeholder="Enter Zip code or Postcode"
-            {...form.getInputProps("businessZipCode")}
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-          />
+        <TextInput
+          label="ZipCode"
+          placeholder="Enter Zip code or Postcode"
+          {...form.getInputProps("zipCode")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
 
-          <Select
-            data={countries}
-            label="Country"
-            placeholder="Select Enter country"
-            className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
-            size="lg"
-            radius={"md"}
-            searchable
-            {...form.getInputProps("businessCountry")}
-          />
-        </div>
+        <Select
+          data={countries}
+          label="Country"
+          placeholder="Select your country"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+          searchable
+          {...form.getInputProps("country")}
+        />
+      </div>
 
-        <Group className="mt-10 sm:min-w-[100%] flex justify-center items-center sm:justify-start">
-          <button
-            type="submit"
-            className={`border-[2px] border-solid border-accent bg-accent text-primary text-md  px-20 xs:px-6 py-2 xs:py-3 sm:py-3 sm:px-10 rounded-md shadow-s transition-all duration-[.2s] ease-in active:transform active:scale-[.95] lg:px-20 lg:py-4 md:hover:bg-primary md:hover:text-accent`}
-          >
-            Submit
-          </button>
-        </Group>
-      </Box>
-    )
+      {/* BUSINESS INFORMATION  */}
+      <Divider
+        my="xs"
+        label="Business information"
+        labelPosition="center"
+        className="w-full mb-7 mt-10 lg:max-w-[840px]"
+        size={"xs"}
+      />
+
+      <div className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-5 sm:gap-y-10 lg:gap-x-10">
+        <TextInput
+          label="Business name"
+          placeholder="Enter Business name"
+          {...form.getInputProps("businessName")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="Business domain"
+          placeholder="Enter Business domain"
+          {...form.getInputProps("businessDomain")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="Business tax ID"
+          placeholder="Enter Business tax ID"
+          {...form.getInputProps("businessTaxId")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="Business Phone"
+          placeholder="Enter Business Phone"
+          {...form.getInputProps("businessPhone")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="Business Address"
+          placeholder="Enter Business address"
+          {...form.getInputProps("businessStreet")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="City"
+          placeholder="Enter City"
+          {...form.getInputProps("businessCity")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="State"
+          placeholder="Enter State (optional)"
+          {...form.getInputProps("businessState")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <TextInput
+          label="Zip Code"
+          placeholder="Enter Zip code or Postcode"
+          {...form.getInputProps("businessZipCode")}
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+        />
+
+        <Select
+          data={countries}
+          label="Country"
+          placeholder="Select Enter country"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          size="lg"
+          radius={"md"}
+          searchable
+          {...form.getInputProps("businessCountry")}
+        />
+      </div>
+
+      <Group className="mt-10 sm:min-w-[100%] flex justify-center items-center sm:justify-start">
+        <button
+          type="submit"
+          className={`border-[2px] border-solid border-accent bg-accent text-primary text-md  px-20 xs:px-6 py-2 xs:py-3 sm:py-3 sm:px-10 rounded-md shadow-s transition-all duration-[.2s] ease-in active:transform active:scale-[.95] lg:px-20 lg:py-4 md:hover:bg-primary md:hover:text-accent`}
+        >
+          Submit
+        </button>
+      </Group>
+    </Box>
+  );
 }

@@ -1,23 +1,23 @@
-'use client'
+"use client";
 
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 // Hooks
-import { useForm } from '@mantine/form';
-import { useRedux } from '@/helpers/hooks';
-import { useSession } from 'next-auth/react';
+import { useForm } from "@mantine/form";
+import { useRedux } from "@/helpers/hooks";
+import { useSession } from "next-auth/react";
 
 // Components
-import { MultiSelect } from '@mantine/core';
-import { ComponentOverlay } from '@/components/Landing/overlays';
+import { MultiSelect } from "@mantine/core";
+import { ComponentOverlay } from "@/components/Landing/overlays";
 
 // Helpers
-import { ApiCore } from '@/api/helpers/apiCore';
-import { setSuccess } from '@/redux/Notification/NotificationReducer';
-import { showSuccessNotification } from '@/utils/NotificationService';
+import { ApiCore } from "@/helpers/api/apiCore";
+import { setSuccess } from "@/redux/Notification/NotificationReducer";
+import { showSuccessNotification } from "@/utils/NotificationService";
 
 // Types
-import { UsersType, LoggedInUserType } from '@/types';
+import { UsersType, LoggedInUserType } from "@/types";
 
 interface DefaultUsers {
   value: string;
@@ -29,7 +29,6 @@ interface formData {
 }
 
 const api = new ApiCore();
-
 
 const Invite = () => {
   // Default Data to display
@@ -52,7 +51,7 @@ const Invite = () => {
 
   const usersEmailArray: string[] = [];
   // Members array with value and label key
-  const members: DefaultUsers[] | undefined = []
+  const members: DefaultUsers[] | undefined = [];
 
   //Save all user email to data
   if (users) {
@@ -114,7 +113,7 @@ const Invite = () => {
         } else {
           // Send data to server
           const response = await api.update(url, data);
-          
+
           if (response.status === 200) {
             // close modal
             close();
@@ -135,7 +134,7 @@ const Invite = () => {
     <div>
       <form
         className="relative"
-        onSubmit={teamMembersForm.onSubmit(values => handleSubmit(values))}
+        onSubmit={teamMembersForm.onSubmit((values) => handleSubmit(values))}
       >
         <ComponentOverlay visible={loading} />
         {/* STEP THREE */}
@@ -176,6 +175,6 @@ const Invite = () => {
       </form>
     </div>
   );
-}
+};
 
 export default Invite;

@@ -1,6 +1,6 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import { getSession } from "next-auth/react";
-import { ApiCore } from "@/api/helpers/apiCore";
+import { ApiCore } from "@/helpers/api/apiCore";
 
 const api = new ApiCore();
 

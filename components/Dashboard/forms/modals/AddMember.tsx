@@ -1,4 +1,4 @@
-'use Client';
+"use Client";
 // Hooks
 import { useDisclosure } from "@mantine/hooks";
 import { useForm } from "@mantine/form";
@@ -11,7 +11,7 @@ import { Modal, Group, MultiSelect } from "@mantine/core";
 import { ComponentOverlay } from "@/components/Landing/overlays";
 
 // Helper
-import { ApiCore } from "@/api/helpers/apiCore";
+import { ApiCore } from "@/helpers/api/apiCore";
 import { showSuccessNotification } from "@/utils/NotificationService";
 
 // Types
@@ -19,7 +19,7 @@ import { UsersType, LoggedInUserType } from "@/types";
 interface DefaultUsers {
   value: string;
   label: string;
-};
+}
 
 interface formData {
   team_members: string[];
@@ -27,20 +27,21 @@ interface formData {
 
 const api = new ApiCore();
 
-
-function AddMember({members}:{members: DefaultUsers[]}) {
+function AddMember({ members }: { members: DefaultUsers[] }) {
   const [opened, { open, close }] = useDisclosure(false);
   const [loading, setLoading] = useState<boolean>(false);
   const { selector } = useRedux();
 
   // Users in company
-  const users: UsersType[] | undefined = selector(state => state.App.Auth.loggedInUser?.users);
+  const users: UsersType[] | undefined = selector(
+    (state) => state.App.Auth.loggedInUser?.users
+  );
 
-  const {data: session}: {data: any} = useSession();
-  
+  const { data: session }: { data: any } = useSession();
+
   // Default Data to display
   const [data, setData] = useState<DefaultUsers[] | []>([]);
-  const [reload, setReload] = useState<boolean>(false)
+  const [reload, setReload] = useState<boolean>(false);
 
   const usersEmailArray: string[] = [];
 
@@ -50,7 +51,6 @@ function AddMember({members}:{members: DefaultUsers[]}) {
       usersEmailArray.push(`${user.email}`);
     });
   }
-  
 
   // Use Form hook
   const form = useForm({
@@ -67,7 +67,7 @@ function AddMember({members}:{members: DefaultUsers[]}) {
   });
 
   // Check if arrays have the same emails
-  function arrayHasSameEmails(array1: string[], array2:string[]) {
+  function arrayHasSameEmails(array1: string[], array2: string[]) {
     if (array1.length !== array2.length) {
       return false; // Different lengths, cannot have the same values
     }
@@ -77,12 +77,15 @@ function AddMember({members}:{members: DefaultUsers[]}) {
 
   // Check if email is registered to a user on workspace
   // Returns true or false
-  function emailExists(emailToCheck:string, emailArray:DefaultUsers[]): boolean {
+  function emailExists(
+    emailToCheck: string,
+    emailArray: DefaultUsers[]
+  ): boolean {
     return emailArray.some((obj) => obj.value === emailToCheck);
-  };
+  }
 
   // Handle form submission to DB
-  const handleSubmit = (values:formData) => {
+  const handleSubmit = (values: formData) => {
     setLoading(true);
     const timeout = setTimeout(async () => {
       try {
@@ -91,12 +94,14 @@ function AddMember({members}:{members: DefaultUsers[]}) {
           "http://localhost:8080/api/v1/auth/register/client/collaborator";
         const data = {
           email: values.team_members,
-          token: session?.user?.apiToken
-        }
-        
+          token: session?.user?.apiToken,
+        };
 
         if (arrayHasSameEmails(values.team_members, usersEmailArray)) {
-          form.setFieldError('team_members', 'No new email added. Check again!')
+          form.setFieldError(
+            "team_members",
+            "No new email added. Check again!"
+          );
         } else {
           // Send data to server
           const response = await api.update(url, data);
@@ -105,10 +110,9 @@ function AddMember({members}:{members: DefaultUsers[]}) {
           // Display notification
           showSuccessNotification("Invitation has been sent!");
         }
-        
       } catch (error) {
-        console.log('Error sending invited emails to server!', error);
-      };
+        console.log("Error sending invited emails to server!", error);
+      }
       setLoading(false);
     }, 500);
 
@@ -184,4 +188,3 @@ function AddMember({members}:{members: DefaultUsers[]}) {
 }
 
 export default AddMember;
-

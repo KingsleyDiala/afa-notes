@@ -1,21 +1,20 @@
-'use client'
+"use client";
 // Hooks
 import { hasLength, useForm } from "@mantine/form";
 import { useState } from "react";
 import { useRedux } from "@/helpers/hooks";
-
 
 // Icons
 import { LiaEnvelopeSolid } from "react-icons/lia";
 import { IoCopy } from "react-icons/io5";
 import { BiCheck } from "react-icons/bi";
 import { AiOutlineUser } from "react-icons/ai";
-import { BsGlobe } from 'react-icons/bs';
-import { PiBuildings } from 'react-icons/pi';
+import { BsGlobe } from "react-icons/bs";
+import { PiBuildings } from "react-icons/pi";
 import Link from "next/link";
 
 // Helper
-import { ApiCore } from "@/api/helpers/apiCore";
+import { ApiCore } from "@/helpers/api/apiCore";
 import { setProgress } from "@/redux/progress/progressReducer";
 import { setLoading } from "@/redux/loading/LoadingReducer";
 import { setError } from "@/redux/Notification/NotificationReducer";
@@ -33,12 +32,10 @@ import { ComponentOverlay } from "../overlays";
 
 // Types
 
-
 // Instantiate ApiCore
 const api = new ApiCore();
 
 function Signup() {
-
   // State Values
   const [user, setUser] = useState<any>({});
   const { dispatch, selector } = useRedux();
@@ -58,7 +55,9 @@ function Signup() {
       name: (value) => {
         const names = value.split(" ");
         const validNames = names.every((name) => name.length >= 2);
-        return validNames && names.length > 1 ? null : "Both names must have at least 2 letters";
+        return validNames && names.length > 1
+          ? null
+          : "Both names must have at least 2 letters";
       },
     },
   });
@@ -84,8 +83,7 @@ function Signup() {
     initialValues: { emails: "" },
     // functions will be used to validate values at corresponding key
     validate: {
-      emails: (value) =>
-        /^\S+@\S+$/.test(value) ? null : "Invalid email",
+      emails: (value) => (/^\S+@\S+$/.test(value) ? null : "Invalid email"),
     },
   });
 
@@ -95,11 +93,11 @@ function Signup() {
     const timeout = setTimeout(async () => {
       try {
         const url: string = "/auth/register/client";
-        const response:any = await api.create(url, values);
+        const response: any = await api.create(url, values);
 
         // Handle success response
         if (response?.status === 200) {
-          setUser({...response.data});
+          setUser({ ...response.data });
           dispatch(setProgress(progress + 1));
           console.log(user);
           console.log(response);
@@ -110,21 +108,19 @@ function Signup() {
             setError({
               notify: true,
               message: "Something went wrong. Contact support.",
-              title: '400 Bad Request',
+              title: "400 Bad Request",
             })
           );
           console.log(response);
         }
         dispatch(setLoading(false));
-      }
-      catch (error: any) {
+      } catch (error: any) {
         // Handle AxiosError (failed request)
         if (error.response) {
           const status = error.response.status;
           const data = error.response.data;
 
           console.log(error.response);
-          
 
           if (status === 409) {
             stepOne.setFieldError("email", "User already exists!");
@@ -139,7 +135,6 @@ function Signup() {
         }
         dispatch(setLoading(false));
       }
-
     }, 500);
 
     return () => clearTimeout(timeout);
@@ -147,11 +142,10 @@ function Signup() {
 
   // Handle submit actions Step 1
   const handleSubmitStepTwo = (values: any) => {
-    
     dispatch(setLoading(true));
     const timeout = setTimeout(async () => {
       try {
-        const body = {...values, token: user.token}
+        const body = { ...values, token: user.token };
         const url: string = "/auth/account/otp/verify";
         const response: any = await api.create(url, body);
 
@@ -160,14 +154,13 @@ function Signup() {
           setUser((prev: any) => ({ ...prev, ...response.data }));
           dispatch(setProgress(progress + 1));
           console.log(user);
-        } else if(response?.response?.status === 422) {
+        } else if (response?.response?.status === 422) {
           // Handle invalid otp code
-          stepTwo.setFieldError('otpCode', 'Invalid Code!')
+          stepTwo.setFieldError("otpCode", "Invalid Code!");
           console.log(response);
         }
         dispatch(setLoading(false));
-      }
-      catch (error: any) {
+      } catch (error: any) {
         // Handle AxiosError (failed request)
         if (error.response) {
           const status = error.response.status;
@@ -192,7 +185,7 @@ function Signup() {
 
   // Handle submit step 3
   const handleSubmitStepThree = async (values: any) => {
-    const newValues = {...values, token: user.token}
+    const newValues = { ...values, token: user.token };
     dispatch(setLoading(true));
     const timeout = setTimeout(async () => {
       try {
@@ -210,8 +203,7 @@ function Signup() {
           console.log(response);
         }
         dispatch(setLoading(false));
-      }
-      catch (error: any) {
+      } catch (error: any) {
         // Handle AxiosError (failed request)
         if (error.response) {
           const status = error.response.status;
@@ -237,12 +229,11 @@ function Signup() {
 
   // Handle submit actions Step 1
   const handleSubmitStepFour = async (value: any) => {
-    const values = {...value, token: user.token}
+    const values = { ...value, token: user.token };
     dispatch(setLoading(true));
 
     const timeout = setTimeout(async () => {
       try {
-        
         const url: string = "/auth/register/client/collaborator/";
         const response = await api.create(url, values);
 
@@ -250,7 +241,7 @@ function Signup() {
         if (response.status === 200) {
           setUser((prev: any) => ({ ...prev, ...response.data }));
           dispatch(setLoading(false));
-          window.location.href = '/dashboard';
+          window.location.href = "/dashboard";
         } else {
           // Handle other success cases or unexpected responses
           console.log(response);
@@ -321,7 +312,7 @@ function Signup() {
                 <p className="mt-[20px] text-textBody text-[14px] sm:mt-[20px] lg:text-[17px]">
                   Already have an account?{" "}
                   <span className="underline hover:text-accent">
-                    <Link href={'/login'}>Sign in</Link>
+                    <Link href={"/login"}>Sign in</Link>
                   </span>
                 </p>
                 <p className="mt-[30px] text-textBody text-[14px] sm:mt-[30px] lg:text-[20px]">

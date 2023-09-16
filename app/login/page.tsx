@@ -1,6 +1,5 @@
-
 import React from "react";
-import { ApiCore } from "@/api/helpers/apiCore";
+import { ApiCore } from "@/helpers/api/apiCore";
 import options from "../api/auth/[...nextauth]/options";
 
 // Components
@@ -27,8 +26,8 @@ const Login = async () => {
   const session = await getServerSession(options);
 
   if (session) {
-    redirect('/dashboard');
-  };
+    redirect("/dashboard");
+  }
 
   return (
     <section className="bg-accent w-full min-h-[100vh] flex items-center justify-center">
@@ -36,7 +35,6 @@ const Login = async () => {
         <div className="flex flex-col w-[90%] h-full">
           <div className="w-[120px] flex items-center justify-center h-[120px] bg-primary border-accent rounded-full border-[10px] absolute top-[50px] right-[20px] sm:right-[50px] md:right-[80px] md:top-[60px] md:w-[150px] md:h-[150px] md:border-[12px]">
             <BiLogIn size={65} />
-    
           </div>
           <div className="relative w-[60px] h-[60px] mt-[10px] lg:absolute cursor-pointer">
             <Link href={"/"}>
@@ -45,7 +43,9 @@ const Login = async () => {
           </div>
           <div className="lg: flex flex-col justify-center lg:min-h-[100vh] w-full lg:w-[80%] lg:ml-[5%]">
             <div className="mt-[100px] w-[90%] lg:mt-0">
-              <h1 className="text-[32px] font-[700] sm:text-[43px]">Welcome Back</h1>
+              <h1 className="text-[32px] font-[700] sm:text-[43px]">
+                Welcome Back
+              </h1>
               <p className="text-[24px]">Work with email.</p>
             </div>
             <div className="mt-[30px] xs:mt-[50px] sm:w-[80%] sm:mt-[70px] md:w-[62%] max-w-[600px]">

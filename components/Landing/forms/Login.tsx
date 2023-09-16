@@ -1,35 +1,33 @@
-'use client'
+"use client";
 // Auth
-import { signIn } from 'next-auth/react';
-import { useSearchParams } from 'next/navigation'
-import { usePathname, useRouter } from 'next/navigation';
+import { signIn } from "next-auth/react";
+import { useSearchParams } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 // Hooks
 import { hasLength, useForm } from "@mantine/form";
-import { useRedux } from '@/helpers/hooks';
-import { useSession } from 'next-auth/react';
+import { useRedux } from "@/helpers/hooks";
+import { useSession } from "next-auth/react";
 
 // Icons
 import { LiaEnvelopeSolid } from "react-icons/lia";
 
 // Components
 import Link from "next/link";
-import { ComponentOverlay } from '../overlays';
+import { ComponentOverlay } from "../overlays";
 import { TextInput, Box, PinInput, Group } from "@mantine/core";
-import Transition from '@/components/Dashboard/animations/Transition';
+import Transition from "@/components/Dashboard/animations/Transition";
 
 // Icons
-import { FcGoogle } from 'react-icons/fc';
+import { FcGoogle } from "react-icons/fc";
 import { BiLogoMicrosoft } from "react-icons/bi";
 
 // Helpers
-import { setLoading } from '@/redux/loading/LoadingReducer';
-import { ApiCore } from '@/api/helpers/apiCore';
-import { useState } from 'react';
-
+import { setLoading } from "@/redux/loading/LoadingReducer";
+import { ApiCore } from "@/helpers/api/apiCore";
+import { useState } from "react";
 
 function Login() {
-
   const api = new ApiCore();
   const searchParams = useSearchParams();
   const [progress, setProgress] = useState<number>(1);
@@ -60,23 +58,25 @@ function Login() {
   const { dispatch, selector } = useRedux();
   const loading: boolean = selector((state) => state.App.LoadingState.loading);
 
-
   // Handle first form submission then saves email address form step 2
   const handleSubmitStepOne = (values: any) => {
     dispatch(setLoading(true));
     const timeout = setTimeout(async () => {
       try {
-        const response: any = await api.create('/auth/login', values);
+        const response: any = await api.create("/auth/login", values);
 
         setUserData((prev: any) => ({ ...prev, email: values.email }));
-        
+
         // if response is 200 store the response to user state and move to step 2
         if (response?.status === 200) {
           // store the Token
           setUserData((prev: any) => ({ ...prev, ...response.data }));
           // Update access token Client side
-          update({...session, user: {...session?.user, accessToken: response.data.token}})
-          setProgress(progress => progress + 1);
+          update({
+            ...session,
+            user: { ...session?.user, accessToken: response.data.token },
+          });
+          setProgress((progress) => progress + 1);
         }
         // if error 500 then email needs verification
         // Move to step 2
@@ -86,20 +86,15 @@ function Login() {
             `Account hasn't yet been verified! Check email.`
           );
         }
-          // If error 400, user not found
+        // If error 400, user not found
         else if (
           response?.response?.status === 401 ||
           response === "401: Invalid credentials / unauthorized"
         ) {
-          form.setFieldError(
-            "email",
-            `No user with that email found!`
-          );
-        };
-
+          form.setFieldError("email", `No user with that email found!`);
+        }
 
         dispatch(setLoading(false));
-
       } catch (error) {
         dispatch(setLoading(false));
         console.error("Error during sign-in:", error);
@@ -130,11 +125,10 @@ function Login() {
             } else {
               router.push("/dashboard");
             }
-          } 
-        }
-        else {
-          stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);
           }
+        } else {
+          stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);
+        }
 
         dispatch(setLoading(false));
       } catch (error) {
@@ -149,11 +143,10 @@ function Login() {
 
   // HANDLE GOOGLE SIGN IN
   const handleGoogleSignIn = () => {
-
     dispatch(setLoading(true));
 
     const timeout = setTimeout(async () => {
-      const response: any = await signIn("google", {redirect: true});
+      const response: any = await signIn("google", { redirect: true });
 
       // if (!response?.error) {
 
@@ -181,7 +174,9 @@ function Login() {
       >
         <Box className="relative">
           <ComponentOverlay visible={loading} />
-          <form onSubmit={form.onSubmit((values) => handleSubmitStepOne(values))}>
+          <form
+            onSubmit={form.onSubmit((values) => handleSubmitStepOne(values))}
+          >
             <TextInput
               size="xl"
               autoFocus
