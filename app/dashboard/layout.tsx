@@ -28,9 +28,6 @@ export default async function RootLayout({
 
   const session: any = await getServerSession(options);
   
-  if (!session) {
-    redirect('/login?callbackUrl=/dashboard');
-  }
 
   const { success, warning, error } = AlertState();
 

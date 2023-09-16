@@ -109,6 +109,13 @@ const options: NextAuthOptions = {
         }
       }
 
+      if (account?.provider === "credentials") {
+        token.email = user.email;
+        token.name = user.name;
+        token.picture = user.image;
+        token.apiToken = user.apiToken;
+      }
+
       if (trigger === "update") {
         return { ...token, ...session.user };
       }

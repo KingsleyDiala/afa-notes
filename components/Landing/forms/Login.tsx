@@ -72,7 +72,7 @@ function Login() {
         
         // if response is 200 store the response to user state and move to step 2
         if (response?.status === 200) {
-          // store the data in user Data state
+          // store the Token
           setUserData((prev: any) => ({ ...prev, ...response.data }));
           // Update access token Client side
           update({...session, user: {...session?.user, accessToken: response.data.token}})
@@ -133,8 +133,7 @@ function Login() {
           } 
         }
         else {
-            stepTwo.setFieldError("otpCode", `Invalid code! Check email.`)
-            console.log('Error!')
+          stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);
           }
 
         dispatch(setLoading(false));
