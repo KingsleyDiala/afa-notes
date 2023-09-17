@@ -232,13 +232,6 @@ function Login() {
           </>
         </Box>
 
-        {/* <button
-          onClick={test}
-          className="w-full xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]"
-        >
-          <FcGoogle size={18} className="md:transform md:scale-[1.2]" />
-          <p className="text-[12px] text-textBody sm:text-[13px]">Test Api</p>
-        </button> */}
       </Transition>
 
       {/* STEP 2 */}

@@ -29,7 +29,7 @@ const Signup = () => {
             {
               <Transition
                 timingFunction="ease"
-                mounted={progress === 0}
+                mounted={progress === 1}
                 transition="fade"
                 duration={1000}
                 exitDuration={10}
@@ -45,7 +45,7 @@ const Signup = () => {
             {
               <Transition
                 timingFunction="ease"
-                mounted={progress === 1}
+                mounted={progress === 2}
                 transition="fade"
                 duration={1000}
                 exitDuration={10}
@@ -61,7 +61,7 @@ const Signup = () => {
             {
               <Transition
                 timingFunction="ease"
-                mounted={progress === 2}
+                mounted={progress === 3}
                 transition="fade"
                 duration={1000}
                 exitDuration={10}
@@ -77,7 +77,7 @@ const Signup = () => {
             {
               <Transition
                 timingFunction="ease"
-                mounted={progress === 3}
+                mounted={progress === 4}
                 transition="fade"
                 duration={1000}
                 exitDuration={10}
@@ -100,7 +100,7 @@ const Signup = () => {
               {
                 <Transition
                   timingFunction="ease"
-                  mounted={progress === 0}
+                  mounted={progress === 1}
                   transition="fade"
                   duration={1000}
                   exitDuration={10}
@@ -117,7 +117,7 @@ const Signup = () => {
               {
                 <Transition
                   timingFunction="ease-in-out"
-                  mounted={progress === 1}
+                  mounted={progress === 2}
                   transition={"fade"}
                   duration={1000}
                   exitDuration={100}
@@ -140,7 +140,7 @@ const Signup = () => {
               {
                 <Transition
                   timingFunction="ease-in-out"
-                  mounted={progress === 2}
+                  mounted={progress === 3}
                   transition={"fade"}
                   duration={1000}
                   exitDuration={100}
@@ -162,7 +162,7 @@ const Signup = () => {
               {
                 <Transition
                   timingFunction="ease-in-out"
-                  mounted={progress === 3}
+                  mounted={progress === 4}
                   transition={"fade"}
                   duration={1000}
                   exitDuration={100}
@@ -184,35 +184,22 @@ const Signup = () => {
             <div className=" mb-[20px] lg:mb-0 xs:mt-[50px] sm:w-[90%] sm:mt-[20px] md:w-[60%] max-w-[600px] sm:flex sm:items-center ">
               <SignupFrom />
             </div>
-            {/* <button
-              className="cursor-pointer px-5 py-4 bg-accent-light rounded-lg"
-              onClick={() => setProgress(progress + 1)}
-            >
-              Increment
-            </button>
-            
-            <button
-              className="cursor-pointer px-5 py-4 bg-accent-light rounded-lg"
-              onClick={() => setProgress(progress - 1)}
-            >
-              Decrement
-            </button> */}
           </div>
         </div>
         <div
           className={`${
-            progress > 0 ? "flex" : "hidden"
+            progress > 2 ? "flex" : "hidden"
           } top-[5%] mb-5 items-center justify-center gap-x-2`}
         >
           <div className={`w-[91px] h-[8px] bg-accent rounded-full`}></div>
           <div
             className={`w-[91px] h-[8px] ${
-              progress > 1 ? "bg-accent" : "bg-[rgba(0,0,0,.3)]"
+              progress > 3 ? "bg-accent" : "bg-[rgba(0,0,0,.3)]"
             } rounded-full`}
           ></div>
           <div
             className={`w-[91px] h-[8px] ${
-              progress > 2 ? "bg-accent" : "bg-[rgba(0,0,0,.3)]"
+              progress > 4 ? "bg-accent" : "bg-[rgba(0,0,0,.3)]"
             } rounded-full`}
           ></div>
         </div>
