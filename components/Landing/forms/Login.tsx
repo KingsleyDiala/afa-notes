@@ -27,6 +27,9 @@ import { setLoading } from "@/redux/loading/LoadingReducer";
 import { ApiCore } from "@/helpers/api/apiCore";
 import { useState } from "react";
 
+// Types 
+import { LoggedInUserType } from "@/types";
+
 function Login() {
   const api = new ApiCore();
   const searchParams = useSearchParams();
@@ -111,24 +114,41 @@ function Login() {
     dispatch(setLoading(true));
     const timeout = setTimeout(async () => {
       try {
-        const response = await signIn("credentials", {
-          redirect: false,
-          token: userData?.token,
-          otpCode: values.otpCode,
-        });
+        // Verify OTP
+        const verifyOtp: any = await api.create(
+          "/auth/validate-otp",
+          { token: userData?.token, otpCode: values.otpCode }
+        );
 
-        if (!response?.error) {
-          if (callbackUrl) {
-            const callbackUrlPathname = new URL(callbackUrl).pathname;
-            if (pathname !== callbackUrlPathname) {
-              router.push(`${callbackUrl}`);
-            } else {
-              router.push("/dashboard");
+        // Check OTP valid
+        if (verifyOtp.status === 200) {
+          // If OTP valid, get the personalIfo object
+          const userObject: LoggedInUserType = verifyOtp.data.data[0];
+
+          // Log user in with the info
+          const logUserIn = await signIn("credentials", {
+            redirect: false,
+            id: userObject.personalInfo?.userId,
+            name: userObject.personalInfo?.fullname,
+            email: userObject.personalInfo?.email,
+            image: userObject.personalInfo?.image.imageURL,
+            token: userData.token
+          });
+
+          if (logUserIn?.status) {
+            if (callbackUrl) {
+              const callbackUrlPathname = new URL(callbackUrl).pathname;
+              if (pathname !== callbackUrlPathname) {
+                router.push(`${callbackUrl}`);
+              } else {
+                router.push("/dashboard");
+              }
             }
           }
-        } else {
+        } // Return error message if code invalid
+        else {
           stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);
-        }
+        };
 
         dispatch(setLoading(false));
       } catch (error) {
@@ -148,17 +168,6 @@ function Login() {
     const timeout = setTimeout(async () => {
       const response: any = await signIn("google", { redirect: true });
 
-      // if (!response?.error) {
-
-      //   sessionStorage.setItem(
-      //     "user",
-      //     JSON.stringify(response?.OAuthProfile)
-      //   );
-
-      // } else {
-      //   console.log(response);
-      //   console.log("Error!");
-      // }
     }, 500);
 
     return () => clearTimeout(timeout);

@@ -25,6 +25,10 @@ interface CustomUser extends User {
       };
     };
   }[];
+  email?: string,
+  image?: string,
+  apiToken?: string,
+  id?: string
   // Add other properties as needed
 }
 
@@ -49,5 +53,9 @@ declare module "next-auth" {
         };
       };
     }[];
+    email?: string;
+    image?: string;
+    apiToken?: string;
+    id?: string
   }
 };

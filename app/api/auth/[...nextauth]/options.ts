@@ -3,21 +3,12 @@ import Credentials from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import { NextAuthOptions } from "next-auth";
 import { ApiCore } from "@/helpers/api/apiCore";
+import { User } from "next-auth";
 
 const api = new ApiCore();
 
 // Types
-interface AuthResponse {
-  success: boolean;
-  user?: {};
-  errorMessage?: string;
-}
 
-interface User {
-  id: string;
-  email: string;
-  password: string;
-}
 
 const options: NextAuthOptions = {
   providers: [
@@ -41,30 +32,37 @@ const options: NextAuthOptions = {
         token: {
           label: "token",
           type: "string",
+          required: false,
         },
-        otpCode: {
-          label: "otpCode",
-          type: "password",
+        name: {
+          label: "user",
+          type: "text",
+          required: true
         },
+        email: {
+          label: 'email',
+          type: 'string',
+          required: true
+        },
+        image: {
+          label: 'image',
+          type: 'string',
+          required: true,
+        },
+        id: {
+          label: 'id',
+          type: 'string'
+        }
       },
       async authorize(credentials) {
-        const response: any = await api.create(
-          "/auth/validate-otp",
-          credentials
-        );
-        // If otp code is valid return user
-        if (response.status === 200) {
-          return {
-            name: response.data.data[0].personalInfo.fullname,
-            email: response.data.data[0].personalInfo.email,
-            image: response.data.data[0].personalInfo.image.imageURL,
-            apiToken: credentials?.token,
-            ...response.data,
-            // Include other user data properties as needed
-          };
-        } else {
-          return null;
-        }
+        const user: User ={
+          id: credentials?.id,
+          name: credentials?.name,
+          email: credentials?.email,
+          image: credentials?.image,
+          apiToken: credentials?.token,
+        };
+        return Promise.resolve(user);
       },
     }),
   ],

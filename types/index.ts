@@ -30,7 +30,12 @@ export interface LoggedInUserType {
     fullname: string;
     email: string;
     displayName: string;
-    image: string;
+    image: {
+      createdAt: string;
+      filename: string;
+      imageURL: string;
+      profileId: string;
+    };
     verified: boolean;
     personalNumber: string;
     role: string;
@@ -64,4 +69,4 @@ export interface LoggedInUserType {
     billingInformation: string;
   };
   users?: UsersType[];
-}
+};

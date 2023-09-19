@@ -2,12 +2,15 @@
 // Components
 import { Header, Hero, Footer, Benefits, Steps, Table, AppOS, Pricing, CTA, Testimonials } from "@/components/Landing/sections";
 import { ScrollToTop } from "@/components/Landing/ buttons";
+import SignOut from "@/auth/utils/SignOut";
 
 // Hooks
 import { useScrollIntoView } from "@mantine/hooks";
 
 
 export default function Home() {
+
+
 
   // Scroll to element functionality
   const hero = useScrollIntoView<HTMLDivElement>({
