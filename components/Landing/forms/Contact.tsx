@@ -15,16 +15,20 @@ import { ComponentOverlay } from "../overlays";
 
 // Data
 import countries from "@/constants/Landing/countries";
+import {LoggedInUserType} from "@/types";
+import {setLoading} from "@/redux/loading/LoadingReducer";
+import {api} from "@/utils/FetchApi";
+import {showErrorNotification, showSuccessNotification} from "@/utils/NotificationService";
 
 // Types
 interface FormData {
-  first_name: string;
-  last_name: string;
+  firstName: string;
+  lastName: string;
   email: string;
-  company_name: string;
-  company_size: string;
+  companyName: string;
+  companySize: string;
   country: string;
-  comment: string;
+  otherInformation: string;
 }
 
 const Contact = () => {
@@ -32,28 +36,73 @@ const Contact = () => {
 
   const form = useForm({
     initialValues: {
-      first_name: "",
-      last_name: "",
+      firstName: "",
+      lastName: "",
       email: "",
-      company_name: "",
-      company_size: "",
+      companyName: "",
+      companySize: "",
       country: "",
-      comment: "",
+      otherInformation: "",
     },
 
     validate: {
-      first_name: hasLength({ min: 2, max: 20 }),
-      last_name: hasLength({ min: 2, max: 20 }),
+      firstName: hasLength({ min: 2, max: 20 }),
+      lastName: hasLength({ min: 2, max: 20 }),
       email: isEmail(),
-      company_name: isNotEmpty(),
-      company_size: isNotEmpty(),
-      country: isNotEmpty(),
+      companyName: isNotEmpty(),
+      companySize: isNotEmpty(),
+      country: isNotEmpty()
     },
   });
 
-  const handleSubmit = (event: any) => {
+  const handleContactSubmit = (event: any) => {
     setLoading(true);
-    const timeout = setTimeout(() => {
+    const timeout = setTimeout(async () => {
+      try {
+
+        // submit a contact request
+        const contactForm: any = await api.create(
+            "/contact-form",
+            {
+              firstName: form.values.firstName,
+              lastName: form.values.lastName,
+              email: form.values.email,
+              companyName: form.values.companyName,
+              companySize: form.values.companySize,
+              country: form.values.country,
+              otherInformation: form.values.otherInformation
+            }
+        );
+
+        console.log(JSON.stringify(contactForm.data.message))
+
+        // validate if the request was successfully sent
+        if (contactForm.status === 200) {
+          // close modal
+          close();
+
+          // Display notification
+          showSuccessNotification(contactForm.data.message);
+
+          // Reset the form to initial values
+          form.reset();
+
+        } // Return error message if code invalid
+        else {
+          // close modal
+          close();
+
+          // Display notification
+          showErrorNotification(contactForm.data.error);
+        }
+      } catch (error) {
+
+        // close modal
+        close();
+
+        // Display notification
+        showErrorNotification("Oops! Something went wrong. Please try again later.");
+      }
 
       setLoading(false);
     }, 500);
@@ -68,14 +117,14 @@ const Contact = () => {
         <Box
           component="form"
           className="w-full"
-          onSubmit={form.onSubmit((e) => handleSubmit(e))}
+          onSubmit={form.onSubmit((e) => handleContactSubmit(e))}
         >
           <TextInput
             size="md"
             label="First name"
             placeholder="Ada"
             withAsterisk
-            {...form.getInputProps("first_name")}
+            {...form.getInputProps("firstName")}
           />
           <TextInput
             size="md"
@@ -83,7 +132,7 @@ const Contact = () => {
             placeholder="Lovelace"
             withAsterisk
             mt="xl"
-            {...form.getInputProps("last_name")}
+            {...form.getInputProps("lastName")}
           />
           <TextInput
             size="md"
@@ -99,7 +148,7 @@ const Contact = () => {
             placeholder="Lovelace Inc."
             withAsterisk
             mt="xl"
-            {...form.getInputProps("company_name")}
+            {...form.getInputProps("companyName")}
           />
           <Select
             size="md"
@@ -117,7 +166,7 @@ const Contact = () => {
               { value: "Large", label: "Large Company (< 999 employees)" },
               { value: "Enterprise", label: "Enterprise (> 1000 employees)" },
             ]}
-            {...form.getInputProps("company_size")}
+            {...form.getInputProps("companySize")}
           />
 
           <Select
@@ -135,6 +184,7 @@ const Contact = () => {
             label="Anything else?"
             minRows={4}
             mt={"md"}
+            {...form.getInputProps("otherInformation")}
           />
 
           <p className="mt-[30px] text-textBody">
