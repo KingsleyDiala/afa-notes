@@ -148,12 +148,15 @@ export default function Profile() {
       },
     };
 
+    console.log(formData)
     const timeout = setTimeout(async () => {
       // api url
       const url = "/auth/profile/user-company-update";
       // Send request to server
       const response = await api.update(url, formData);
       // Check if successful
+      console.log(response);
+      
       if (response.status === 200) {
         dispatch(setLoggedInUser(response.data));
         dispatch(
@@ -224,6 +227,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
+          disabled
         />
 
         <Select

@@ -103,7 +103,7 @@ function Signup() {
 
         // Handle success response
         if (response?.status === 200) {
-          setUser({ ...response.data });
+          setUser({ ...response.data, ...values });
           dispatch(setProgress(progress + 1));
         } else if (response === '409: The request could not be completed due to a conflict with existing data.') {
           stepOne.setFieldError("email", "User already exists!");
@@ -153,11 +153,12 @@ function Signup() {
         const response: any = await signIn('credentials', {
           redirect: false,
           token: user.token,
-          otpCode: values.otpCode,
+          name: user.fullname,
+          email: user.email
         });
 
         // Handle success response
-        if (!response?.error) {
+        if (response.status) {
           dispatch(setProgress(progress + 1));
         } else {
           stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);

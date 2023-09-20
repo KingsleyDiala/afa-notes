@@ -19,6 +19,7 @@ import { useHover } from "@/helpers/hooks";
 import { BsChatLeftText, BsBell } from "react-icons/bs";
 import { GoSignOut } from 'react-icons/go';
 import { RxDashboard } from 'react-icons/rx';
+import { BiSolidUser } from "react-icons/bi";
 
 // Assets
 import photo from "../../../public/images/dashboard/profile/placeholder.png";
@@ -139,8 +140,8 @@ const Header = ({
               </Indicator>
 
               <div ref={ref} className="relative">
-                <div className="relative w-[60px] h-[60px] cursor-pointer rounded-full flex justify-center items-center overflow-hidden">
-                  {session?.user ? (
+                <div className="relative w-[60px] h-[60px] cursor-pointer rounded-full flex justify-center items-center overflow-hidden bg-gray-light">
+                  {session?.user?.image ? (
                     <Image
                       src={session?.user?.image || photo}
                       alt="Profile Picture"
@@ -148,7 +149,7 @@ const Header = ({
                       height={130}
                     />
                   ) : (
-                    <Skeleton circle mb="xl" className="w-full h-full" />
+                    <BiSolidUser size={40} className="opacity-[0.8]" />
                   )}
                 </div>
                 <Transition
