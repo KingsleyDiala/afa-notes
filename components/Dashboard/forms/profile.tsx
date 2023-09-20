@@ -224,6 +224,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
+          disabled
         />
 
         <Select
