@@ -15,8 +15,6 @@ import { ComponentOverlay } from "../overlays";
 
 // Data
 import countries from "@/constants/Landing/countries";
-import {LoggedInUserType} from "@/types";
-import {setLoading} from "@/redux/loading/LoadingReducer";
 import {api} from "@/utils/FetchApi";
 import {showErrorNotification, showSuccessNotification} from "@/utils/NotificationService";
 
@@ -102,7 +100,9 @@ const Contact = () => {
           // Display notification
           showErrorNotification(contactForm.data.error);
         }
-      } catch (error) { }
+      } catch (error) {
+        console.log(error)
+      }
 
       setLoading(false);
     }, 500);
