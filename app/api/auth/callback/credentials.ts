@@ -21,7 +21,7 @@ export default async function handler(
     const credentials = req.body; // Assuming the credentials are in the request body
 
     const response = await api.create(
-      "/auth/account/otp/validate",
+      "/auth/validate-otp",
       credentials
     );
 
