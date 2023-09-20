@@ -88,21 +88,21 @@ const Contact = () => {
           form.reset();
 
         } // Return error message if code invalid
-        else {
+        else if(contactForm.status === 400){
           // close modal
           close();
 
           // Display notification
           showErrorNotification(contactForm.data.error);
         }
-      } catch (error) {
+        else if(contactForm.status === 500){
+          // close modal
+          close();
 
-        // close modal
-        close();
-
-        // Display notification
-        showErrorNotification("Oops! Something went wrong. Please try again later.");
-      }
+          // Display notification
+          showErrorNotification(contactForm.data.error);
+        }
+      } catch (error) { }
 
       setLoading(false);
     }, 500);
