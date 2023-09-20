@@ -3,7 +3,7 @@ import React from "react";
 import { useSession } from "next-auth/react";
 
 // Components
-import { Skeleton } from "@mantine/core";
+
 
 const Greeting: React.FC = () => {
   const currentHour: number = new Date().getHours();
@@ -18,19 +18,17 @@ const Greeting: React.FC = () => {
     greeting = "Good Evening";
   }
 
-  const name: string = session?.user?.name || "David Praise";
+  const name: string = session?.user?.name || "";
 
   return (
     <div>
-      {session?.user ?
-        (
-          <p className="text-[24px] font-[500] capitalize">
-            {greeting}, <strong>{name}</strong>
-          </p>
-        )
-        :(
-          <Skeleton height={15} radius="xl" />
-        )}
+      {session?.user?.name !== 'undefined' ? (
+        <p className="text-[24px] font-[500] capitalize">
+          {greeting}, <strong>{name}</strong>
+        </p>
+      ) : (
+        <p className="text-[24px] font-[500] capitalize">{greeting}</p>
+      )}
     </div>
   );
 };

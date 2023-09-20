@@ -15,9 +15,7 @@ import Notification from '@/components/Dashboard/notifications/Notification';
 // Assets
 import profile from '../../public/images/dashboard/profile/Avatar__64.png';
 import { BsTrash } from 'react-icons/bs';
-
-
-// Helper
+import { BiSolidUser } from 'react-icons/bi';
 
 
 const Page = () => {
@@ -42,8 +40,8 @@ const Page = () => {
           </div>
 
           <div className="flex flex-col items-center gap-y-7 justify-center sm:items-start sm:mt-3">
-            <div className="h-[130px] w-[130px] rounded-full relative overflow-hidden flex justify-center items-center">
-              {session?.user ? (
+            <div className="h-[130px] w-[130px] rounded-full relative overflow-hidden flex justify-center items-center bg-gray-light">
+              {session?.user?.image ? (
                 <Image
                   src={session?.user?.image || profile}
                   alt="Profile Picture"
@@ -51,7 +49,9 @@ const Page = () => {
                   height={130}
                   priority
                 />
-              ) : null}
+              ) : (
+                <BiSolidUser size={80} className="opacity-[0.8]" />
+              )}
             </div>
             <div className="flex gap-x-3 items-center w-full justify-center sm:justify-start">
               <div>

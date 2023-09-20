@@ -13,6 +13,7 @@ import Link from 'next/link';
 // Icons
 import { BsChatLeftText, BsBell } from "react-icons/bs";
 import { GoSignOut } from 'react-icons/go';
+import { BiSolidUser } from 'react-icons/bi';
 
 // Assets
 import photo from '../../../public/images/dashboard/profile/placeholder.png';
@@ -25,7 +26,7 @@ const Topbar = () => {
   return (
     <div className="hidden md:flex h-[100px] items-center justify-end bg-primary w-full ">
       <div className="absolute left-10">
-        <Link href={'/'}>
+        <Link href={"/"}>
           <Image src={logo} alt="Logo" width={69} height={69} priority />
         </Link>
       </div>
@@ -53,8 +54,8 @@ const Topbar = () => {
           </Indicator>
 
           <div ref={ref} className="relative">
-            <div className="relative w-[60px] h-[60px] cursor-pointer rounded-full flex justify-center items-center overflow-hidden">
-              {session?.user ? (
+            <div className="relative w-[60px] h-[60px] cursor-pointer rounded-full flex justify-center items-center overflow-hidden bg-gray-light">
+              {session?.user?.image ? (
                 <Image
                   src={session?.user?.image || photo}
                   alt="Profile Picture"
@@ -62,7 +63,7 @@ const Topbar = () => {
                   height={130}
                 />
               ) : (
-                <Skeleton circle mb="xl" className="w-full h-full" />
+                <BiSolidUser size={30} className="opacity-[0.8]" />
               )}
             </div>
             <Transition
