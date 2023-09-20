@@ -46,8 +46,8 @@ const Contact = () => {
     },
 
     validate: {
-      firstName: hasLength({ min: 2, max: 20 }),
-      lastName: hasLength({ min: 2, max: 20 }),
+      firstName: hasLength({ min: 2, max: 25 }),
+      lastName: hasLength({ min: 2, max: 25 }),
       email: isEmail(),
       companyName: isNotEmpty(),
       companySize: isNotEmpty(),
