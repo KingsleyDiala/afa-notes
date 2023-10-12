@@ -7,7 +7,9 @@ axios.defaults.headers.post["Content-Type"] = "application/x-www-form-urlencoded
 axios.defaults.baseURL = process.env.NEXT_PUBLIC_API_URL as string;
 
 // Confidential
-const AUTH_SESSION_KEY = config.auth_session_key as string
+const AUTH_SESSION_KEY = config.auth_session_key as string;
+
+// Instantiate Server session
 
 
 // Capturing errors

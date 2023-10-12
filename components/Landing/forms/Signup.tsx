@@ -1,4 +1,7 @@
 "use client";
+// Module
+import axios from "axios";
+
 // Hooks
 import { hasLength, useForm } from "@mantine/form";
 import { useState } from "react";
@@ -66,7 +69,7 @@ function Signup() {
   });
 
   const stepTwo = useForm({
-    initialValues: { otpCode: "", token: user?.token },
+    initialValues: { otpCode: "", accessToken: user?.accessToken },
     // functions will be used to validate values at corresponding key
     validate: {
       otpCode: hasLength(6, "Must have 6 digits"),
@@ -87,27 +90,39 @@ function Signup() {
     // functions will be used to validate values at corresponding key
     validate: {
       emails: (value) => {
-        if (value) /^\S+@\S+$/.test(value) ? null : 'Invalid Email!'
+        if (value) /^\S+@\S+$/.test(value) ? null : "Invalid Email!";
         return null;
       },
     },
   });
 
-  // Handle submit actions Step 1
+  // Handle submit actions for Step 1 of the registration process
   const handleSubmitStepOne = (values: any) => {
+    // Dispatch loading state to indicate that a request is in progress
     dispatch(setLoading(true));
+
+    // Set a timeout to simulate network delay (e.g., 500 milliseconds)
     const timeout = setTimeout(async () => {
       try {
         const url: string = "/auth/register/client";
+        // Make an API request to create a new user
         const response: any = await api.create(url, values);
 
         // Handle success response
         if (response?.status === 200) {
+          // Update user information with the response data and form values
           setUser({ ...response.data, ...values });
+          console.log(user);
+          // Dispatch an action to update the registration progress to the next step
           dispatch(setProgress(progress + 1));
-        } else if (response === '409: The request could not be completed due to a conflict with existing data.') {
+        } else if (
+          response ===
+          "409: The request could not be completed due to a conflict with existing data."
+        ) {
+          // Handle conflict error: User already exists
           stepOne.setFieldError("email", "User already exists!");
         } else {
+          // Handle other error cases
           dispatch(
             setError({
               notify: true,
@@ -117,6 +132,8 @@ function Signup() {
           );
           console.log(response);
         }
+
+        // Mark loading as complete
         dispatch(setLoading(false));
       } catch (error: any) {
         // Handle AxiosError (failed request)
@@ -127,6 +144,7 @@ function Signup() {
           console.log(error.response);
 
           if (status === 409) {
+            // Handle conflict error: User already exists
             stepOne.setFieldError("email", "User already exists!");
           } else if (status === 400) {
             console.log(data.error); // Log the specific error message
@@ -137,32 +155,53 @@ function Signup() {
         } else {
           console.log(error); // Log other errors (e.g., network issues)
         }
+
+        // Mark loading as complete
         dispatch(setLoading(false));
       }
     }, 500);
 
+    // Return a cleanup function to clear the timeout
     return () => clearTimeout(timeout);
   };
 
-  // Handle submit actions Step 1
+  // Handle submit actions Step 2
   const handleSubmitStepTwo = (values: any) => {
     dispatch(setLoading(true));
     const timeout = setTimeout(async () => {
       try {
+        const url = "/auth/verify-otp";
 
-        const response: any = await signIn('credentials', {
-          redirect: false,
-          token: user.token,
-          name: user.fullname,
-          email: user.email
-        });
+        const isOtpVerify = await api.create(url, { ...values, accessToken: user.accessToken });
 
-        // Handle success response
-        if (response.status) {
-          dispatch(setProgress(progress + 1));
-        } else {
-          stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);
-        }
+        if (isOtpVerify.status === 200) {
+          const refreshToken = isOtpVerify.data.refreshToken;
+          
+          // Save new data to user object
+          setData(prev => ({ ...prev, refreshToken }));
+
+          // Sign user in with user object
+          const response: any = await signIn("credentials", {
+            redirect: false,
+            token: user.token || user.accessToken,
+            name: user.fullname,
+            email: user.email,
+            refreshToken: refreshToken,
+            id: user?.id,
+          });
+
+          // Save token to axios Auth Header
+          axios.defaults.headers.common['Authorization'] = `Bearer ${refreshToken}`;
+
+          // Handle success response
+          if (response.status === 200) {
+            dispatch(setProgress(progress + 1));
+          } else {
+            stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);
+          };
+
+        };
+
         dispatch(setLoading(false));
       } catch (error: any) {
         // Handle AxiosError (failed request)
@@ -185,7 +224,6 @@ function Signup() {
 
         // Handle success response
         if (response.status === 200) {
-          setUser((prev: any) => ({ ...prev, ...response.data }));
           dispatch(setProgress(progress + 1));
         } else {
           // Handle other success cases or unexpected responses
@@ -235,7 +273,7 @@ function Signup() {
             // Handle other success cases or unexpected responses
             console.log(response);
           }
-        } else router.push('/dashboard');
+        } else router.push("/dashboard");
       } catch (error: any) {
         // Handle AxiosError (failed request)
         if (error.response) {
@@ -261,58 +299,57 @@ function Signup() {
 
   return (
     <>
-        
-        <Transition
+      <Transition
         mounted={progress === 1}
         entryTransition={"fade"}
         duration={500}
         exitDuration={300}
-        >
-          <form
-        className="relative"
-        onSubmit={stepOne.onSubmit((values) => handleSubmitStepOne(values))}
+      >
+        <form
+          className="relative"
+          onSubmit={stepOne.onSubmit((values) => handleSubmitStepOne(values))}
         >
           <ComponentOverlay visible={loading} />
-              <div className="min-h-[250px] flex justify-center flex-col">
-                <TextInput
-                  icon={<AiOutlineUser size={23} className="text-accent" />}
-                  size="xl"
-                  placeholder="Full name"
-                  withAsterisk
-                  {...stepOne.getInputProps("fullname")}
-                  mb={"xl"}
-                />
-                <TextInput
-                  size="xl"
-                  icon={<LiaEnvelopeSolid size={23} className="text-accent" />}
-                  placeholder="Email"
-                  {...stepOne.getInputProps("email")}
-                />
+          <div className="min-h-[250px] flex justify-center flex-col">
+            <TextInput
+              icon={<AiOutlineUser size={23} className="text-accent" />}
+              size="xl"
+              placeholder="Full name"
+              withAsterisk
+              {...stepOne.getInputProps("fullname")}
+              mb={"xl"}
+            />
+            <TextInput
+              size="xl"
+              icon={<LiaEnvelopeSolid size={23} className="text-accent" />}
+              placeholder="Email"
+              {...stepOne.getInputProps("email")}
+            />
 
-                <div className="flex justify-start items-center">
-                  <button
-                    className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent mt-[30px] md:hover:text-accent md:hover:bg-primary transition-all duration-[.2s] ease-in"
-                    type="submit"
-                  >
-                    Continue with email
-                  </button>
-                </div>
-                <p className="mt-[20px] text-textBody text-[14px] sm:mt-[20px] lg:text-[17px]">
-                  Already have an account?{" "}
-                  <span className="underline hover:text-accent">
-                    <Link href={"/login"}>Sign in</Link>
-                  </span>
-                </p>
-                <p className="mt-[30px] text-textBody text-[14px] sm:mt-[30px] lg:text-[20px]">
-                  By clicking “Continue with Email” above, you acknowledge that
-                  you have read and understood, and agree to{" "}
-                  <span className="underline">AFAnotes Terms & Conditions</span>{" "}
-                  and Privacy Policy.
-                </p>
+            <div className="flex justify-start items-center">
+              <button
+                className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent mt-[30px] md:hover:text-accent md:hover:bg-primary transition-all duration-[.2s] ease-in"
+                type="submit"
+              >
+                Continue with email
+              </button>
+            </div>
+            <p className="mt-[20px] text-textBody text-[14px] sm:mt-[20px] lg:text-[17px]">
+              Already have an account?{" "}
+              <span className="underline hover:text-accent">
+                <Link href={"/login"}>Sign in</Link>
+              </span>
+            </p>
+            <p className="mt-[30px] text-textBody text-[14px] sm:mt-[30px] lg:text-[20px]">
+              By clicking “Continue with Email” above, you acknowledge that you
+              have read and understood, and agree to{" "}
+              <span className="underline">AFAnotes Terms & Conditions</span> and
+              Privacy Policy.
+            </p>
           </div>
-          </form>
-        </Transition>
-      
+        </form>
+      </Transition>
+
       <Transition
         mounted={progress === 2}
         entryTransition={"slide-right"}
@@ -324,7 +361,7 @@ function Signup() {
           onSubmit={stepTwo.onSubmit((values) => handleSubmitStepTwo(values))}
         >
           <ComponentOverlay visible={loading} />
-          {/* STEP ONE */}
+          {/* STEP TWO */}
 
           <div className="h-[250px] flex justify-center sm:items-center flex-col sm:w-full">
             <Group position="center">

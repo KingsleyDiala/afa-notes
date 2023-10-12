@@ -4,6 +4,7 @@ import GoogleProvider from "next-auth/providers/google";
 import { NextAuthOptions } from "next-auth";
 import { ApiCore } from "@/helpers/api/apiCore";
 import { User } from "next-auth";
+import axios from "axios";
 
 const api = new ApiCore();
 
@@ -51,17 +52,26 @@ const options: NextAuthOptions = {
         },
         id: {
           label: 'id',
-          type: 'string'
+          type: 'string',
+          required: false,
+        },
+        refreshToken: {
+          label: 'refreshToken',
+          type: 'string',
+          required: true,
         }
       },
       async authorize(credentials) {
-        const user: User ={
+        const user: User = {
           id: credentials?.id,
           name: credentials?.name,
           email: credentials?.email,
           image: credentials?.image,
           apiToken: credentials?.token,
+          refreshToken: credentials?.refreshToken,
         };
+
+        axios.defaults.headers.common['Authorization'] = `Bearer ${credentials?.refreshToken}`
         return Promise.resolve(user);
       },
     }),
@@ -79,7 +89,7 @@ const options: NextAuthOptions = {
     // JWT CALLBACK
     async jwt({ token, user, trigger, session, account, profile }) {
       if (account?.provider === "google" && profile) {
-        const url = `/auth/sso`;
+        const url = process.env.SSO_URL_ENDPOINT as string;
         // Data to server
         const data = {
           fullname: profile.name,
@@ -107,6 +117,7 @@ const options: NextAuthOptions = {
         token.name = user.name;
         token.picture = user.image;
         token.apiToken = user.apiToken;
+        token.refreshToken = user.refreshToken;
       }
 
       if (trigger === "update") {

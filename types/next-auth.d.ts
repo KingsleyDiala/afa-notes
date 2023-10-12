@@ -10,6 +10,7 @@ interface CustomProfile extends Profile {
   // Add other properties as needed
 }
 interface CustomUser extends User {
+  refreshToken?: string;
   apiToken?: string;
   data?: {
     personalInfo: {
@@ -25,10 +26,10 @@ interface CustomUser extends User {
       };
     };
   }[];
-  email?: string,
-  image?: string,
-  apiToken?: string,
-  id?: string
+  email?: string;
+  image?: string;
+  apiToken?: string;
+  id?: string;
   // Add other properties as needed
 }
 
@@ -38,6 +39,7 @@ declare module "next-auth" {
     picture?: string;
   }
   interface User {
+    refreshToken?: string;
     apiToken?: string;
     data?: {
       personalInfo: {
@@ -56,6 +58,6 @@ declare module "next-auth" {
     email?: string;
     image?: string;
     apiToken?: string;
-    id?: string
+    id?: string;
   }
 };

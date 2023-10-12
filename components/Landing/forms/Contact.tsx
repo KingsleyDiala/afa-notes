@@ -6,9 +6,7 @@ import {
   useForm,
   isNotEmpty,
   isEmail,
-  isInRange,
   hasLength,
-  matches,
 } from "@mantine/form";
 import { TextInput, Textarea, Box, Select } from "@mantine/core";
 import { ComponentOverlay } from "../overlays";

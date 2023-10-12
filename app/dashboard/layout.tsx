@@ -28,7 +28,6 @@ export default async function RootLayout({
 
   const session: any = await getServerSession(options);
   
-
   const { success, warning, error } = AlertState();
 
   return (

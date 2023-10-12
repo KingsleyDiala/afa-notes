@@ -1,4 +1,5 @@
 "use client";
+import axios from "axios";
 // Hooks
 import { useSession } from "next-auth/react";
 
@@ -25,9 +26,14 @@ export default FetchApi;
 async function getUserInfo() {
   const { dispatch } = useRedux();
   const session: any = useSession();
+  // RefreshToken for communication with api
+  const refreshToken = session.data?.user.refreshToken;
+
+  // Set Authorization token
+  axios.defaults.headers.common['Authorization'] = `Bearer ${refreshToken}`;
   // GET USER INFO AND STORE ON REDUX
   const token: string = session.data?.user.apiToken;
-  const url: string = `https://api.afanotes.com/api/v1/auth/user/${token}`;
+  const url: string = `https://api.afanotes.com/api/v1/auth/user`;
 
   const response: any = token && url && (await api.get(url, {}));
 

@@ -48,7 +48,7 @@ function Login() {
   });
 
   const stepTwo = useForm({
-    initialValues: { otpCode: "", token: userData?.token },
+    initialValues: { otpCode: "", token: userData?.accessToken },
     // functions will be used to validate values at corresponding key
     validate: {
       otpCode: hasLength(6, "Must have 6 digits"),
@@ -74,6 +74,7 @@ function Login() {
         if (response?.status === 200) {
           // store the Token
           setUserData((prev: any) => ({ ...prev, ...response.data }));
+          console.log(response.data);
           // Update access token Client side
           update({
             ...session,
@@ -115,16 +116,17 @@ function Login() {
     const timeout = setTimeout(async () => {
       try {
         // Verify OTP
-        const verifyOtp: any = await api.create(
-          "/auth/validate-otp",
-          { token: userData?.token, otpCode: values.otpCode }
-        );
+        const verifyOtp: any = await api.create("/auth/validate-otp", {
+          accessToken: userData?.accessToken,
+          otpCode: values.otpCode,
+        });
 
         // Check OTP valid
         if (verifyOtp.status === 200) {
           // If OTP valid, get the personalIfo object
           const userObject: LoggedInUserType = verifyOtp.data.data[0];
 
+          console.log(verifyOtp.data)
           // Log user in with the info
           const logUserIn = await signIn("credentials", {
             redirect: false,
@@ -132,7 +134,8 @@ function Login() {
             name: userObject.personalInfo?.fullname,
             email: userObject.personalInfo?.email,
             image: userObject.personalInfo?.image.imageURL,
-            token: userData.token
+            token: userData.token,
+            refreshToken: verifyOtp.data.refreshToken,
           });
 
           if (logUserIn?.status) {
