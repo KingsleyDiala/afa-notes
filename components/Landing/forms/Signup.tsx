@@ -1,7 +1,4 @@
 "use client";
-// Module
-import axios from "axios";
-
 // Hooks
 import { hasLength, useForm } from "@mantine/form";
 import { useState } from "react";
@@ -18,7 +15,7 @@ import { PiBuildings } from "react-icons/pi";
 import Link from "next/link";
 
 // Helper
-import { ApiCore } from "@/helpers/api/apiCore";
+import { ApiCore, setAuthorization } from "@/helpers/api/apiCore";
 import { setProgress } from "@/redux/progress/progressReducer";
 import { setLoading } from "@/redux/loading/LoadingReducer";
 import { setError } from "@/redux/Notification/NotificationReducer";
@@ -174,11 +171,13 @@ function Signup() {
 
         const isOtpVerify = await api.create(url, { ...values, accessToken: user.accessToken });
 
+
         if (isOtpVerify.status === 200) {
           const refreshToken = isOtpVerify.data.refreshToken;
+
           
           // Save new data to user object
-          setData(prev => ({ ...prev, refreshToken }));
+          setUser((prev:any) => ({ ...prev, refreshToken }));
 
           // Sign user in with user object
           const response: any = await signIn("credentials", {
@@ -187,17 +186,17 @@ function Signup() {
             name: user.fullname,
             email: user.email,
             refreshToken: refreshToken,
-            id: user?.id,
           });
 
-          // Save token to axios Auth Header
-          axios.defaults.headers.common['Authorization'] = `Bearer ${refreshToken}`;
+          // Set Authorization
+          setAuthorization(refreshToken);
 
           // Handle success response
           if (response.status === 200) {
             dispatch(setProgress(progress + 1));
           } else {
             stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);
+            console.log(response);
           };
 
         };
@@ -362,6 +361,16 @@ function Signup() {
         >
           <ComponentOverlay visible={loading} />
           {/* STEP TWO */}
+
+          <div className="w-full">
+            <h4 className="text-[23px] font-[700] mt-5 md:text-[37px] lg:text-[43px]">
+              Check your email for a code
+            </h4>
+            <p className="text-[16px] mt-3 md:text-[24px] lg:text-[26px] lg:w-full">
+              We’ve sent a 6-digit code to {user.email}. The code expires
+              shortly, so please enter it soon.
+            </p>
+          </div>
 
           <div className="h-[250px] flex justify-center sm:items-center flex-col sm:w-full">
             <Group position="center">

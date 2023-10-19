@@ -2,6 +2,7 @@ import axios from 'axios';
 import config from '@/config';
 import jwtDecode from 'jwt-decode';
 
+
 // Content types
 axios.defaults.headers.post["Content-Type"] = "application/x-www-form-urlencoded";
 axios.defaults.baseURL = process.env.NEXT_PUBLIC_API_URL as string;
@@ -55,13 +56,13 @@ axios.interceptors.response.use((response) => {
 // Sets the Authorization 
 const setAuthorization = (token: string | null) => {
   if (token) {
-    axios.defaults.headers.common['Authorization'] = 'JWT' + token;
+    axios.defaults.headers.common['Authorization'] = 'Bearer ' + token;
   } else delete axios.defaults.headers.common['Authorization'];
 };
 
 // Get user with session key
-export const getUserFromCookie = () => {
-  const user = typeof window != 'undefined' ? sessionStorage.getItem(AUTH_SESSION_KEY) : null;
+export const getUserFromCookie = async () => {
+  const user = typeof window != 'undefined' ? await fetch('/api/auth/session') : null;
   return user ? (typeof user == 'object' ? user : JSON.parse(user)) : null;
 };
 
@@ -190,7 +191,7 @@ class ApiCore {
 
   // Checks if user is Authenticated
   isUserAuthenticated = () => {
-    const user = this.getLoggedInUser();
+    const user: any = this.getLoggedInUser();
     if (!user) return false;
     const decoded:any = jwtDecode(user.token);
     const currentTime = Date.now() / 1000;
@@ -204,10 +205,10 @@ class ApiCore {
 };
 
 // Check if token available in session
-const user = getUserFromCookie();
+const user: any = getUserFromCookie();
 if (user) {
-  const { token } = user;
-  if (token) setAuthorization(token);
+  const { refreshToken } = user;
+  if (refreshToken) setAuthorization(refreshToken);
 };
 
 export { ApiCore, setAuthorization };

@@ -206,7 +206,7 @@ function Login() {
                 Continue with email
               </button>
             </div>
-            <p className="mt-5 text-[15px] lg:mt-7">
+            <p className="mt-5 text-[15px] lg:mt-7 text-textBody">
               You can also{" "}
               <Link href={"/signup"}>
                 <span className="underline">set up an account</span>

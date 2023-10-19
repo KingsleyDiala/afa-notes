@@ -2,9 +2,10 @@ import GithubProvider from "next-auth/providers/github";
 import Credentials from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
 import { NextAuthOptions } from "next-auth";
-import { ApiCore } from "@/helpers/api/apiCore";
+import { ApiCore, setAuthorization } from "@/helpers/api/apiCore";
 import { User } from "next-auth";
 import axios from "axios";
+
 
 const api = new ApiCore();
 
@@ -63,7 +64,6 @@ const options: NextAuthOptions = {
       },
       async authorize(credentials) {
         const user: User = {
-          id: credentials?.id,
           name: credentials?.name,
           email: credentials?.email,
           image: credentials?.image,
@@ -71,7 +71,11 @@ const options: NextAuthOptions = {
           refreshToken: credentials?.refreshToken,
         };
 
-        axios.defaults.headers.common['Authorization'] = `Bearer ${credentials?.refreshToken}`
+        // Save refreshToken to cookie
+        if (credentials) setAuthorization(credentials.refreshToken);
+
+        axios.defaults.headers.common['Authorization'] = `Bearer ${credentials?.refreshToken}`;
+
         return Promise.resolve(user);
       },
     }),
@@ -96,6 +100,7 @@ const options: NextAuthOptions = {
           email: profile.email,
           imageURL: profile.picture,
           isEmailVerified: profile.email_verified,
+          tokenId: user.refreshToken,
         };
 
         const response = await api.create(url, data);

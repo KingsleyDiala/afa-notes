@@ -114,7 +114,7 @@ const Signup = () => {
                 </Transition>
               }
               {/* STEP ONE */}
-              {
+              {/* {
                 <Transition
                   timingFunction="ease-in-out"
                   mounted={progress === 2}
@@ -134,7 +134,7 @@ const Signup = () => {
                     </div>
                   )}
                 </Transition>
-              }
+              } */}
 
               {/* STEP TWO */}
               {
