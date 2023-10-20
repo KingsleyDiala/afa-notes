@@ -24,7 +24,7 @@ import { BiLogoMicrosoft } from "react-icons/bi";
 
 // Helpers
 import { setLoading } from "@/redux/loading/LoadingReducer";
-import { ApiCore } from "@/helpers/api/apiCore";
+import { ApiCore, setAuthorization } from "@/helpers/api/apiCore";
 import { useState } from "react";
 
 // Types 
@@ -74,12 +74,12 @@ function Login() {
         if (response?.status === 200) {
           // store the Token
           setUserData((prev: any) => ({ ...prev, ...response.data }));
-          console.log(response.data);
           // Update access token Client side
           update({
             ...session,
             user: { ...session?.user, accessToken: response.data.token },
           });
+          setAuthorization(response.data.accessToken);
           setProgress((progress) => progress + 1);
         }
         // if error 500 then email needs verification
@@ -125,28 +125,35 @@ function Login() {
         if (verifyOtp.status === 200) {
           // If OTP valid, get the personalIfo object
           const userObject: LoggedInUserType = verifyOtp.data.data[0];
+          // Check if user has multiple workspaces
+          if (!verifyOtp.data.hasMultiple) {
+            // Get refreshToken 
+            const getRefreshToken = await api.create('auth/login/final-verify', { userId: userObject.personalInfo?.userId, companyId: userObject.personalInfo?.companyId });
+            const refreshToken: string = getRefreshToken.data.refreshToken;
 
-          console.log(verifyOtp.data)
-          // Log user in with the info
-          const logUserIn = await signIn("credentials", {
-            redirect: false,
-            id: userObject.personalInfo?.userId,
-            name: userObject.personalInfo?.fullname,
-            email: userObject.personalInfo?.email,
-            image: userObject.personalInfo?.image.imageURL,
-            token: userData.token,
-            refreshToken: verifyOtp.data.refreshToken,
-          });
+            // Log user in with the info
+            const logUserIn = await signIn("credentials", {
+              redirect: false,
+              id: userObject.personalInfo?.userId,
+              name: userObject.personalInfo?.fullname,
+              email: userObject.personalInfo?.email,
+              image: userObject.personalInfo?.image.imageURL,
+              token: userData.token,
+              refreshToken: refreshToken,
+            });
 
-          if (logUserIn?.status) {
-            if (callbackUrl) {
-              const callbackUrlPathname = new URL(callbackUrl).pathname;
-              if (pathname !== callbackUrlPathname) {
-                router.push(`${callbackUrl}`);
-              } else {
-                router.push("/dashboard");
+            if (logUserIn?.status) {
+              if (callbackUrl) {
+                const callbackUrlPathname = new URL(callbackUrl).pathname;
+                if (pathname !== callbackUrlPathname) {
+                  router.push(`${callbackUrl}`);
+                } else {
+                  router.push("/dashboard");
+                }
               }
             }
+          } else {
+            setProgress((progress) => progress + 1);
           }
         } // Return error message if code invalid
         else {

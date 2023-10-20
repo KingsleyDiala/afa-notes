@@ -45,7 +45,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   // Extract User on app render
   useEffect(() => {
-    const user = api.getLoggedInUser();
+    const user:any = api.getLoggedInUser();
     if (user) setUser(user);
   }, []);
 

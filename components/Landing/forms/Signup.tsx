@@ -109,7 +109,7 @@ function Signup() {
         if (response?.status === 200) {
           // Update user information with the response data and form values
           setUser({ ...response.data, ...values });
-          console.log(user);
+          setAuthorization(response.data.accessToken);
           // Dispatch an action to update the registration progress to the next step
           dispatch(setProgress(progress + 1));
         } else if (
@@ -169,13 +169,11 @@ function Signup() {
       try {
         const url = "/auth/verify-otp";
 
-        const isOtpVerify = await api.create(url, { ...values, accessToken: user.accessToken });
-
+        const isOtpVerify = await api.create(url, { ...values });
 
         if (isOtpVerify.status === 200) {
           const refreshToken = isOtpVerify.data.refreshToken;
 
-          
           // Save new data to user object
           setUser((prev:any) => ({ ...prev, refreshToken }));
 

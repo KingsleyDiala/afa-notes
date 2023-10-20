@@ -26,6 +26,7 @@ export interface UsersType {
 };
 
 export interface LoggedInUserType {
+  hasMultiple: boolean,
   personalInfo?: {
     fullname: string;
     email: string;
