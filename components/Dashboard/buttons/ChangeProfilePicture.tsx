@@ -8,7 +8,7 @@ const ChangeProfilePicture = () => {
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    console.log(selectedFile);
+    console.log(event.target.files);
     return setSelectedFile(file || null);
   };
 
