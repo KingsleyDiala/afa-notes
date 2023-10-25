@@ -11,12 +11,14 @@ import { useSession } from "next-auth/react";
 
 // Icons
 import { LiaEnvelopeSolid } from "react-icons/lia";
+import { IoIosArrowDown } from "react-icons/io";
 
 // Components
 import Link from "next/link";
 import { ComponentOverlay } from "../overlays";
-import { TextInput, Box, PinInput, Group } from "@mantine/core";
+import { TextInput, Box, PinInput, Group, Avatar } from "@mantine/core";
 import Transition from "@/components/Dashboard/animations/Transition";
+import { ScrollArea } from "@mantine/core";
 
 // Icons
 import { FcGoogle } from "react-icons/fc";
@@ -27,8 +29,9 @@ import { setLoading } from "@/redux/loading/LoadingReducer";
 import { ApiCore, setAuthorization } from "@/helpers/api/apiCore";
 import { useState } from "react";
 
-// Types 
+// Types
 import { LoggedInUserType } from "@/types";
+import Workspace from "../cards/WorkspaceCard";
 
 function Login() {
   const api = new ApiCore();
@@ -127,8 +130,14 @@ function Login() {
           const userObject: LoggedInUserType = verifyOtp.data.data[0];
           // Check if user has multiple workspaces
           if (!verifyOtp.data.hasMultiple) {
-            // Get refreshToken 
-            const getRefreshToken = await api.create('auth/login/final-verify', { userId: userObject.personalInfo?.userId, companyId: userObject.personalInfo?.companyId });
+            // Get refreshToken
+            const getRefreshToken = await api.create(
+              "auth/login/final-verify",
+              {
+                userId: userObject.personalInfo?.userId,
+                companyId: userObject.personalInfo?.companyId,
+              }
+            );
             const refreshToken: string = getRefreshToken.data.refreshToken;
 
             // Log user in with the info
@@ -158,7 +167,7 @@ function Login() {
         } // Return error message if code invalid
         else {
           stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);
-        };
+        }
 
         dispatch(setLoading(false));
       } catch (error) {
@@ -177,7 +186,6 @@ function Login() {
 
     const timeout = setTimeout(async () => {
       const response: any = await signIn("google", { redirect: true });
-
     }, 500);
 
     return () => clearTimeout(timeout);
@@ -186,12 +194,12 @@ function Login() {
   return (
     <>
       <Transition
-        mounted={progress < 2}
+        mounted={progress === 1}
         entryTransition={"fade"}
         duration={500}
         exitDuration={300}
       >
-        <Box className="relative">
+        <Box className="relative ">
           <ComponentOverlay visible={loading} />
           <form
             onSubmit={form.onSubmit((values) => handleSubmitStepOne(values))}
@@ -224,7 +232,7 @@ function Login() {
             <div className="mt-[30px] flex flex-col xs:flex-wrap xs:justify-center xs:flex-row gap-y-3 xs:gap-x-5 sm:justify-start">
               <button
                 onClick={handleGoogleSignIn}
-                className="w-full xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]"
+                className="w-full sm:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]"
               >
                 <FcGoogle size={18} className="md:transform md:scale-[1.2]" />
                 <p className="text-[12px] text-textBody sm:text-[13px]">
@@ -232,7 +240,7 @@ function Login() {
                 </p>
               </button>
 
-              <button className="w-full px-[10px] xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]">
+              <button className="w-full sm:w-fit px-[10px] xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]">
                 <BiLogoMicrosoft
                   size={18}
                   className="md:transform md:scale-[1.2]"
@@ -250,7 +258,6 @@ function Login() {
             </p>
           </>
         </Box>
-
       </Transition>
 
       {/* STEP 2 */}
@@ -299,6 +306,36 @@ function Login() {
             </div>
           </div>
         </form>
+      </Transition>
+
+      <Transition
+        mounted={progress === 3}
+        entryTransition={"fade"}
+        duration={500}
+        exitDuration={300}
+      >
+        <Box className="relative ">
+          <ComponentOverlay visible={loading} />
+          <form
+            className="flex flex-col gap-y-3 xs:gap-y-4 w-full"
+            onSubmit={form.onSubmit((values) => handleSubmitStepOne(values))}
+          >
+            <h4 className="font-[600] mb-1">Choose your workspace</h4>
+            <ScrollArea className="h-[400px] md:h-[500px]">
+              <Box className="flex flex-col gap-y-3 xs:gap-y-4 w-full">
+                {[1, 2, 3, 4, 5, 6].map((item, index) => (
+                  <Workspace key={index} />
+                ))}
+                <div className="flex gap-x-3 xs:gap-y-4 items-center">
+                  <p className="text-textBody text-[14px]">
+                    Show 4 more workspaces
+                  </p>
+                  <IoIosArrowDown className="text-textBody" size={16} />
+                </div>
+              </Box>
+            </ScrollArea>
+          </form>
+        </Box>
       </Transition>
     </>
   );

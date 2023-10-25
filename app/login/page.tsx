@@ -48,7 +48,7 @@ const Login = async () => {
               </h1>
               <p className="text-[24px]">Work with email.</p>
             </div>
-            <div className="mt-[30px] xs:mt-[50px] sm:w-[80%] sm:mt-[70px] md:w-[62%] max-w-[600px]">
+            <div className="mt-[30px] xs:mt-[50px] max-w-[600px]">
               <LoginForm />
             </div>
           </div>
