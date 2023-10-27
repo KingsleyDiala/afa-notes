@@ -224,23 +224,23 @@ function Login() {
             <div className="mt-[30px] flex flex-col xs:flex-wrap xs:justify-center xs:flex-row gap-y-3 xs:gap-x-5 sm:justify-start">
               <button
                 onClick={handleGoogleSignIn}
-                className="w-full xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]"
+                className="w-full xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[50px] sm:py-[15px]"
               >
                 <FcGoogle size={18} className="md:transform md:scale-[1.2]" />
                 <p className="text-[12px] text-textBody sm:text-[13px]">
                   Continue with Google
                 </p>
               </button>
-
-              <button className="w-full px-[10px] xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]">
-                <BiLogoMicrosoft
-                  size={18}
-                  className="md:transform md:scale-[1.2]"
-                />
-                <p className="text-[12px] text-textBody sm:text-[13px]">
-                  Continue with Microsoft
-                </p>
-              </button>
+              {/* =========== SIGNUP WITH MICROSOFT FOR THE FUTURE ===========*/}
+              {/*<button className="w-full px-[10px] xs:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]">*/}
+              {/*  <BiLogoMicrosoft*/}
+              {/*    size={18}*/}
+              {/*    className="md:transform md:scale-[1.2]"*/}
+              {/*  />*/}
+              {/*  <p className="text-[12px] text-textBody sm:text-[13px]">*/}
+              {/*    Continue with Microsoft*/}
+              {/*  </p>*/}
+              {/*</button>*/}
             </div>
             <p className="mt-[30px] text-textBody text-[14px] sm:mt-[50px] lg:text-[20px]">
               By clicking “Continue with Email” above, you acknowledge that you
