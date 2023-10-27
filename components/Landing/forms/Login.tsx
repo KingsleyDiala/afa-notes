@@ -247,9 +247,9 @@ function Login() {
               have read and understood, and agree to{" "}
               <span className="underline">
                 <a href="/privacy-policy" className="text-textBody hover:underline hover:text-accent transition-all duration-100 ease-in">
-                 AFAnotes Terms & Conditions
+                 AFAnotes Terms & Conditions and Privacy Policy
                 </a>
-                </span> and Privacy Policy.
+                </span>.
             </p>
           </>
         </Box>
