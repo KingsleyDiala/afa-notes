@@ -245,8 +245,11 @@ function Login() {
             <p className="mt-[30px] text-textBody text-[14px] sm:mt-[50px] lg:text-[20px]">
               By clicking “Continue with Email” above, you acknowledge that you
               have read and understood, and agree to{" "}
-              <span className="underline">AFAnotes Terms & Conditions</span> and
-              Privacy Policy.
+              <span className="underline">
+                <a href="/privacy-policy" className="text-textBody hover:underline hover:text-accent transition-all duration-100 ease-in">
+                 AFAnotes Terms & Conditions
+                </a>
+                </span> and Privacy Policy.
             </p>
           </>
         </Box>
