@@ -19,6 +19,7 @@ import { ComponentOverlay } from "../overlays";
 import { TextInput, Box, PinInput, Group, Avatar } from "@mantine/core";
 import Transition from "@/components/Dashboard/animations/Transition";
 import { ScrollArea } from "@mantine/core";
+import { Workspace } from "../cards";
 
 // Icons
 import { FcGoogle } from "react-icons/fc";
@@ -31,7 +32,7 @@ import { useState } from "react";
 
 // Types
 import { LoggedInUserType } from "@/types";
-import Workspace from "../cards/WorkspaceCard";
+
 
 function Login() {
   const api = new ApiCore();
@@ -39,6 +40,8 @@ function Login() {
   const [progress, setProgress] = useState<number>(1);
   const [userData, setUserData] = useState<any>({});
   const { data: session, update } = useSession();
+  // Show all workspaces. I.e workspaces > 4
+  const [ showAllWorkspace, setShowAllWorkspaces] = useState<boolean>(false)
   const router = useRouter();
 
   const form = useForm({
@@ -128,48 +131,62 @@ function Login() {
         if (verifyOtp.status === 200) {
           // If OTP valid, get the personalIfo object
           const userObject: LoggedInUserType = verifyOtp.data.data[0];
-          // Check if user has multiple workspaces
-          if (!verifyOtp.data.hasMultiple) {
-            // Get refreshToken
-            const getRefreshToken = await api.create(
-              "auth/login/final-verify",
-              {
-                userId: userObject.personalInfo?.userId,
-                companyId: userObject.personalInfo?.companyId,
-              }
-            );
-            const refreshToken: string = getRefreshToken.data.refreshToken;
-
-            // Log user in with the info
-            const logUserIn = await signIn("credentials", {
-              redirect: false,
-              id: userObject.personalInfo?.userId,
-              name: userObject.personalInfo?.fullname,
-              email: userObject.personalInfo?.email,
-              image: userObject.personalInfo?.image.imageURL,
-              token: userData.token,
-              refreshToken: refreshToken,
-            });
-
-            if (logUserIn?.status) {
-              if (callbackUrl) {
-                const callbackUrlPathname = new URL(callbackUrl).pathname;
-                if (pathname !== callbackUrlPathname) {
-                  router.push(`${callbackUrl}`);
-                } else {
-                  router.push("/dashboard");
-                }
-              }
-            }
-          } else {
-            setProgress((progress) => progress + 1);
-          }
+          setUserData((prev: any) => ({ ...prev, workspace: verifyOtp.data.data }));
+          // Move to next section
+          setProgress((progress) => progress + 1);
         } // Return error message if code invalid
         else {
           stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);
         }
 
         dispatch(setLoading(false));
+      } catch (error) {
+        dispatch(setLoading(false));
+        console.error("Error during sign-in:", error);
+        // Handle the error as needed, e.g., display an error message to the user.
+      }
+    }, 500);
+
+    return () => clearTimeout(timeout);
+  };
+
+  const handleSubmitWorkspace = (workspace: LoggedInUserType) => {
+    dispatch(setLoading(true));
+    const timeout = setTimeout(async () => {
+      try {
+        // Get refreshToken
+        const getRefreshToken = await api.create(
+          "auth/login/final-verify",
+          {
+            userId: workspace.personalInfo?.userId,
+            companyId: workspace.personalInfo?.companyId,
+          }
+        );
+        const refreshToken: string = getRefreshToken.data.refreshToken;
+
+        // Log user in with the info
+        const logUserIn = await signIn("credentials", {
+          redirect: false,
+          id: userData.personalInfo?.userId,
+          name: userData.personalInfo?.fullname,
+          email: userData.personalInfo?.email,
+          image: userData.personalInfo?.image.imageURL,
+          token: userData.token,
+          refreshToken: refreshToken,
+        });
+
+        if (logUserIn?.status) {
+          if (callbackUrl) {
+            const callbackUrlPathname = new URL(callbackUrl).pathname;
+            if (pathname !== callbackUrlPathname) {
+              router.push(`${callbackUrl}`);
+            } else {
+              router.push("/dashboard");
+            }
+          }
+        }
+
+      dispatch(setLoading(false));
       } catch (error) {
         dispatch(setLoading(false));
         console.error("Error during sign-in:", error);
@@ -321,17 +338,25 @@ function Login() {
             onSubmit={form.onSubmit((values) => handleSubmitStepOne(values))}
           >
             <h4 className="font-[600] mb-1">Choose your workspace</h4>
-            <ScrollArea className="h-[400px] md:h-[500px]">
+            <ScrollArea className="h-fit max-h-[400px] md:max-h-[500px]">
               <Box className="flex flex-col gap-y-3 xs:gap-y-4 w-full">
-                {[1, 2, 3, 4, 5, 6].map((item, index) => (
-                  <Workspace key={index} />
-                ))}
-                <div className="flex gap-x-3 xs:gap-y-4 items-center">
-                  <p className="text-textBody text-[14px]">
-                    Show 4 more workspaces
-                  </p>
-                  <IoIosArrowDown className="text-textBody" size={16} />
-                </div>
+                {userData.workspace?.slice(0, showAllWorkspace ? 1000: 4).map((item: LoggedInUserType, index: number) => (
+                    <div key={index} onClick={handleSubmitWorkspace(item)}>
+                      <Workspace workspace={item} userCount={userData.workspace?.length} />
+                    </div>
+                  ))}
+                {!showAllWorkspace ? (
+                  <div>
+                    {userData.workspace?.length > 4 && (
+                      <div onClick={() => setShowAllWorkspaces(true)} className="flex gap-x-3 cursor-pointer xs:gap-y-4 items-center">
+                        <p className="text-textBody text-[14px]">
+                          Show 4 more workspaces
+                        </p>
+                        <IoIosArrowDown className="text-textBody" size={16} />
+                      </div>
+                    )}
+                  </div>
+                ) : null}
               </Box>
             </ScrollArea>
           </form>
