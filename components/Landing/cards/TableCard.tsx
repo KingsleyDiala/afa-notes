@@ -13,6 +13,7 @@ interface Props {
   data: TableCardProps;
 }
 
+
 const TableCard = ({ data }: Props) => {
   return (
     <div className="min-w-[280px] xs:min-w-[90vw] sm:min-w-[60%] h-fit min-h-[400px] xs:min-h-[600px] px-[20px] flex flex-col justify-center items-center shadow-[0px_0px_20px_0px_rgba(0,0,0,0.2)] rounded-2xl py-5 mx-[10px]">
