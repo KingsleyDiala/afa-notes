@@ -141,15 +141,16 @@ const Header = ({
 
               <div ref={ref} className="relative">
                 <div className="relative w-[60px] h-[60px] cursor-pointer rounded-full flex justify-center items-center overflow-hidden bg-gray-light">
-                  {session?.user?.image ? (
+                  {session?.user?.image === "undefined" ||
+                  session?.user?.image === null ? (
+                    <BiSolidUser size={40} className="opacity-[0.8]" />
+                  ) : (
                     <Image
                       src={session?.user?.image || photo}
                       alt="Profile Picture"
                       width={130}
                       height={130}
                     />
-                  ) : (
-                    <BiSolidUser size={40} className="opacity-[0.8]" />
                   )}
                 </div>
                 <Transition
