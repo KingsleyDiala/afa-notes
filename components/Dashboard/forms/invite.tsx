@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 // Hooks
 import { useForm } from "@mantine/form";
@@ -33,6 +33,7 @@ const Invite = () => {
   // Default Data to display
   const [data, setData] = useState<DefaultUsers[] | []>([]);
   const [reload, setReload] = useState<boolean>(false);
+  const [isDisabled, setIsDisabled] = useState<boolean>(true);
 
   const [loading, setLoading] = useState<boolean>(false);
   const { selector } = useRedux();
@@ -72,6 +73,15 @@ const Invite = () => {
       },
     },
   });
+
+  // Disable button if no new email is added
+  useEffect(() => {
+    if (teamMembersForm.values.team_members.length > 0) {
+      setIsDisabled(false);
+    } else {
+      setIsDisabled(true);
+    }
+  }, [teamMembersForm.values.team_members]);
 
   // Check if arrays have the same emails
   function arrayHasSameEmails(array1: string[], array2: string[]) {
@@ -165,10 +175,16 @@ const Invite = () => {
 
           <div className="flex justify-start items-center gap-x-3 gap-y-3 flex-col mt-[30px] sm:flex-row">
             <button
-              className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent  md:hover:text-accent md:hover:bg-primary transition-all duration-[.2s] ease-in sm:max-w-[300px]"
-              type="submit"
+              disabled={isDisabled}
+              className={`border-[2px] w-full px-[30px] py-[15px] rounded-md ${
+                isDisabled ? "border-gray-light" : "border-accent"
+              } text-primary text-[16px] ${
+                isDisabled ? "bg-gray-light" : "bg-accent"
+              }  md:hover:${isDisabled ? "" : "text-accent"}  md:hover:${
+                isDisabled ? "" : "bg-primary"
+              }  transition-all duration-[.2s] ease-in sm:max-w-[300px]`}
             >
-              Send Invite
+              Send Invitation
             </button>
           </div>
         </div>
