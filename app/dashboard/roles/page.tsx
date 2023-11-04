@@ -27,9 +27,8 @@ const
             Manage Roles
           </h5>
           <p className="text-textBody text-[13px] sm:text-[16px] lg:w-[80%] md:text-[17px]">
-            Manage members here,or set up a domain, so everyone with allowed
-            email domains can join workspace automatically. You will be charged
-            for each member added. Visit our guide for more information on how
+            Manage members here, so everyone with allowed email domains can join workspace automatically. You will be charged
+            for each member added based on your current subscription. Visit our website for more information on how
             we bill.
           </p>
         </div>

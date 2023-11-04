@@ -187,7 +187,9 @@ const Contact = () => {
 
           <p className="mt-[30px] text-textBody">
             By submitting this form, I acknowledge receipt of{" "}
-            <span className="underline">the AFAnotes Privacy Policy.</span>
+            <a href="/privacy-policy" className=" underline text-accent transition-all duration-100 ease-in">
+              the AFAnotes Privacy Policy.
+            </a>
           </p>
           <p className="mt-[10px] text-textBody">
             Fields marked with an asterisk (*) are required.

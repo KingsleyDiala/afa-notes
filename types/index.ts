@@ -22,12 +22,32 @@ export interface UsersType {
   status: string;
   companyId: string;
   _id: string;
-  registration_date: Date;
+  registrationDate: Date;
 };
+
+// history on each payment which occured for a specific workspace
+export interface PaymentHistoryType {
+    street: string;
+    city: string;
+    state: string;
+    zipCode: string;
+    country: string;
+    customerId: string;
+    transactionReference: string;
+    currency: string;
+    chargedAmount: string;
+    appFee: string;
+    totalFees: string;
+    merchantFee: string;
+    planId: string;
+    last4Digits: string;
+    cardType: string;
+}
 
 export interface LoggedInUserType {
   hasMultiple: boolean,
   personalInfo?: {
+    userId: string;
     fullname: string;
     email: string;
     displayName: string;
@@ -49,10 +69,8 @@ export interface LoggedInUserType {
     };
     isActive: boolean;
     status: string;
-    isTerminated: boolean;
     companyId: string;
-    userId: string;
-    registration_date: string;
+    registrationDate: string;
   };
   businessInfo?: {
     businessPhone: string;
@@ -66,8 +84,23 @@ export interface LoggedInUserType {
       zipCode: string;
       country: string;
     };
-    subscription: string;
-    billingInformation: string;
+    businessProfileImage: {
+      filename: string;
+      profileId: string;
+      imageURL: string;
+      createdAt: string;
+    }
+  };
+
+  payment?: {
+    isSubscriptionActive: boolean;
+    billingInfo: {
+      tx_ref: string;
+      billingId: string;
+      current: string;
+      next: string;
+    };
+    history?: PaymentHistoryType[];
   };
   users?: UsersType[];
 };

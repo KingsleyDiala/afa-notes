@@ -283,29 +283,32 @@ function Login() {
             <div className="mt-[30px] flex flex-col xs:flex-wrap xs:justify-center xs:flex-row gap-y-3 xs:gap-x-5 sm:justify-start">
               <button
                 onClick={handleGoogleSignIn}
-                className="w-full sm:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]"
+                className="w-full sm:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[50px] sm:py-[15px]"
               >
                 <FcGoogle size={18} className="md:transform md:scale-[1.2]" />
                 <p className="text-[12px] text-textBody sm:text-[13px]">
                   Continue with Google
                 </p>
               </button>
-
-              <button className="w-full sm:w-fit px-[10px] xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]">
-                <BiLogoMicrosoft
-                  size={18}
-                  className="md:transform md:scale-[1.2]"
-                />
-                <p className="text-[12px] text-textBody sm:text-[13px]">
-                  Continue with Microsoft
-                </p>
-              </button>
+              {/* ==================== DEPREICATED THE MICROSOFT AUTHENTICATION FOR NOW =============== */}
+              {/*<button className="w-full sm:w-fit px-[10px] xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[30px] sm:py-[15px]">*/}
+              {/*  <BiLogoMicrosoft*/}
+              {/*    size={18}*/}
+              {/*    className="md:transform md:scale-[1.2]"*/}
+              {/*  />*/}
+              {/*  <p className="text-[12px] text-textBody sm:text-[13px]">*/}
+              {/*    Continue with Microsoft*/}
+              {/*  </p>*/}
+              {/*</button>*/}
             </div>
             <p className="mt-[30px] text-textBody text-[14px] sm:mt-[50px] lg:text-[20px]">
               By clicking “Continue with Email” above, you acknowledge that you
               have read and understood, and agree to{" "}
-              <span className="underline">AFAnotes Terms & Conditions</span> and
-              Privacy Policy.
+              <span className="underline">
+                <a href="/privacy-policy" className="text-textBody hover:underline hover:text-accent transition-all duration-100 ease-in">
+                 AFAnotes Terms & Conditions and Privacy Policy
+                </a>
+                </span>.
             </p>
           </>
         </Box>

@@ -22,6 +22,7 @@ const Page = () => {
   const { data: session } = useSession();
   const {selector} = useRedux();
   const user = selector(state => state.App.Auth.loggedInUser);
+  console.log(`DATA: ${user}`)
   const success = selector((state) => state.App.Notification.success);
   const warning = selector((state) => state.App.Notification.warning);
   const error = selector((state) => state.App.Notification.error);
