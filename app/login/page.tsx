@@ -1,5 +1,4 @@
 import React from "react";
-import { ApiCore } from "@/helpers/api/apiCore";
 import options from "../api/auth/[...nextauth]/options";
 
 // Components
@@ -15,12 +14,6 @@ import Link from "next/link";
 // Assets
 import logo from "../../public/images/afa-note-logo.png";
 import { BiLogIn } from "react-icons/bi";
-
-// Instantiate ApiCore
-const api = new ApiCore();
-
-// Check if user logged in before displaying page
-// If user is logged in, redirect to dashboard
 
 const Login = async () => {
   const session = await getServerSession(options);
