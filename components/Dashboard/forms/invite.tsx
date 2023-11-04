@@ -13,11 +13,10 @@ import { ComponentOverlay } from "@/components/Landing/overlays";
 
 // Helpers
 import { ApiCore } from "@/helpers/api/apiCore";
-import { setSuccess } from "@/redux/Notification/NotificationReducer";
-import { showSuccessNotification } from "@/utils/NotificationService";
 
 // Types
 import { UsersType, LoggedInUserType } from "@/types";
+import { toast } from "sonner";
 
 interface DefaultUsers {
   value: string;
@@ -97,12 +96,10 @@ const Invite = () => {
     setLoading(true);
     const timeout = setTimeout(async () => {
       try {
+        // Send data to server
         const url = "/auth/register/client/collaborator";
-        const newUrl =
-          "http://localhost:8080/api/v1/auth/register/client/collaborator";
         const data = {
-          email: values.team_members,
-          token: session?.user?.apiToken,
+          emails: values.team_members,
         };
 
         if (arrayHasSameEmails(values.team_members, usersEmailArray)) {
@@ -118,7 +115,10 @@ const Invite = () => {
             // close modal
             close();
             // Display notification
-            showSuccessNotification("Invitation has been sent!");
+            toast.success("Invitation sent successfully!");
+          } else {
+            // Display notification
+            toast.error("Error sending invitation!");
           }
         }
       } catch (error) {
