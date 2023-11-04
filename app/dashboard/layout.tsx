@@ -1,6 +1,5 @@
 import options from "../api/auth/[...nextauth]/options";
 import type { Metadata } from "next";
-import SignOut from "@/auth/utils/SignOut";
 import { setAuthorization } from "@/helpers/api/apiCore";
 
 // Hooks
@@ -13,8 +12,7 @@ import Notification from "@/components/Dashboard/notifications/Notification";
 import Transition from "@/components/Dashboard/animations/Transition";
 import { ComponentOverlay } from "@/components/Landing/overlays";
 import FetchApi from "@/utils/FetchApi";
-import { NotificationLayout } from "@/components/Dashboard/utils";
-import { signOut } from "next-auth/react";
+
 
 export const metadata: Metadata = {
   title: "Account & Profile | Dashboard | AFA Notes",
@@ -37,7 +35,7 @@ export default async function RootLayout({
 
   return (
     <FetchApi>
-      <NotificationLayout>
+
         {session ? (
           <AppShell>
             <div className="w-fit h-fit flex flex-col justify-end space-y-4 absolute bottom-6 right-3 z-50">
@@ -91,7 +89,6 @@ export default async function RootLayout({
             <ComponentOverlay visible={true} />
           </div>
         )}
-      </NotificationLayout>
     </FetchApi>
   );
 };

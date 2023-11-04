@@ -19,7 +19,7 @@ import { BiSolidUser } from 'react-icons/bi';
 
 
 const Page = () => {
-  const {data: session} = useSession();
+  const { data: session } = useSession();
   const {selector} = useRedux();
   const user = selector(state => state.App.Auth.loggedInUser);
   const success = selector((state) => state.App.Notification.success);
