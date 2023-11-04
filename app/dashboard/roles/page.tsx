@@ -4,8 +4,6 @@ import React from 'react';
 // Component
 import RolesTable from '@/components/Dashboard/tables/RolesTable';
 import { ComponentOverlay } from '@/components/Landing/overlays';
-import Notification from '@/components/Dashboard/notifications/Notification';
-import Transition from '@/components/Dashboard/animations/Transition';
 
 // Hooks
 import {useRedux} from '@/helpers/hooks';
@@ -41,51 +39,6 @@ const
             <ComponentOverlay visible={true} />
           </div>
         )}
-      </div>
-
-      <div className="w-fit h-fit flex flex-col justify-end space-y-4 fixed bottom-9 right-3 z-50">
-        {/* RENDER SUCCESS NOTIFICATION */}
-        {success.map((item, index) => (
-          <Transition
-            mounted={item?.notify || false}
-            entryTransition={"slide-right"}
-            duration={500}
-            exitDuration={300}
-            key={index}
-          >
-            <Notification variant="success" message={item?.message} />
-          </Transition>
-        ))}
-
-        {/* RENDER ERROR NOTIFICATION */}
-        {error.map((item, index) => (
-          <Transition
-            mounted={item?.notify || false}
-            entryTransition={"slide-right"}
-            duration={500}
-            exitDuration={300}
-            key={index}
-          >
-            <Notification variant="error" message={item?.message} />
-          </Transition>
-        ))}
-
-        {/* RENDER WARNING NOTIFICATION */}
-        {warning.map((item, index) => (
-          <Transition
-            key={index}
-            mounted={item?.notify || false}
-            entryTransition={"slide-right"}
-            duration={100}
-            exitDuration={300}
-          >
-            <Notification
-              key={index}
-              variant="warning"
-              message={item?.message}
-            />
-          </Transition>
-        ))}
       </div>
     </div>
   );

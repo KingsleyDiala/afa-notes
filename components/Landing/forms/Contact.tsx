@@ -13,8 +13,8 @@ import { ComponentOverlay } from "../overlays";
 
 // Data
 import countries from "@/constants/Landing/countries";
-import {api} from "@/utils/FetchApi";
-import {showErrorNotification, showSuccessNotification} from "@/utils/NotificationService";
+import { api } from "@/utils/FetchApi";
+import {toast} from 'sonner';
 
 // Types
 interface FormData {
@@ -78,7 +78,7 @@ const Contact = () => {
           close();
 
           // Display notification
-          showSuccessNotification(contactForm.data.message);
+          toast.success(contactForm.data.message);
 
           // Reset the form to initial values
           form.reset();
@@ -89,14 +89,14 @@ const Contact = () => {
           close();
 
           // Display notification
-          showErrorNotification(contactForm.data.error);
+          toast.error(contactForm.data.error);
         }
         else if(contactForm.status === 500){
           // close modal
           close();
 
           // Display notification
-          showErrorNotification(contactForm.data.error);
+          toast.error(contactForm.data.error);
         }
       } catch (error) {
         console.log(error)
@@ -187,7 +187,7 @@ const Contact = () => {
 
           <p className="mt-[30px] text-textBody">
             By submitting this form, I acknowledge receipt of{" "}
-            <a href="/privacy-policy" className="text-textBody hover:underline hover:text-accent transition-all duration-100 ease-in">
+            <a href="/privacy-policy" className=" underline text-accent transition-all duration-100 ease-in">
               the AFAnotes Privacy Policy.
             </a>
           </p>
