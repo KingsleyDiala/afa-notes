@@ -16,7 +16,7 @@ import { IoIosArrowDown } from "react-icons/io";
 // Components
 import Link from "next/link";
 import { ComponentOverlay } from "../overlays";
-import { TextInput, Box, PinInput, Group, Avatar } from "@mantine/core";
+import { TextInput, Box, PinInput, Group } from "@mantine/core";
 import Transition from "@/components/Dashboard/animations/Transition";
 import { ScrollArea } from "@mantine/core";
 import { Workspace } from "../cards";
@@ -28,7 +28,7 @@ import { BiLogoMicrosoft } from "react-icons/bi";
 // Helpers
 import { setLoading } from "@/redux/loading/LoadingReducer";
 import { ApiCore, setAuthorization } from "@/helpers/api/apiCore";
-import { useState } from "react";
+import { useState,useEffect } from "react";
 
 // Types
 import { LoggedInUserType } from "@/types";
@@ -41,7 +41,8 @@ function Login() {
   const [userData, setUserData] = useState<any>({});
   const { data: session, update } = useSession();
   // Show all workspaces. I.e workspaces > 4
-  const [ showAllWorkspace, setShowAllWorkspaces] = useState<boolean>(false)
+  const [showAllWorkspace, setShowAllWorkspaces] = useState<boolean>(false);
+  const [workspacesToShow, setWorkspacesToShow] = useState<any[]>([]);
   const router = useRouter();
 
   const form = useForm({
@@ -117,7 +118,7 @@ function Login() {
 
   // Handle second form submission then sends email from step one
   // to server with given otp code from step two.
-  const handleSubmitStepTwo = (values: any) => {
+  const handleSubmitStepTwo = async (values: any) => {
     dispatch(setLoading(true));
     const timeout = setTimeout(async () => {
       try {
@@ -129,16 +130,17 @@ function Login() {
 
         // Check OTP valid
         if (verifyOtp.status === 200) {
-          // If OTP valid, get the personalIfo object
-          const userObject: LoggedInUserType = verifyOtp.data.data[0];
-          setUserData((prev: any) => ({ ...prev, workspace: verifyOtp.data.data }));
+          setWorkspacesToShow(verifyOtp.data.data.splice(0, 4));
+          setUserData((prev: any) => ({
+            ...prev,
+            workspace: verifyOtp.data.data,
+          }));
           // Move to next section
           setProgress((progress) => progress + 1);
         } // Return error message if code invalid
         else {
           stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);
         }
-
         dispatch(setLoading(false));
       } catch (error) {
         dispatch(setLoading(false));
@@ -155,38 +157,28 @@ function Login() {
     const timeout = setTimeout(async () => {
       try {
         // Get refreshToken
-        const getRefreshToken = await api.create(
-          "auth/login/final-verify",
-          {
-            userId: workspace.personalInfo?.userId,
-            companyId: workspace.personalInfo?.companyId,
-          }
-        );
+        const getRefreshToken = await api.create("auth/login/final-verify", {
+          userId: workspace.personalInfo?.userId,
+          companyId: workspace.personalInfo?.companyId,
+        });
         const refreshToken: string = getRefreshToken.data.refreshToken;
 
         // Log user in with the info
         const logUserIn = await signIn("credentials", {
           redirect: false,
-          id: userData.personalInfo?.userId,
-          name: userData.personalInfo?.fullname,
-          email: userData.personalInfo?.email,
-          image: userData.personalInfo?.image.imageURL,
+          id: getRefreshToken.data.data.personalInfo?.userId,
+          name: getRefreshToken.data.data.personalInfo?.fullname,
+          email: getRefreshToken.data.data.personalInfo?.email,
+          image: getRefreshToken.data.data.personalInfo?.image.imageURL,
           token: userData.token,
           refreshToken: refreshToken,
         });
 
-        if (logUserIn?.status) {
-          if (callbackUrl) {
-            const callbackUrlPathname = new URL(callbackUrl).pathname;
-            if (pathname !== callbackUrlPathname) {
-              router.push(`${callbackUrl}`);
-            } else {
-              router.push("/dashboard");
-            }
-          }
+        if (logUserIn?.status === 200) {
+          router.push(logUserIn.url as string);
         }
 
-      dispatch(setLoading(false));
+        dispatch(setLoading(false));
       } catch (error) {
         dispatch(setLoading(false));
         console.error("Error during sign-in:", error);
@@ -201,12 +193,54 @@ function Login() {
   const handleGoogleSignIn = () => {
     dispatch(setLoading(true));
 
-    const timeout = setTimeout(async () => {
-      const response: any = await signIn("google", { redirect: true });
+    const timeout: any = setTimeout(async () => {
+      const response: any = await signIn("google", { redirect: false });
+
+      console.log(response);
     }, 500);
 
     return () => clearTimeout(timeout);
   };
+
+  // HANDLE SHOW ALL WORKSPACE
+  const toggleAllWorkspace = () => {
+    setShowAllWorkspaces(true);
+    // Show all workspaces
+    setWorkspacesToShow(userData.workspace);
+  };
+
+  // Handle inactive user (Reloads page after 5 minutes of inactivity)
+  const [lastActivity, setLastActivity] = useState(Date.now());
+
+  // Set the inactivity threshold (in milliseconds)
+  const inactivityThreshold = 300000; // 5 minutes
+
+  const handleMouseMove = () => {
+    // Update the last activity time whenever there's mouse movement
+    setLastActivity(Date.now());
+  };
+
+  useEffect(() => {
+    // Listen for mousemove events to track activity
+    window.addEventListener("mousemove", handleMouseMove);
+
+    // Set up a timer to periodically check for inactivity
+    const inactivityTimer = setInterval(() => {
+      const currentTime = Date.now();
+      const timeSinceLastActivity = currentTime - lastActivity;
+
+      if (timeSinceLastActivity >= inactivityThreshold) {
+        // User is inactive, so refresh the page
+        window.location.reload();
+      }
+    }, 60000); // Check for inactivity every 60 seconds
+
+    // Clean up the event listener and timer when the component unmounts
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      clearInterval(inactivityTimer);
+    };
+  }, [lastActivity, inactivityThreshold]);
 
   return (
     <>
@@ -330,7 +364,7 @@ function Login() {
 
       <Transition
         mounted={progress === 3}
-        entryTransition={"fade"}
+        entryTransition={"slide-right"}
         duration={500}
         exitDuration={300}
       >
@@ -338,20 +372,31 @@ function Login() {
           <ComponentOverlay visible={loading} />
           <form
             className="flex flex-col gap-y-3 xs:gap-y-4 w-full"
-            onSubmit={form.onSubmit((values) => handleSubmitStepOne(values))}
+            // onSubmit={form.onSubmit((values) => handleSubmitStepOne(values))}
           >
             <h4 className="font-[600] mb-1">Choose your workspace</h4>
             <ScrollArea className="h-fit max-h-[400px] md:max-h-[500px]">
               <Box className="flex flex-col gap-y-3 xs:gap-y-4 w-full">
-                {userData.workspace?.slice(0, showAllWorkspace ? 1000: 4).map((item: LoggedInUserType, index: number) => (
-                    <div key={index} onClick={handleSubmitWorkspace(item)}>
-                      <Workspace workspace={item} userCount={userData.workspace?.length} />
+                {workspacesToShow.map(
+                  (item: LoggedInUserType, index: number) => (
+                    <div
+                      key={index}
+                      onClick={() => handleSubmitWorkspace(item)}
+                    >
+                      <Workspace
+                        workspace={item}
+                        workspaceCount={userData.workspace?.length}
+                      />
                     </div>
-                  ))}
+                  )
+                )}
                 {!showAllWorkspace ? (
                   <div>
                     {userData.workspace?.length > 4 && (
-                      <div onClick={() => setShowAllWorkspaces(true)} className="flex gap-x-3 cursor-pointer xs:gap-y-4 items-center">
+                      <div
+                        onClick={toggleAllWorkspace}
+                        className="flex gap-x-3 cursor-pointer xs:gap-y-4 items-center"
+                      >
                         <p className="text-textBody text-[14px]">
                           Show 4 more workspaces
                         </p>

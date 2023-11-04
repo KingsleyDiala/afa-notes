@@ -2,6 +2,7 @@
 // Components
 import { ComponentOverlay } from "@/components/Landing/overlays";
 import { Group, TextInput, Select, Box, Divider } from "@mantine/core";
+import { toast } from "sonner";
 
 // Hooks
 import { useState } from "react";
@@ -49,7 +50,6 @@ export default function Profile() {
   const [loading, setLoading] = useState<boolean>(false);
   // Get user from Redux state
   const user = selector((state) => state?.App?.Auth?.loggedInUser);
-
   // Initialize api class
   const api = new ApiCore();
 
@@ -158,24 +158,12 @@ export default function Profile() {
       // Check if successful
       if (response.status === 200) {
         dispatch(setLoggedInUser(response.data));
-        dispatch(
-          setSuccess({
-            notify: true,
-            message: "Profile updated!",
-            title: "Success!",
-          })
-        );
+        toast.success("Profile updated!");
         setLoading(false);
       }
       // If unsuccessful, return error with notification
       else {
-        dispatch(
-          setError({
-            notify: true,
-            message: "Error updating Information",
-            title: "DB Error",
-          })
-        );
+        toast.error("Error updating information!")
         console.log("Error updating Information: ", response.data);
         setLoading(false);
       }

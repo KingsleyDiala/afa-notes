@@ -10,6 +10,7 @@ import { AnimatePresence } from 'framer-motion';
 import { ComponentOverlay } from '@/components/Landing/overlays';
 import { useEffect, useState } from 'react';
 import Transition from '@/components/Dashboard/animations/Transition';
+import { Toaster } from "sonner";
 
 
 const metadata: Metadata = {
@@ -57,7 +58,8 @@ export default function RootLayout({
                     duration={500}
                     exitDuration={300}
                   >
-                    {children}
+                      {children}
+                      <Toaster richColors />
                   </Transition>
                 )}
               </body>

@@ -9,13 +9,13 @@ import { useSession } from "next-auth/react";
 // Components
 import { Modal, Group, MultiSelect } from "@mantine/core";
 import { ComponentOverlay } from "@/components/Landing/overlays";
+import { toast } from 'sonner'
 
 // Helper
 import { ApiCore } from "@/helpers/api/apiCore";
-import { showSuccessNotification } from "@/utils/NotificationService";
 
 // Types
-import { UsersType, LoggedInUserType } from "@/types";
+import { UsersType } from "@/types";
 interface DefaultUsers {
   value: string;
   label: string;
@@ -30,14 +30,13 @@ const api = new ApiCore();
 function AddMember({ members }: { members: DefaultUsers[] }) {
   const [opened, { open, close }] = useDisclosure(false);
   const [loading, setLoading] = useState<boolean>(false);
+  const [isDisabled, setIsDisabled] = useState<boolean>(true);
   const { selector } = useRedux();
 
   // Users in company
   const users: UsersType[] | undefined = selector(
     (state) => state.App.Auth.loggedInUser?.users
   );
-
-  const { data: session }: { data: any } = useSession();
 
   // Default Data to display
   const [data, setData] = useState<DefaultUsers[] | []>([]);
@@ -57,14 +56,27 @@ function AddMember({ members }: { members: DefaultUsers[] }) {
     initialValues: { team_members: [] },
     // functions will be used to validate values at corresponding key
     validate: {
-      team_members: (value) => {
-        const invalidEmails = value.filter((email) => !/^\S+@\S+$/.test(email));
+      team_members: (values) => {
+        const invalidEmails = values.filter(
+          (email) => !/^\S+@\S+$/.test(email)
+        );
         if (invalidEmails.length > 0) {
-          return "Invalid email(s)";
+          return invalidEmails.map((email) => `${email} is invalid. `);
+        } else {
+          return null;
         }
       },
     },
   });
+
+  // Disable button if no new email is added
+  useEffect(() => {
+    if (form.values.team_members.length > 0) {
+      setIsDisabled(false);
+    } else {
+      setIsDisabled(true);
+    }
+  }, [form.values.team_members]);
 
   // Check if arrays have the same emails
   function arrayHasSameEmails(array1: string[], array2: string[]) {
@@ -90,11 +102,8 @@ function AddMember({ members }: { members: DefaultUsers[] }) {
     const timeout = setTimeout(async () => {
       try {
         const url = "/auth/register/client/collaborator";
-        const newUrl =
-          "http://localhost:8080/api/v1/auth/register/client/collaborator";
         const data = {
-          email: values.team_members,
-          token: session?.user?.apiToken,
+          emails: values.team_members,
         };
 
         if (arrayHasSameEmails(values.team_members, usersEmailArray)) {
@@ -105,10 +114,12 @@ function AddMember({ members }: { members: DefaultUsers[] }) {
         } else {
           // Send data to server
           const response = await api.update(url, data);
-          // close modal
-          close();
-          // Display notification
-          showSuccessNotification("Invitation has been sent!");
+          if (response.status === 200) {
+            toast.success("Invitation sent successfully");
+            close();
+          } else {
+            toast.error("Error sending invitation");
+          }
         }
       } catch (error) {
         console.log("Error sending invited emails to server!", error);
@@ -161,7 +172,14 @@ function AddMember({ members }: { members: DefaultUsers[] }) {
 
                 <div className="flex justify-start items-center gap-x-3 gap-y-3 flex-col mt-[30px] sm:flex-row">
                   <button
-                    className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent  md:hover:text-accent md:hover:bg-primary transition-all duration-[.2s] ease-in sm:max-w-[300px]"
+                    disabled={isDisabled}
+                    className={`border-[2px] w-full px-[30px] py-[15px] rounded-md ${
+                      isDisabled ? "border-gray-light" : "border-accent"
+                    } text-primary text-[16px] ${
+                      isDisabled ? "bg-gray-light" : "bg-accent"
+                    }  md:hover:${isDisabled ? "" : "text-accent"}  md:hover:${
+                      isDisabled ? "" : "bg-primary"
+                    }  transition-all duration-[.2s] ease-in sm:max-w-[300px]`}
                     type="submit"
                   >
                     Send Invite

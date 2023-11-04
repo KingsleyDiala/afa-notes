@@ -3,7 +3,7 @@ import { Avatar } from "@mantine/core";
 import { IoIosArrowForward } from "react-icons/io";
 import { LoggedInUserType } from "@/types";
 
-const Workspace = ({workspace, userCount}: {workspace: LoggedInUserType, userCount: number}) => {
+const Workspace = ({ workspace, workspaceCount }: { workspace: LoggedInUserType, workspaceCount: number }) => {
   return (
     <div className="group cursor-pointer bg-[#EFEFEF] relative w-full h-[70px] rounded-md md:hover:bg-accent transition-all duration-[.2s] ease-in-out flex items-center px-2 gap-2 sm:w-full sm:gap-x-3 sm:px-4 sm:max-w-[648px] sm:h-[80px] md:h-[100px] active:scale-[0.98]">
       <Avatar
@@ -30,7 +30,7 @@ const Workspace = ({workspace, userCount}: {workspace: LoggedInUserType, userCou
             ))}
           </Avatar.Group>
           <p className="text-textBody text-[10px] group-hover:text-light">
-            {userCount} members
+            {workspaceCount} members
           </p>
         </div>
       </div>
