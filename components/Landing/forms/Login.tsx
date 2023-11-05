@@ -385,7 +385,6 @@ function Login() {
                     >
                       <Workspace
                         workspace={item}
-                        workspaceCount={userData.workspace?.length}
                       />
                     </div>
                   )
