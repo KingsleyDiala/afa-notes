@@ -13,26 +13,26 @@ const Footer = () => {
         <div className="flex flex-col space-y-6 justify-center items-center">
           <Image width={"80"} height={100} src={logo} alt="AFAnotes Logo"/>
           <div className="flex space-x-4 text-accent">
-            <Link href={"#"}>
-              <AiOutlineInstagram className='hover:text-black-light transition-all duration-100 ease-in'
-                                  size={25}/>
-            </Link>
-            <Link href={"#"}>
-              <AiOutlineTwitter className='hover:text-black-light transition-all duration-100 ease-in'
-                                size={25}/>
-            </Link>
-            <Link href={"#"}>
-              <BiLogoLinkedin className='hover:text-black-light transition-all duration-100 ease-in'
-                              size={25}/>
-            </Link>
-            <Link href={"#"}>
+            {/*<Link href={"#"}>*/}
+            {/*  <AiOutlineInstagram className='hover:text-black-light transition-all duration-100 ease-in'*/}
+            {/*                      size={25}/>*/}
+            {/*</Link>*/}
+            <Link href={"https://www.facebook.com/people/Afanotes/61553021155677/"}>
               <BiLogoFacebookCircle className='hover:text-black-light transition-all duration-100 ease-in'
                                     size={25}/>
             </Link>
-            <Link href={"#"}>
-              <AiFillYoutube className='hover:text-black-light transition-all duration-100 ease-in'
-                             size={25}/>
+            <Link href={"https://linkedin.com/company/afanotes/"}>
+              <BiLogoLinkedin className='hover:text-black-light transition-all duration-100 ease-in'
+                              size={25}/>
             </Link>
+            <Link href={"https://twitter.com/afanotes"}>
+              <AiOutlineTwitter className='hover:text-black-light transition-all duration-100 ease-in'
+                                size={25}/>
+            </Link>
+            {/*<Link href={"#"}>*/}
+            {/*  <AiFillYoutube className='hover:text-black-light transition-all duration-100 ease-in'*/}
+            {/*                 size={25}/>*/}
+            {/*</Link>*/}
           </div>
           <div className="mb-4">
             <a href="/privacy-policy" className="text-textBody hover:underline hover:text-accent transition-all duration-100 ease-in">
