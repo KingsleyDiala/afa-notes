@@ -9,8 +9,6 @@ import { ButtonOutlineIcon } from '@/components/Dashboard/buttons';
 import Profile from '@/components/Dashboard/forms/profile';
 import { ChangeProfilePicture } from '@/components/Dashboard/buttons';
 import { ComponentOverlay } from '@/components/Landing/overlays';
-import Transition from '@/components/Dashboard/animations/Transition';
-import Notification from '@/components/Dashboard/notifications/Notification';
 
 // Assets
 import profile from '../../public/images/dashboard/profile/Avatar__64.png';
@@ -22,10 +20,6 @@ const Page = () => {
   const { data: session } = useSession();
   const {selector} = useRedux();
   const user = selector(state => state.App.Auth.loggedInUser);
-  console.log(`DATA: ${user}`)
-  const success = selector((state) => state.App.Notification.success);
-  const warning = selector((state) => state.App.Notification.warning);
-  const error = selector((state) => state.App.Notification.error);
 
   return (
     <div className=" w-[100%] bg-primary flex items-center justify-center rounded-xl sm:px-3 ">
@@ -81,65 +75,6 @@ const Page = () => {
             <ComponentOverlay visible={true} />
           </div>
         )}
-      </div>
-
-      <div
-        key={"key"}
-        className="w-fit h-fit flex flex-col justify-end space-y-4 fixed bottom-6 right-6 z-50"
-      >
-        {/* RENDER SUCCESS NOTIFICATION */}
-        {success.map((item, index) => (
-          <Transition
-            mounted={item?.notify || false}
-            entryTransition={"slide-right"}
-            duration={200}
-            exitDuration={1000}
-            key={index}
-            forNotification={true}
-          >
-            <Notification
-              variant="success"
-              message={item?.message}
-              title={item?.title}
-            />
-          </Transition>
-        ))}
-
-        {/* RENDER ERROR NOTIFICATION */}
-        {error.map((item, index) => (
-          <Transition
-            mounted={item?.notify || false}
-            entryTransition={"slide-right"}
-            duration={200}
-            exitDuration={1000}
-            key={index}
-            forNotification={true}
-          >
-            <Notification
-              variant="error"
-              message={item?.message}
-              title={item?.title}
-            />
-          </Transition>
-        ))}
-
-        {/* RENDER WARNING NOTIFICATION */}
-        {warning.map((item, index) => (
-          <Transition
-            mounted={item?.notify || false}
-            entryTransition={"slide-right"}
-            duration={200}
-            exitDuration={1000}
-            key={index}
-            forNotification={true}
-          >
-            <Notification
-              variant="warning"
-              message={item?.message}
-              title={item?.title}
-            />
-          </Transition>
-        ))}
       </div>
     </div>
   );
