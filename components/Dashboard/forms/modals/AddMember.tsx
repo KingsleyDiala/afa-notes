@@ -27,7 +27,12 @@ interface formData {
 
 const api = new ApiCore();
 
-function AddMember({ members }: { members: DefaultUsers[] }) {
+interface AddMemberProps {
+  members: DefaultUsers[];
+}
+
+const AddMember: React.FC<AddMemberProps> = ({members}) => {
+
   const [opened, { open, close }] = useDisclosure(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [isDisabled, setIsDisabled] = useState<boolean>(true);
@@ -114,7 +119,10 @@ function AddMember({ members }: { members: DefaultUsers[] }) {
         } else {
           // Send data to server
           const response = await api.update(url, data);
+          console.log("Response from server", response);
           if (response.status === 200) {
+            // Update redux store
+            dispatch(setLoggedInUser(response.data.data));
             toast.success("Invitation sent successfully");
             close();
           } else {
