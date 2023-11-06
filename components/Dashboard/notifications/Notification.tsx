@@ -34,6 +34,7 @@ const Notification: React.FC<Props> = ({ message }) => {
                 inline
                 processing
                 size={12}
+                disabled={true}
               >
                 <BsBell size={28} />
               </Indicator>

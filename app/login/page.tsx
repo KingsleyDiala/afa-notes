@@ -5,6 +5,7 @@ import options from "../api/auth/[...nextauth]/options";
 import Image from "next/image";
 import { Login as LoginForm } from "@/components/Landing/forms";
 import { redirect } from "next/navigation";
+import { Metadata } from "next";
 
 // Hooks
 import { getServerSession } from "next-auth";
@@ -14,6 +15,14 @@ import Link from "next/link";
 // Assets
 import logo from "../../public/images/afa-note-logo.png";
 import { BiLogIn } from "react-icons/bi";
+
+
+// Metadata
+export const metadata: Metadata = {
+  title: "Login || AFA Notes",
+  description: "Login to your AFA Notes dashboard",
+};
+
 
 const Login = async () => {
   const session = await getServerSession(options);

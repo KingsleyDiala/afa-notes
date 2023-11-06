@@ -61,8 +61,6 @@ const RoleSelector = ({ user }: { user: UsersType | null }) => {
       const data = { memberId: userId, memberRole: role.role};
       const res = await api.update(url, data);
 
-      console.log(res);
-
       if (res.status === 200) {
         toast.success("Role changed successfully");
         dispatch(setLoggedInUser(res.data.data));
