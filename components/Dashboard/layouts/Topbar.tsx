@@ -3,15 +3,16 @@ import { useSession } from 'next-auth/react';
 import {useHover} from '@/helpers/hooks';
 
 // Component
-import { Indicator, Skeleton } from '@mantine/core';
+import { Indicator } from '@mantine/core';
 import Image from 'next/image';
 import Greeting from '../greeting';
 import Transition from '../animations/Transition';
 import SignOut from '@/auth/utils/SignOut';
 import Link from 'next/link';
+import { Message, Notification } from '../notifications';
 
 // Icons
-import { BsChatLeftText, BsBell } from "react-icons/bs";
+import {  BsBell } from "react-icons/bs";
 import { GoSignOut } from 'react-icons/go';
 import { BiSolidUser } from 'react-icons/bi';
 
@@ -33,26 +34,8 @@ const Topbar = () => {
       <div className="w-[calc(100vw-180px)] flex items-center justify-between px-7">
         <Greeting />
         <div className="flex items-center justify-center gap-x-10">
-          <Indicator
-            className="cursor-pointer"
-            color="red"
-            inline
-            processing
-            size={12}
-          >
-            <BsChatLeftText size={28} />
-          </Indicator>
-
-          <Indicator
-            className="cursor-pointer"
-            color="red"
-            inline
-            processing
-            size={12}
-          >
-            <BsBell size={28} />
-          </Indicator>
-
+          <Message />
+          <Notification />
           <div ref={ref} className="relative">
             <div className="relative w-[60px] h-[60px] cursor-pointer rounded-full flex justify-center items-center overflow-hidden bg-gray-light">
               {session?.user?.image ? (

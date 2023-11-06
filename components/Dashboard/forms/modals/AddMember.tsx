@@ -4,7 +4,7 @@ import { useDisclosure } from "@mantine/hooks";
 import { useForm } from "@mantine/form";
 import { useState, useEffect } from "react";
 import { useRedux } from "@/helpers/hooks";
-import { useSession } from "next-auth/react";
+
 
 // Components
 import { Modal, Group, MultiSelect } from "@mantine/core";
@@ -13,6 +13,7 @@ import { toast } from 'sonner'
 
 // Helper
 import { ApiCore } from "@/helpers/api/apiCore";
+import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
 
 // Types
 import { UsersType } from "@/types";
@@ -31,7 +32,7 @@ function AddMember({ members }: { members: DefaultUsers[] }) {
   const [opened, { open, close }] = useDisclosure(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [isDisabled, setIsDisabled] = useState<boolean>(true);
-  const { selector } = useRedux();
+  const { selector, dispatch } = useRedux();
 
   // Users in company
   const users: UsersType[] | undefined = selector(
@@ -114,6 +115,7 @@ function AddMember({ members }: { members: DefaultUsers[] }) {
         } else {
           // Send data to server
           const response = await api.update(url, data);
+          console.log("Response from server", response);
           if (response.status === 200) {
             toast.success("Invitation sent successfully");
             close();
