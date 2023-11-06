@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 
 // Components
-import { BasicButton } from "../ buttons";
+import { BasicButton } from "../buttons";
 
 // Assets
 import photo from "../../../public/images/landing/Smartphone-dark-mockup- 1.png";

@@ -1,4 +1,5 @@
-"use client";
+// Desc: Header component for landing page
+// Path: components/Landing/sections/Header.tsx
 
 import React from "react";
 import Link from "next/link";
@@ -8,6 +9,7 @@ import Image from "next/image";
 import { BasicButton } from "../ buttons";
 import { Divider, Group } from "@mantine/core";
 import MobileMenu from "../menu/MobileMenu";
+<<<<<<< HEAD
 import { useSession } from "next-auth/react";
 import Transition from "@/components/Dashboard/animations/Transition";
 import { Indicator, Skeleton } from "@mantine/core";
@@ -26,6 +28,9 @@ import photo from "../../../public/images/dashboard/profile/placeholder.png";
 
 // Helper
 import SignOut from "@/auth/utils/SignOut";
+=======
+import { HeaderRight } from "../HeaderComponents.tsx";
+>>>>>>> 6dadd56 (Styling: Add fixed Headers)
 
 // Anchors
 interface HeaderProps {
@@ -116,6 +121,7 @@ const Header = ({
             </ul>
           </nav>
         </div>
+<<<<<<< HEAD
         <div className="hidden lg:block">
           {session ? (
             <div className="flex items-center justify-center gap-x-10">
@@ -211,6 +217,9 @@ const Header = ({
             </nav>
           )}
         </div>
+=======
+        <HeaderRight />
+>>>>>>> 6dadd56 (Styling: Add fixed Headers)
       </div>
     </header>
   );
