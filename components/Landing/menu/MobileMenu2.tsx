@@ -1,3 +1,4 @@
+'use client'
 // Hooks
 import { useState } from "react";
 import { useClickOutside } from "@mantine/hooks";
