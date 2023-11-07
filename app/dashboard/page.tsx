@@ -1,23 +1,15 @@
 'use client'
 // Hooks
-import { useSession } from 'next-auth/react';
 import { useRedux } from '@/helpers/hooks';
 
 // Components
-import Image from 'next/image';
-import { ButtonOutlineIcon } from '@/components/Dashboard/buttons';
 import Profile from '@/components/Dashboard/forms/profile';
-import { ChangeProfilePicture } from '@/components/Dashboard/buttons';
 import { ComponentOverlay } from '@/components/Landing/overlays';
+import ProfilePicture from '@/components/Dashboard/forms/ProfilePicture';
 
-// Assets
-import profile from '../../public/images/dashboard/profile/Avatar__64.png';
-import { BsTrash } from 'react-icons/bs';
-import { BiSolidUser } from 'react-icons/bi';
 
 
 const Page = () => {
-  const { data: session } = useSession();
   const {selector} = useRedux();
   const user = selector(state => state.App.Auth.loggedInUser);
 
@@ -33,35 +25,7 @@ const Page = () => {
               Manage your account and profile information.
             </p>
           </div>
-
-          <div className="flex flex-col items-center gap-y-7 justify-center sm:items-start sm:mt-3">
-            <div className="h-[130px] w-[130px] rounded-full relative overflow-hidden flex justify-center items-center bg-gray-light">
-              {session?.user?.image ? (
-                <Image
-                  src={session?.user?.image || profile}
-                  alt="Profile Picture"
-                  width={130}
-                  height={130}
-                  priority
-                />
-              ) : (
-                <BiSolidUser size={80} className="opacity-[0.8]" />
-              )}
-            </div>
-            <div className="flex gap-x-3 items-center w-full justify-center sm:justify-start">
-              <div>
-                <ChangeProfilePicture />
-              </div>
-              <ButtonOutlineIcon
-                link="#"
-                label="Delete"
-                icon={<BsTrash size={16} />}
-              />
-            </div>
-            <p className="text-center text-[12px] xs:text-[17px]  sm:text-left sm:text-[17px] opacity-80">
-              Add a picture, recommended size: 256x256
-            </p>
-          </div>
+          <ProfilePicture imageUrl={user?.personalInfo?.image.imageURL as string} />
         </div>
 
         {/* CONDITIONALLY RENDER THE PROFILE FORM */}

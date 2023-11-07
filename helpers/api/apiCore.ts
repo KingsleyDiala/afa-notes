@@ -163,7 +163,7 @@ class ApiCore {
       },
     };
 
-    return axios.patch(url, formData, config);
+    return axios.put(url, formData, config);
   }
 
   // Set Logged in user
