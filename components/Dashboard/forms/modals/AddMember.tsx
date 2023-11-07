@@ -4,7 +4,7 @@ import { useDisclosure } from "@mantine/hooks";
 import { useForm } from "@mantine/form";
 import { useState, useEffect } from "react";
 import { useRedux } from "@/helpers/hooks";
-import { useSession } from "next-auth/react";
+
 
 // Components
 import { Modal, Group, MultiSelect } from "@mantine/core";
@@ -13,6 +13,7 @@ import { toast } from 'sonner'
 
 // Helper
 import { ApiCore } from "@/helpers/api/apiCore";
+import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
 
 // Types
 import { UsersType } from "@/types";
@@ -27,11 +28,16 @@ interface formData {
 
 const api = new ApiCore();
 
-function AddMember({ members }: { members: DefaultUsers[] }) {
+interface AddMemberProps {
+  members: DefaultUsers[];
+}
+
+const AddMember: React.FC<AddMemberProps> = ({members}) => {
+
   const [opened, { open, close }] = useDisclosure(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [isDisabled, setIsDisabled] = useState<boolean>(true);
-  const { selector } = useRedux();
+  const { selector, dispatch } = useRedux();
 
   // Users in company
   const users: UsersType[] | undefined = selector(
@@ -40,7 +46,6 @@ function AddMember({ members }: { members: DefaultUsers[] }) {
 
   // Default Data to display
   const [data, setData] = useState<DefaultUsers[] | []>([]);
-  const [reload, setReload] = useState<boolean>(false);
 
   const usersEmailArray: string[] = [];
 
@@ -114,7 +119,10 @@ function AddMember({ members }: { members: DefaultUsers[] }) {
         } else {
           // Send data to server
           const response = await api.update(url, data);
+
           if (response.status === 200) {
+            // Update redux store
+            dispatch(setLoggedInUser(response.data.data));
             toast.success("Invitation sent successfully");
             close();
           } else {
@@ -195,7 +203,7 @@ function AddMember({ members }: { members: DefaultUsers[] }) {
         <button
           className={`flex items-center justify-center px-[10px] xs:px-[25px] py-[10px] xs:py-[14px] sm:py-3 sm:px-7 lg:py-4 lg:px-10 bg-accent text-primary border-[1px] border-accent text-center text-[10px] sm:text-[16px] gap-x-[5px] sm:gap-x-[10px] font-[550] rounded-md md:hover:transform xs:text-[14px] xs:w-fit transition-all duration-[.2s] ease-in min-w-[85px] hover:bg-primary hover:text-accent`}
           onClick={() => {
-            open(), setReload(true);
+            open();
           }}
         >
           <p className="font-normal">Add Member</p>

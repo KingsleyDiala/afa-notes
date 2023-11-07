@@ -1,21 +1,20 @@
-import React from 'react';
-import Image from 'next/image';
+import React from "react";
+import Image from "next/image";
 
 // Icons
 import { AiFillApple } from "react-icons/ai";
 import { FcGoogle } from "react-icons/fc";
 
 // Components
-import { ButtonWithIcon } from '../ buttons';
+import { ButtonWithIcon } from "../buttons";
 
 // Assets
-import Photo from '../../../public/images/landing/apps-download.png';
+import Photo from "../../../public/images/landing/apps-download.png";
 
-
-const Downloads = ({ scroll }:any) => {
+const Downloads = ({ scroll }: any) => {
   return (
     <section
-      id='downloads'
+      id="downloads"
       ref={scroll.targetRef}
       className=" flex items-center justify-center py-[50px]"
     >
