@@ -310,6 +310,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
+          disabled={user?.personalInfo?.role !== "member" && user?.personalInfo?.role !== "deactivate"}
         />
 
         <TextInput
@@ -319,6 +320,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
+          disabled={user?.personalInfo?.role !== "member" && user?.personalInfo?.role !== "deactivate"}
         />
 
         <TextInput
@@ -328,6 +330,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
+          disabled={user?.personalInfo?.role !== "member" && user?.personalInfo?.role !== "deactivate"}
         />
 
         <TextInput
@@ -337,6 +340,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
+          disabled={user?.personalInfo?.role !== "member" && user?.personalInfo?.role !== "deactivate"}
         />
 
         <TextInput
@@ -346,6 +350,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
+          disabled={user?.personalInfo?.role !== "member" && user?.personalInfo?.role !== "deactivate"}
         />
 
         <TextInput
@@ -355,6 +360,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
+          disabled={user?.personalInfo?.role !== "member" && user?.personalInfo?.role !== "deactivate"}
         />
 
         <TextInput
@@ -364,6 +370,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
+          disabled={user?.personalInfo?.role !== "member" && user?.personalInfo?.role !== "deactivate"}
         />
 
         <TextInput
@@ -373,6 +380,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
+          disabled={user?.personalInfo?.role !== "member" && user?.personalInfo?.role !== "deactivate"}
         />
 
         <Select
@@ -384,6 +392,7 @@ export default function Profile() {
           radius={"md"}
           searchable
           {...form.getInputProps("businessCountry")}
+          disabled={user?.personalInfo?.role !== "member" && user?.personalInfo?.role !== "deactivate"}
         />
       </div>
 
