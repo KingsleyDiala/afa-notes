@@ -7,6 +7,9 @@ import { BiSolidUser } from 'react-icons/bi';
 import { ApiCore } from '@/helpers/api/apiCore';
 import { toast } from 'sonner';
 import {HiOutlineCamera} from 'react-icons/hi';
+import { setLoggedInUser } from '@/redux/Auth/AuthReducer';
+import { useRedux } from "@/helpers/hooks";
+
 
 // Instantiate ApiCore
 const api = new ApiCore();
@@ -16,6 +19,7 @@ const ProfilePicture: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [image, setImage] = useState<string | null>(null);
+  const { selector, dispatch } = useRedux();
 
   // Set the image to the imageUrl prop
   useEffect(() => {
@@ -48,14 +52,14 @@ const ProfilePicture: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
       const endpoint = "/auth/profile/image";
       const response: any = await api.update(endpoint, formData);
 
-      console.log(response);
-
-      // if (response.status === 200) {
-      //   toast.success("Profile picture updated successfully");
-      // } else {
-      //   toast.error("An error occurred while updating your profile picture");
-      //   console.log(response);
-      // };
+      if (response.status === 200) {
+        // Update redux store
+        dispatch(setLoggedInUser(response.data.data));
+        toast.success(response.data.message);
+      }
+      else {
+        toast.error(response);
+      };
     };
   };
 
@@ -103,10 +107,14 @@ const ProfilePicture: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
         />
       </div>
       <p className="text-center text-[12px] xs:text-[17px]  sm:text-left sm:text-[17px] opacity-80">
-        Add a picture, recommended size: 256x256
+        Add a picture, recommended size: 5 MB
       </p>
     </div>
   );
 }
 
 export default ProfilePicture;
+
+function dispatch(arg0: { payload: import("../../../types").LoggedInUserType; type: "User/setLoggedInUser"; }) {
+    throw new Error('Function not implemented.');
+}
