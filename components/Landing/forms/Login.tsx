@@ -20,6 +20,7 @@ import { TextInput, Box, PinInput, Group } from "@mantine/core";
 import Transition from "@/components/Dashboard/animations/Transition";
 import { ScrollArea } from "@mantine/core";
 import { Workspace } from "../cards";
+import { toast } from "sonner";
 
 // Icons
 import { FcGoogle } from "react-icons/fc";
@@ -152,6 +153,33 @@ function Login() {
     return () => clearTimeout(timeout);
   };
 
+  // Handle second form submission then the user wasn't the otp code to be resent // to server with given otp code from step two.
+  const handleResentStepTwo = async () => {
+    dispatch(setLoading(true));
+    const timeout = setTimeout(async () => {
+      try {
+        // Verify OTP
+        const verifyOtp: any = await api.create("/auth/resend-otp", {
+          accessToken: userData?.accessToken});
+
+        // Check OTP valid
+        if (verifyOtp.status === 200) {
+          toast.success(verifyOtp.data.message);
+        } // Return error message if code invalid
+        else {
+          toast.success(verifyOtp.data.message);
+        }
+        dispatch(setLoading(false));
+      } catch (error) {
+        dispatch(setLoading(false));
+        console.error("Error during sign-in:", error);
+        // Handle the error as needed, e.g., display an error message to the user.
+      }
+    }, 500);
+
+    return () => clearTimeout(timeout);
+  };
+
   const handleSubmitWorkspace = (workspace: LoggedInUserType) => {
     dispatch(setLoading(true));
     const timeout = setTimeout(async () => {
@@ -175,7 +203,7 @@ function Login() {
         });
 
         if (logUserIn?.status === 200) {
-          router.push(logUserIn.url as string);
+          router.push("/dashboard");
         }
 
         dispatch(setLoading(false));
@@ -274,9 +302,9 @@ function Login() {
             </div>
             <p className="mt-5 text-[15px] lg:mt-7 text-textBody">
               You can also{" "}
-              <Link href={"/signup"}>
-                <span className="underline">set up an account</span>
-              </Link>
+              <span className="underline hover:text-accent">
+                <Link href={"/signup"}>set up an account</Link>
+              </span>
             </p>
           </form>
           <>
@@ -351,12 +379,20 @@ function Login() {
               />
             </Group>
             <div className="flex justify-start items-center w-full">
-              <button
-                className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent mt-[30px] md:hover:text-accent md:hover:bg-primary transition-all duration-[.2s] ease-in sm:w-full"
-                type="submit"
-              >
-                Next
-              </button>
+              <div className="flex justify-between items-center w-full mt-[30px]">
+                <button
+                    className="flex-1 border-[2px] px-[15px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent hover:bg-primary hover:text-accent transition-all duration-[.2s] ease-in mr-[10px]"
+                    type="button"
+                    onClick={() => handleResentStepTwo()}
+                >
+                  Resend OTP Code
+                </button>
+                <button
+                    className="flex-1 border-[2px] px-[15px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent md:hover:text-accent md:hover:bg-primary transition-all duration-[.2s] ease-in ml-[10px]"
+                    type="submit">
+                  Next
+                </button>
+              </div>
             </div>
           </div>
         </form>
