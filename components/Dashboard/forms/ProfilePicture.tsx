@@ -107,7 +107,7 @@ const ProfilePicture: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
         />
       </div>
       <p className="text-center text-[12px] xs:text-[17px]  sm:text-left sm:text-[17px] opacity-80">
-        Add a picture, recommended size: 5 MB
+        Add a picture, max size: 2 MB
       </p>
     </div>
   );
