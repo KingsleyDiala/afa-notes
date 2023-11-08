@@ -106,13 +106,16 @@ const RolesTable = () => {
                   <Divider w={"100%"} />
                   <div className="flex w-full items-center justify-between py-7">
                     <div className="flex items-center gap-x-2 lg:gap-x-4">
-                      <Image
-                        src={item.image.imageURL}
-                        alt="User Photo"
-                        width={45}
-                        height={45}
-                        className="sm:w-[50px] rounded-full"
-                      />
+                      <div className="h-[45px] w-[45px] rounded-full relative overflow-hidden flex justify-center items-center cursor-pointer bg-gray-light">
+                        <Image
+                            src={item.image.imageURL}
+                            alt="User Photo"
+                            width={45}
+                            height={45}
+                            priority={true}
+                            className="object-cover" // Ensures the image covers the available space without stretching.
+                        />
+                      </div>
                       <div className="flex flex-col justify-start items-start">
                         <p className="font-[600] text-[15px] md:text-[19px]">
                           {item.fullname}
