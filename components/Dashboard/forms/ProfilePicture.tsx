@@ -80,7 +80,7 @@ const ProfilePicture: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
     <div className="flex flex-col items-center gap-y-7 justify-center sm:items-start sm:mt-3 transition-all duration-[.2s] ease-in-out">
       <div
         onClick={openFileInput}
-        className="h-[130px] w-[130px] rounded-full relative overflow-hidden flex justify-center items-center cursor-pointer bg-gray-light ring-1 ring-gray"
+        className="h-[130px] w-[130px] rounded-full relative overflow-hidden flex justify-center items-center cursor-pointer bg-gray-light"
       >
         <div className="upload w-full absolute bottom-0 h-full flex justify-center items-center bg-gray z-10 bg-opacity-40 opacity-0 hover:opacity-100 transition-all duration-200 ease-in-out">
           <FaCamera size={40} className=" text-primary" />

@@ -10,11 +10,7 @@ import {useRedux} from '@/helpers/hooks';
 
 const
   Roles = () => {
-  const { selector } = useRedux();
-
-  const success = selector((state) => state.App.Notification.success);
-  const warning = selector((state) => state.App.Notification.warning);
-  const error = selector((state) => state.App.Notification.error);
+    const { selector } = useRedux();
 
   // Get users array
   const users = selector(state => state.App.Auth.loggedInUser?.users)
@@ -22,7 +18,7 @@ const
   return (
     <div className="py-5 px-2 sm:px-5 text-center sm:text-start min-h-[calc(100vh-120px)] bg-primary rounded-xl">
       <div className="flex flex-col items-center justify-center gap-y-10">
-        <div className="flex flex-col gap-y-2 ">
+        <div className="flex flex-col gap-y-2 w-full">
           <h5 className="text-[20px] font-[700] sm:text-[24px]">
             Manage Roles
           </h5>
