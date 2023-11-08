@@ -22,8 +22,8 @@ const
   return (
     <div className="py-5 px-2 sm:px-5 text-center sm:text-start min-h-[calc(100vh-120px)] bg-primary rounded-xl">
       <div className="flex flex-col items-center justify-center gap-y-10">
-        <div className="flex flex-col gap-y-2 ">
-          <h5 className="text-[20px] font-[700] sm:text-[24px]">
+        <div className="text-center sm:text-start w-full">
+          <h5 className="text-[20px] font-[700] sm:text-[24px] ">
             Manage Roles
           </h5>
           <p className="text-textBody text-[13px] sm:text-[16px] lg:w-[80%] md:text-[17px]">
