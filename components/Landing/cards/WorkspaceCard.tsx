@@ -26,6 +26,7 @@ const Workspace = ({ workspace}: { workspace: LoggedInUserType}) => {
               <Avatar
                 key={index}
                 size={"sm"}
+                radius="xl" // This will make it round
                 style={{ backgroundColor: "transparent", border: "none" }}
                 src={user.image.imageURL}
                 alt={user.image.filename || "Profile photo"}
