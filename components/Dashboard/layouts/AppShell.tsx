@@ -7,7 +7,7 @@ import {
 } from "@/components/Dashboard/layouts";
 
 // Component
-import { AppShell as Shell, Navbar, Header, MediaQuery } from "@mantine/core";
+import { AppShell as Shell, Navbar, Header } from "@mantine/core";
 
 interface AppShellProps {
   children: ReactNode;
@@ -25,7 +25,7 @@ const AppShell: React.FC<AppShellProps> = ({children}) => {
               height={"100vh"}
               className="shadow-[0px_0px_20px_0px_rgba(0,0,0,0.1)] hidden md:block"
               zIndex={1}
-              hiddenBreakpoint={"md"}
+              hiddenBreakpoint={"sm"}
             >
               <Sidebar />
             </Navbar>
