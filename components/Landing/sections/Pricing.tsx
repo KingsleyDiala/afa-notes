@@ -129,7 +129,7 @@ const Pricing = ({ scroll }: any) => {
               <p className="text-[14px] mt-2">Per user / month</p>
               <p className="text-[14px] mb-3">billed annually</p>
               <p className="text-[14px] mb-7">
-                <strong>$2.75</strong> billed monthly
+                <strong>$4.75</strong> billed monthly
               </p>
               <BasicButton
                   link="/signup"
@@ -186,7 +186,7 @@ const Pricing = ({ scroll }: any) => {
               <p className="text-[14px] mt-2">Per user / month</p>
               <p className="text-[14px] mb-3">billed annually</p>
               <p className="text-[14px] mb-7">
-                <strong>$4.75</strong> billed monthly
+                <strong>$7.25</strong> billed monthly
               </p>
               <BasicButton
                   link="/signup"
