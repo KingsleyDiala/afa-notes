@@ -8,7 +8,7 @@ const InvoiceTable: React.FC = () => {
   const { selector } = useRedux();
 
   // grab all the payment history
-  const payments = selector((state) => state.App.Auth.loggedInUser?.payment?.history);
+  const payments: undefined = selector((state) => state.App.Auth.loggedInUser?.payment?.history);
 
   // Filter only transactions
   const [transactionHistory, setTransactionHistory] = useState<undefined>(payments);
