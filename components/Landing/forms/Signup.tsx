@@ -194,6 +194,7 @@ function Signup() {
           if (response.status === 200) {
             dispatch(setProgress(progress + 1));
           } else {
+            toast.error("Invalid code! Check email.");
             stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);
             console.log(response);
           }
@@ -465,12 +466,12 @@ function Signup() {
                 Next
               </button>
 
-              <button
-                className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-accent text-[16px] mt-[15px] transition-all duration-[.2s] ease-in sm:w-full"
+              <div
+                className="cursor-pointer border-[2px] w-full px-[30px] py-[12px] rounded-md border-accent text-accent text-[16px] mt-[15px] transition-all duration-[.2s] ease-in sm:w-full"
                 onClick={() => handleResendOtp()}
               >
                 Resend Otp
-              </button>
+              </div>
             </div>
           </div>
         </form>

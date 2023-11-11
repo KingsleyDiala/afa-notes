@@ -377,12 +377,12 @@ function Login() {
                 Next
               </button>
 
-              <button
-                className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-accent text-[16px] mt-[15px] transition-all duration-[.2s] ease-in sm:w-full"
+              <div
+                className="border-[2px] cursor-pointer w-full px-[30px] py-[12px] rounded-md border-accent text-accent text-[16px] mt-[15px] transition-all duration-[.2s] ease-in sm:w-full flex justify-center items-center"
                 onClick={() => handleResendOtp()}
               >
                 Resend Otp
-              </button>
+              </div>
             </div>
           </div>
         </form>
