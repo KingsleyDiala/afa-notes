@@ -10,9 +10,6 @@ const InvoiceTable: React.FC = () => {
   // grab all the payment history
   const payments: any = selector((state) => state.App.Auth.loggedInUser?.payment?.history);
 
-  // Filter only transactions
-  const [transactionHistory, setTransactionHistory] = useState<any>(payments);
-
   return (
       <div className="w-full bg-primary rounded-lg py-7 px-2 xs:px-4 sm:px-6 flex flex-col gap-y-4 overflow-hidden">
         <p className="font-[600] text-[19px] px-2 xs:px-5 md:px-7 opacity-80 sm:font-[700]">
@@ -39,15 +36,16 @@ const InvoiceTable: React.FC = () => {
                 </div>
               </div>
 
-              {transactionHistory && transactionHistory.map((transactionHistory: any, i) => (
+              {payments && payments.map((payments: any, i) => (
                   <div
                       key={i}
                       className="flex text-textBody text-[14px] xs:text-[16px] text-center border-b-[1px] border-[#dbdbdb]"
                   >
-                    <div className="flex-1 py-5">{new Date(transactionHistory.transactionDate).toISOString().split('T')[0]}</div>
-                    <div className="flex-1 py-5">{transactionHistory.invoiceNumber}</div>
-                    <div className="flex-1 py-5">{`${transactionHistory.cardType} **** **** **** ${transactionHistory.last4Digits}`}</div>
-                    <div className="flex-1 py-5">{`${transactionHistory.currency} ${transactionHistory.chargedAmount}`}</div>
+                    {console.log(payments)}
+                    <div className="flex-1 py-5">{new Date(payments.transactionDate).toISOString().split('T')[0]}</div>
+                    <div className="flex-1 py-5">{payments.invoiceNumber}</div>
+                    <div className="flex-1 py-5">{`${payments.cardType} **** **** **** ${payments.last4Digits}`}</div>
+                    <div className="flex-1 py-5">{`${payments.currency} ${payments.chargedAmount}`}</div>
                     <div className="flex-1 py-5 flex justify-center items-center">
                       <GoDownload className="text-[20px] text-accent cursor-pointer xs:text-[25px]" />
                     </div>
