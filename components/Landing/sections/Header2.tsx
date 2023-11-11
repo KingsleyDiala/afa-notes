@@ -6,7 +6,7 @@ import Image from "next/image";
 
 // Components
 import MobileMenu2 from "../menu/MobileMenu2";
-import HeaderRight from "../HeaderComponents.tsx/HeaderRight";
+import HeaderRight from "../HeaderComponents/HeaderRight";
 
 const Header2 = () => {
   return (
