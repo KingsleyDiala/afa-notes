@@ -1,17 +1,55 @@
 import React from 'react';
-import { SiVisa } from 'react-icons/si';
+import { SiVisa, SiMastercard, SiAmericanexpress, SiDiscover } from 'react-icons/si';
+import { FaCreditCard } from 'react-icons/fa'; // Importing from Font Awesome collection
 import { CiEdit } from 'react-icons/ci';
+import { useRedux } from "@/helpers/hooks";
 
 const Payment:React.FC = () => {
-  return (
+    // initialize state management
+    const { selector } = useRedux();
+
+    // grab all the payment history
+    const user: any = selector((state) => state.App.Auth.loggedInUser);
+
+    const formatDate = (date) => {
+        const day = date.getDate();
+        const monthNames = ["January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"];
+        const month = monthNames[date.getMonth()];
+        const year = date.getFullYear();
+
+        const suffixes = ["th", "st", "nd", "rd"];
+        const relevantSuffix = (day % 10 <= 3 && Math.floor(day / 10) !== 1) ? suffixes[day % 10] : suffixes[0];
+
+        return `${day}${relevantSuffix} ${month} ${year}`;
+    };
+
+    const renderCardIcon = () => {
+        // const cardType = user?.payment?.cardInfo?.cardType;
+        const cardType = '' as string;
+        switch (cardType) {
+            case 'VISA':
+                return <SiVisa className="text-[60px] text-[#222357] xs:text-[70px]" />;
+            case 'MASTERCARD':
+                return <SiMastercard className="text-[60px] text-[#222357] xs:text-[70px]" />;
+            case 'AMEX': // American Express card type
+                return <SiAmericanexpress className="text-[60px] text-[#222357] xs:text-[65px]" />;
+            case 'DISCOVER':
+                return <SiDiscover className="text-[60px] text-[#222357] xs:text-[100px]" />;
+            default: // Default card icon for other types
+                return <FaCreditCard className="text-[60px] text-[#222357] xs:text-[55px]" />;
+        }
+    };
+
+    return (
     <div className="w-full bg-primary py-7 px-3 gap-y-4 flex flex-col items-center rounded-lg max-w-[500px] lg:p-10">
       <h3 className="text-[22px] text-center font-[600] xs:text-[25px]">Payment details</h3>
       <div className="flex items-center gap-x-2 h-[50px] justify-center w-full">
-        <SiVisa className="text-[60px] text-[#222357] xs:text-[70px]" />
+          {renderCardIcon()}
         <span className="text-[30px] m-0 p-0 font-[800] mb-3 ml-3 opacity-80 xs:text-[40px] xs:mb-6">
           .... .... ....
         </span>
-        <p className="opacity-80 xs:text-[18px]">0124</p>
+        <p className="opacity-80 xs:text-[18px]">{user.payment.cardInfo.last4Digits}</p>
       </div>
       <div className="w-full">
         <p className="cursor-pointer text-accent underline flex items-center justify-center gap-x-2 text-[19px]">
@@ -19,7 +57,7 @@ const Payment:React.FC = () => {
         </p>
       </div>
       <p className="text-[20px] text-textBody xs:text-[22px]">Next billing date</p>
-      <p className="font-[700] text-accent xs:text-[18px] opacity-80">7th July 2023</p>
+      <p className="font-[700] text-accent xs:text-[18px] opacity-80">{formatDate(new Date(user.payment.billingInfo.next))}</p>
     </div>
   );
 }
