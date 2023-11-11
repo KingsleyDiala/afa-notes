@@ -8,7 +8,7 @@ interface Props {
   // Define props here
 }
 
-const MyComponent: React.FC<Props> = (props) => {
+const PlansAndBilling: React.FC<Props> = (props) => {
 
   return (
     <div className=" w-[100%]">
@@ -64,4 +64,4 @@ const MyComponent: React.FC<Props> = (props) => {
   );
 };
 
-export default MyComponent;
+export default PlansAndBilling;

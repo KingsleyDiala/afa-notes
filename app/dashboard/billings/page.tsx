@@ -4,13 +4,15 @@ import { PlansAndBilling } from '@/components/Dashboard/sections';
 
 const Page = () => {
   return (
-    <div className="min-h-[calc(100vh-120px)] bg-transparent rounded-xl py-5 md:py-0 sm:px-5 sm:py-10 ">
-      <div>
-        <h4 className="font-[700] text-left text-[23px] mb-3 sm:text-[25px] sm:text-left">
-          Plans & Billings
-        </h4>
+    <div className=" w-[100%] flex items-center justify-center rounded-xl ">
+      <div className="flex flex-col justify-center items-center w-[95%] py-[30px] gap-y-10 sm:items-start sm:py-[40px]">
+        <div>
+          <h4 className="font-[700] text-left text-[23px] mb-3 sm:text-[25px] sm:text-left">
+            Plans & Billings
+          </h4>
+        </div>
+        <PlansAndBilling />
       </div>
-      <PlansAndBilling />
     </div>
   );
 }
