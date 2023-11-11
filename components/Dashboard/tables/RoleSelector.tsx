@@ -24,8 +24,6 @@ const RoleSelector = ({ user }: { user: UsersType | null }) => {
   const { selector, dispatch } = useRedux();
 
   const api = new ApiCore();
-
-  const users: any = selector((state) => state.App.Auth.loggedInUser?.users);
   
   let roles = [
     {
