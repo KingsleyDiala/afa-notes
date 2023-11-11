@@ -310,7 +310,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
-          disabled={user?.personalInfo?.role !== "superadmin" && user?.personalInfo?.role !== "admin"}
+          disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
         />
 
         <TextInput
@@ -320,7 +320,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
-          disabled={user?.personalInfo?.role !== "superadmin" && user?.personalInfo?.role !== "admin"}
+          disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
         />
 
         <TextInput
@@ -330,7 +330,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
-          disabled={user?.personalInfo?.role !== "superadmin" && user?.personalInfo?.role !== "admin"}
+          disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
         />
 
         <TextInput
@@ -340,7 +340,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
-          disabled={user?.personalInfo?.role !== "superadmin" && user?.personalInfo?.role !== "admin"}
+          disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
         />
 
         <TextInput
@@ -350,7 +350,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
-          disabled={user?.personalInfo?.role !== "superadmin" && user?.personalInfo?.role !== "admin"}
+          disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
         />
 
         <TextInput
@@ -360,7 +360,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
-          disabled={user?.personalInfo?.role !== "superadmin" && user?.personalInfo?.role !== "admin"}
+          disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
         />
 
         <TextInput
@@ -370,7 +370,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
-          disabled={user?.personalInfo?.role !== "superadmin" && user?.personalInfo?.role !== "admin"}
+          disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
         />
 
         <TextInput
@@ -380,7 +380,7 @@ export default function Profile() {
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
           radius={"md"}
-          disabled={user?.personalInfo?.role !== "superadmin" && user?.personalInfo?.role !== "admin"}
+          disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
         />
 
         <Select
@@ -392,7 +392,7 @@ export default function Profile() {
           radius={"md"}
           searchable
           {...form.getInputProps("businessCountry")}
-          disabled={user?.personalInfo?.role !== "superadmin" && user?.personalInfo?.role !== "admin"}
+          disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
         />
       </div>
 

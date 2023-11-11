@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import React from 'react';
 // Import components here
 import { Tab } from "@headlessui/react";

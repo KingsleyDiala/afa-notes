@@ -31,6 +31,7 @@ import {
 } from "@mantine/core";
 import { ComponentOverlay } from "../overlays";
 import Transition from "@/components/Dashboard/animations/Transition";
+import { toast } from "sonner";
 
 // Types
 
@@ -175,7 +176,7 @@ function Signup() {
           const refreshToken = isOtpVerify.data.refreshToken;
 
           // Save new data to user object
-          setUser((prev:any) => ({ ...prev, refreshToken }));
+          setUser((prev: any) => ({ ...prev, refreshToken }));
 
           // Sign user in with user object
           const response: any = await signIn("credentials", {
@@ -193,11 +194,11 @@ function Signup() {
           if (response.status === 200) {
             dispatch(setProgress(progress + 1));
           } else {
+            toast.error("Invalid code! Check email.");
             stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);
             console.log(response);
-          };
-
-        };
+          }
+        }
 
         dispatch(setLoading(false));
       } catch (error: any) {
@@ -255,7 +256,7 @@ function Signup() {
   const handleSubmitStepFour = async (value: any) => {
     const values = { ...value, token: user.token };
     dispatch(setLoading(true));
-
+    toast.loading("Redirecting you...");
     const timeout = setTimeout(async () => {
       try {
         if (value.emails) {
@@ -288,6 +289,30 @@ function Signup() {
         } else {
           console.log(error); // Log other errors (e.g., network issues)
         }
+      }
+    }, 500);
+
+    return () => clearTimeout(timeout);
+  };
+
+  // Handle resend otp
+  const handleResendOtp = async () => {
+    dispatch(setLoading(true));
+    const timeout = setTimeout(async () => {
+      try {
+        // Get refreshToken
+        const resendOtp = await api.create("auth/resend-otp", {});
+
+        if (resendOtp.status === 200) {
+          toast.success("Otp sent! Check email.");
+        } else {
+          toast.error("Something went wrong");
+        }
+      } catch (error) {
+        dispatch(setLoading(false));
+        toast.error("Something went wrong");
+        console.error("Error resending otp:", error);
+        // Handle the error as needed, e.g., display an error message to the user.
       }
     }, 500);
 
@@ -341,10 +366,14 @@ function Signup() {
               By clicking “Continue with Email” above, you acknowledge that you
               have read and understood, and agree to{" "}
               <span className="underline">
-                <a href="/privacy-policy" className="text-textBody hover:underline hover:text-accent transition-all duration-100 ease-in">
-                 AFAnotes Terms & Conditions
+                <a
+                  href="/privacy-policy"
+                  className="text-textBody hover:underline hover:text-accent transition-all duration-100 ease-in"
+                >
+                  AFAnotes Terms & Conditions
                 </a>
-                </span> and Privacy Policy.
+              </span>{" "}
+              and Privacy Policy.
             </p>
           </div>
         </form>
@@ -429,13 +458,20 @@ function Signup() {
               mb={"xl"}
               {...stepThree.getInputProps("businessDomain")}
             />
-            <div className="flex justify-start items-center">
+            <div className="flex justify-start items-center w-full sm:flex-col gap-x-4">
               <button
-                className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent mt-[30px] md:hover:text-accent md:hover:bg-primary transition-all duration-[.2s] ease-in sm:w-full"
+                className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent mt-[30px transition-all duration-[.2s] ease-in sm:w-full"
                 type="submit"
               >
                 Next
               </button>
+
+              <div
+                className="cursor-pointer border-[2px] w-full px-[30px] py-[12px] rounded-md border-accent text-accent text-[16px] mt-[15px] transition-all duration-[.2s] ease-in sm:w-full"
+                onClick={() => handleResendOtp()}
+              >
+                Resend Otp
+              </div>
             </div>
           </div>
         </form>
