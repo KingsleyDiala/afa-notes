@@ -5,6 +5,7 @@ module.exports = {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./utils/**/*.{js,ts,jsx,tsx,mdx}",
+    "./node_modules/@nextui-org/theme/dist/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     dark: "class",
@@ -55,6 +56,7 @@ module.exports = {
         "min-height": "calc(100vh - 100px)",
       },
     },
+    darkMode: "class",
   },
   plugins: [],
 };
