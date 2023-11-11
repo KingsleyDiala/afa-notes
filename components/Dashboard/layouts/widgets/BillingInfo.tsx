@@ -1,20 +1,26 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { CiEdit } from 'react-icons/ci';
 import Link from 'next/link';
+import { useRedux } from "@/helpers/hooks";
 
 const BillingInfo: React.FC = () => {
-  return (
+    // initialize state management
+    const { selector } = useRedux();
+
+    // grab all the payment history
+    const user: any = selector((state) => state.App.Auth.loggedInUser);
+
+    return (
     <div className="w-full text-left bg-primary py-7 lg:py-10 px-6 gap-y-4 flex flex-col md:px-10 rounded-lg max-w-[600px] lg:px-16">
       <h3 className="font-[600] text-[20px] xs:text-[24px]">
         Billing Information
       </h3>
       <div className="w-full flex flex-col gap-y-2 text-[16px] xs:text-[19px]">
-        <p className="text-textBody">David Praise Chukwuma Kalu</p>
-        <p className="text-textBody">Coneura Limited</p>
-        <p className="text-textBody">Lapgendad 10</p>
-        <p className="text-textBody">Erfurt, Medugari 23456</p>
-        <p className="text-textBody">Abuja</p>
-        <p className="text-textBody">VAT Number: DE12345677</p>
+        <p className="text-textBody">{user.payment.cardName}</p>
+        <p className="text-textBody">{user.businessInfo.businessName}</p>
+        <p className="text-textBody">{`${user.businessInfo.businessAddress.street} ${user.businessInfo.businessAddress.city} ${user.businessInfo.businessAddress.zipCode}`}</p>
+        <p className="text-textBody">{`${user.businessInfo.businessAddress.state} ${user.businessInfo.businessAddress.country}`}</p>
+        <p className="text-textBody">VAT Number: {user.businessInfo.businessTaxId}</p>
       </div>
       <Link href={'/dashboard'}>
         <p className="cursor-pointer text-accent underline flex items-center gap-x-2 text-[19px]">
