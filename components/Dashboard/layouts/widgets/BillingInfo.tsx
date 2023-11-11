@@ -1,5 +1,6 @@
 import React from 'react';
 import { CiEdit } from 'react-icons/ci';
+import Link from 'next/link';
 
 const BillingInfo: React.FC = () => {
   return (
@@ -15,9 +16,12 @@ const BillingInfo: React.FC = () => {
         <p className="text-textBody">Abuja</p>
         <p className="text-textBody">VAT Number: DE12345677</p>
       </div>
-      <p className="cursor-pointer text-accent underline flex items-center gap-x-2 text-[19px]">
-        Update Payment Method <CiEdit className="text-[25px] xs:text-[25px]" />
-      </p>
+      <Link href={'/dashboard'}>
+        <p className="cursor-pointer text-accent underline flex items-center gap-x-2 text-[19px]">
+          Update Billing Information{" "}
+          <CiEdit className="text-[25px] xs:text-[25px]" />
+        </p>
+      </Link>
     </div>
   );
 }
