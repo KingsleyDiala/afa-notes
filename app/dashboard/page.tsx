@@ -1,4 +1,4 @@
-'use client'
+'use client';
 // Hooks
 import { useRedux } from '@/helpers/hooks';
 

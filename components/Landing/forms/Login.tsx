@@ -1,8 +1,6 @@
 "use client";
 // Auth
 import { signIn } from "next-auth/react";
-import { useSearchParams } from "next/navigation";
-import { usePathname, useRouter } from "next/navigation";
 
 // Hooks
 import { hasLength, useForm } from "@mantine/form";
@@ -20,6 +18,7 @@ import { TextInput, Box, PinInput, Group } from "@mantine/core";
 import Transition from "@/components/Dashboard/animations/Transition";
 import { ScrollArea } from "@mantine/core";
 import { Workspace } from "../cards";
+import { toast } from "sonner";
 
 // Icons
 import { FcGoogle } from "react-icons/fc";
@@ -36,14 +35,12 @@ import { LoggedInUserType } from "@/types";
 
 function Login() {
   const api = new ApiCore();
-  const searchParams = useSearchParams();
   const [progress, setProgress] = useState<number>(1);
   const [userData, setUserData] = useState<any>({});
   const { data: session, update } = useSession();
   // Show all workspaces. I.e workspaces > 4
   const [showAllWorkspace, setShowAllWorkspaces] = useState<boolean>(false);
   const [workspacesToShow, setWorkspacesToShow] = useState<any[]>([]);
-  const router = useRouter();
 
   const form = useForm({
     initialValues: { email: "" },
@@ -62,9 +59,6 @@ function Login() {
     },
   });
 
-  const callbackUrl: string | undefined | null =
-    searchParams.get("callbackUrl");
-  const pathname = usePathname();
   const { dispatch, selector } = useRedux();
   const loading: boolean = selector((state) => state.App.LoadingState.loading);
 
@@ -154,6 +148,7 @@ function Login() {
 
   const handleSubmitWorkspace = (workspace: LoggedInUserType) => {
     dispatch(setLoading(true));
+    toast.loading("Redirecting to dashboard...");
     const timeout = setTimeout(async () => {
       try {
         // Get refreshToken
@@ -164,8 +159,8 @@ function Login() {
         const refreshToken: string = getRefreshToken.data.refreshToken;
 
         // Log user in with the info
-        const logUserIn = await signIn("credentials", {
-          redirect: false,
+        await signIn("credentials", {
+          redirect: true,
           id: getRefreshToken.data.data.personalInfo?.userId,
           name: getRefreshToken.data.data.personalInfo?.fullname,
           email: getRefreshToken.data.data.personalInfo?.email,
@@ -174,11 +169,6 @@ function Login() {
           refreshToken: refreshToken,
         });
 
-        if (logUserIn?.status === 200) {
-          router.push(logUserIn.url as string);
-        }
-
-        dispatch(setLoading(false));
       } catch (error) {
         dispatch(setLoading(false));
         console.error("Error during sign-in:", error);
@@ -188,6 +178,31 @@ function Login() {
 
     return () => clearTimeout(timeout);
   };
+  
+  // Handle resend otp
+  const handleResendOtp  = async () => { 
+    dispatch(setLoading(true));
+    const timeout = setTimeout(async () => {
+      try {
+        // Get refreshToken
+        const resendOtp = await api.create("auth/resend-otp", {});
+
+        if (resendOtp.status === 200) {
+          toast.success("Otp sent! Check email.");
+        } else {
+          toast.error("Something went wrong");
+        }
+        dispatch(setLoading(false));
+      } catch (error) {
+        dispatch(setLoading(false));
+        toast.error("Something went wrong");
+        console.error("Error resending otp:", error);
+        // Handle the error as needed, e.g., display an error message to the user.
+      }
+    }, 500);
+
+    return () => clearTimeout(timeout);
+  }
 
   // HANDLE GOOGLE SIGN IN
   const handleGoogleSignIn = () => {
@@ -305,10 +320,14 @@ function Login() {
               By clicking “Continue with Email” above, you acknowledge that you
               have read and understood, and agree to{" "}
               <span className="underline">
-                <a href="/privacy-policy" className="text-textBody hover:underline hover:text-accent transition-all duration-100 ease-in">
-                 AFAnotes Terms & Conditions and Privacy Policy
+                <a
+                  href="/privacy-policy"
+                  className="text-textBody hover:underline hover:text-accent transition-all duration-100 ease-in"
+                >
+                  AFAnotes Terms & Conditions and Privacy Policy
                 </a>
-                </span>.
+              </span>
+              .
             </p>
           </>
         </Box>
@@ -337,7 +356,7 @@ function Login() {
             </p>
           </div>
 
-          <div className="h-[250px] flex justify-center sm:items-center flex-col sm:w-full">
+          <div className="h-[250px] flex justify-center sm:items-center flex-col sm:w-full mt-3 sm:mt-5">
             <Group position="center">
               <PinInput
                 type={"number"}
@@ -350,12 +369,19 @@ function Login() {
                 {...stepTwo.getInputProps("otpCode")}
               />
             </Group>
-            <div className="flex justify-start items-center w-full">
+            <div className="flex justify-start items-center w-full sm:flex-col gap-x-4">
               <button
-                className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent mt-[30px] md:hover:text-accent md:hover:bg-primary transition-all duration-[.2s] ease-in sm:w-full"
+                className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent mt-[30px] transition-all duration-[.2s] ease-in sm:w-full"
                 type="submit"
               >
                 Next
+              </button>
+
+              <button
+                className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-accent text-[16px] mt-[15px] transition-all duration-[.2s] ease-in sm:w-full"
+                onClick={() => handleResendOtp()}
+              >
+                Resend Otp
               </button>
             </div>
           </div>
@@ -383,9 +409,7 @@ function Login() {
                       key={index}
                       onClick={() => handleSubmitWorkspace(item)}
                     >
-                      <Workspace
-                        workspace={item}
-                      />
+                      <Workspace workspace={item} />
                     </div>
                   )
                 )}

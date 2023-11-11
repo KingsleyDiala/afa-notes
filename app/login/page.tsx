@@ -19,7 +19,7 @@ import { BiLogIn } from "react-icons/bi";
 
 // Metadata
 export const metadata: Metadata = {
-  title: "Login || AFA Notes",
+  title: "Login | AFA Notes",
   description: "Login to your AFA Notes dashboard",
 };
 

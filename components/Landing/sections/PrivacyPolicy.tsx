@@ -12,8 +12,8 @@ import note from '../../../public/images/icons/Table/sticky-notes 2.png'
 
 const PrivacyPolicy = () => {
     return (
-        <section className="w-full p-10 bg-gray-100 flex justify-center items-center">
-            <div className="container mx-auto p-10 flex flex-col space-y-8 items-center sm:items-start lg:flex-row lg:space-x-10">
+        <section className="w-full p-4 md:px-10 bg-gray-100 flex justify-center items-center">
+            <div className="container mx-auto flex flex-col space-y-8 items-center sm:items-start lg:flex-row lg:space-x-10">
                 <div className="flex flex-col space-y-6 lg:w-1/2">
                     <h1 className="text-2xl font-bold">Privacy Policy</h1>
                     <p className="text-gray-600">Effective: December 1, 2023</p>
