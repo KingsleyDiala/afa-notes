@@ -1,5 +1,6 @@
 'use client'
 import React, { useState } from 'react';
+import SignOut from '@/auth/utils/SignOut';
 
 // Hooks
 import { useClickOutside } from '@mantine/hooks';
@@ -23,6 +24,11 @@ import { HiOutlineMenuAlt2 } from "react-icons/hi";
 
 const Menu = () => {
   const pathname = usePathname();
+
+  const handleSignOut = async () => {
+    SignOut();
+  }
+
 
   return (
     <nav className="w-[260px] h-[500px] bg-primary drop-shadow-2xl flex flex-col px-[20px] py-[40px] items-start justify-center rounded-tr-2xl rounded-bl-2xl rounded-br-2xl z-[5] absolute sm:right-0">
@@ -76,7 +82,7 @@ const Menu = () => {
             </div>
           </Link>
         </div>
-        <div className="flex items-center gap-x-2 ml-3 text-accent cursor-pointer font-[600]">
+        <div onClick={handleSignOut} className="flex items-center gap-x-2 ml-3 text-accent cursor-pointer font-[600]">
           <p>Sign Out</p>
           <AiOutlineArrowRight size={21} />
         </div>
