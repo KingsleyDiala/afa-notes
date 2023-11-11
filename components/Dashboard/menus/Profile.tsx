@@ -30,7 +30,7 @@ const Notification: React.FC = () => {
           <>
             <Popover.Button className={"focus:outline-none"}>
               <div className="relative w-[60px] h-[60px] cursor-pointer rounded-full flex justify-center items-center overflow-hidden bg-gray-light">
-                {image !== "undefined?0" && image !== null ? (
+                {image !== "undefined?0" && image !== null && image !== undefined ? (
                   <Image
                     key={key}
                     src={image}
