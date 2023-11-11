@@ -11,26 +11,6 @@ exports.id = "vendor-chunks/use-isomorphic-layout-effect";
 exports.ids = ["vendor-chunks/use-isomorphic-layout-effect"];
 exports.modules = {
 
-/***/ "(rsc)/./node_modules/use-isomorphic-layout-effect/dist/use-isomorphic-layout-effect.cjs.dev.js":
-/*!************************************************************************************************!*\
-  !*** ./node_modules/use-isomorphic-layout-effect/dist/use-isomorphic-layout-effect.cjs.dev.js ***!
-  \************************************************************************************************/
-/***/ ((__unused_webpack_module, exports, __webpack_require__) => {
-
-eval("\nObject.defineProperty(exports, \"__esModule\", ({\n    value: true\n}));\nvar react = __webpack_require__(/*! react */ \"(rsc)/./node_modules/next/dist/server/future/route-modules/app-page/vendored/rsc/react.js\");\nvar index = typeof document !== \"undefined\" ? react.useLayoutEffect : react.useEffect;\nexports[\"default\"] = index;\n//# sourceURL=[module]\n//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiKHJzYykvLi9ub2RlX21vZHVsZXMvdXNlLWlzb21vcnBoaWMtbGF5b3V0LWVmZmVjdC9kaXN0L3VzZS1pc29tb3JwaGljLWxheW91dC1lZmZlY3QuY2pzLmRldi5qcyIsIm1hcHBpbmdzIjoiQUFBQTtBQUVBQSw4Q0FBNkM7SUFBRUcsT0FBTztBQUFLLENBQUMsRUFBQztBQUU3RCxJQUFJQyxRQUFRQyxtQkFBT0EsQ0FBQztBQUVwQixJQUFJQyxRQUFRLE9BQU9DLGFBQWEsY0FBY0gsTUFBTUksZUFBZSxHQUFHSixNQUFNSyxTQUFTO0FBRXJGUCxrQkFBZSxHQUFHSSIsInNvdXJjZXMiOlsid2VicGFjazovL2FmYS1ub3Rlcy8uL25vZGVfbW9kdWxlcy91c2UtaXNvbW9ycGhpYy1sYXlvdXQtZWZmZWN0L2Rpc3QvdXNlLWlzb21vcnBoaWMtbGF5b3V0LWVmZmVjdC5janMuZGV2LmpzP2EyNGQiXSwic291cmNlc0NvbnRlbnQiOlsiJ3VzZSBzdHJpY3QnO1xuXG5PYmplY3QuZGVmaW5lUHJvcGVydHkoZXhwb3J0cywgJ19fZXNNb2R1bGUnLCB7IHZhbHVlOiB0cnVlIH0pO1xuXG52YXIgcmVhY3QgPSByZXF1aXJlKCdyZWFjdCcpO1xuXG52YXIgaW5kZXggPSB0eXBlb2YgZG9jdW1lbnQgIT09ICd1bmRlZmluZWQnID8gcmVhY3QudXNlTGF5b3V0RWZmZWN0IDogcmVhY3QudXNlRWZmZWN0O1xuXG5leHBvcnRzLmRlZmF1bHQgPSBpbmRleDtcbiJdLCJuYW1lcyI6WyJPYmplY3QiLCJkZWZpbmVQcm9wZXJ0eSIsImV4cG9ydHMiLCJ2YWx1ZSIsInJlYWN0IiwicmVxdWlyZSIsImluZGV4IiwiZG9jdW1lbnQiLCJ1c2VMYXlvdXRFZmZlY3QiLCJ1c2VFZmZlY3QiLCJkZWZhdWx0Il0sInNvdXJjZVJvb3QiOiIifQ==\n//# sourceURL=webpack-internal:///(rsc)/./node_modules/use-isomorphic-layout-effect/dist/use-isomorphic-layout-effect.cjs.dev.js\n");
-
-/***/ }),
-
-/***/ "(rsc)/./node_modules/use-isomorphic-layout-effect/dist/use-isomorphic-layout-effect.cjs.js":
-/*!********************************************************************************************!*\
-  !*** ./node_modules/use-isomorphic-layout-effect/dist/use-isomorphic-layout-effect.cjs.js ***!
-  \********************************************************************************************/
-/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
-
-eval("\nif (false) {} else {\n    module.exports = __webpack_require__(/*! ./use-isomorphic-layout-effect.cjs.dev.js */ \"(rsc)/./node_modules/use-isomorphic-layout-effect/dist/use-isomorphic-layout-effect.cjs.dev.js\");\n}\n//# sourceURL=[module]\n//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiKHJzYykvLi9ub2RlX21vZHVsZXMvdXNlLWlzb21vcnBoaWMtbGF5b3V0LWVmZmVjdC9kaXN0L3VzZS1pc29tb3JwaGljLWxheW91dC1lZmZlY3QuY2pzLmpzIiwibWFwcGluZ3MiOiJBQUFBO0FBRUEsSUFBSUEsS0FBcUMsRUFBRSxFQUUxQyxNQUFNO0lBQ0xDLHVMQUFxRTtBQUN2RSIsInNvdXJjZXMiOlsid2VicGFjazovL2FmYS1ub3Rlcy8uL25vZGVfbW9kdWxlcy91c2UtaXNvbW9ycGhpYy1sYXlvdXQtZWZmZWN0L2Rpc3QvdXNlLWlzb21vcnBoaWMtbGF5b3V0LWVmZmVjdC5janMuanM/MmQyZiJdLCJzb3VyY2VzQ29udGVudCI6WyIndXNlIHN0cmljdCc7XG5cbmlmIChwcm9jZXNzLmVudi5OT0RFX0VOViA9PT0gXCJwcm9kdWN0aW9uXCIpIHtcbiAgbW9kdWxlLmV4cG9ydHMgPSByZXF1aXJlKFwiLi91c2UtaXNvbW9ycGhpYy1sYXlvdXQtZWZmZWN0LmNqcy5wcm9kLmpzXCIpO1xufSBlbHNlIHtcbiAgbW9kdWxlLmV4cG9ydHMgPSByZXF1aXJlKFwiLi91c2UtaXNvbW9ycGhpYy1sYXlvdXQtZWZmZWN0LmNqcy5kZXYuanNcIik7XG59XG4iXSwibmFtZXMiOlsicHJvY2VzcyIsIm1vZHVsZSIsImV4cG9ydHMiLCJyZXF1aXJlIl0sInNvdXJjZVJvb3QiOiIifQ==\n//# sourceURL=webpack-internal:///(rsc)/./node_modules/use-isomorphic-layout-effect/dist/use-isomorphic-layout-effect.cjs.js\n");
-
-/***/ }),
-
 /***/ "(ssr)/./node_modules/use-isomorphic-layout-effect/dist/use-isomorphic-layout-effect.cjs.dev.js":
 /*!************************************************************************************************!*\
   !*** ./node_modules/use-isomorphic-layout-effect/dist/use-isomorphic-layout-effect.cjs.dev.js ***!

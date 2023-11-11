@@ -11,35 +11,6 @@ exports.id = "vendor-chunks/sonner";
 exports.ids = ["vendor-chunks/sonner"];
 exports.modules = {
 
-/***/ "(rsc)/./node_modules/sonner/dist/index.mjs":
-/*!********************************************!*\
-  !*** ./node_modules/sonner/dist/index.mjs ***!
-  \********************************************/
-/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   Toaster: () => (/* binding */ e0),
-/* harmony export */   toast: () => (/* binding */ e1)
-/* harmony export */ });
-/* harmony import */ var next_dist_build_webpack_loaders_next_flight_loader_module_proxy__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! next/dist/build/webpack/loaders/next-flight-loader/module-proxy */ "(rsc)/./node_modules/next/dist/build/webpack/loaders/next-flight-loader/module-proxy.js");
-
-const proxy = (0,next_dist_build_webpack_loaders_next_flight_loader_module_proxy__WEBPACK_IMPORTED_MODULE_0__.createProxy)(String.raw`/Users/kingsley-diala/Desktop/Web Projects/afa-notes/node_modules/sonner/dist/index.mjs`)
-
-// Accessing the __esModule property and exporting $$typeof are required here.
-// The __esModule getter forces the proxy target to create the default export
-// and the $$typeof value is for rendering logic to determine if the module
-// is a client boundary.
-const { __esModule, $$typeof } = proxy;
-const __default__ = proxy.default;
-
-const e0 = proxy["Toaster"];
-
-const e1 = proxy["toast"];
-
-
-/***/ }),
-
 /***/ "(ssr)/./node_modules/sonner/dist/index.mjs":
 /*!********************************************!*\
   !*** ./node_modules/sonner/dist/index.mjs ***!

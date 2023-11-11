@@ -1,5 +1,6 @@
 {
+  "/api/auth/[...nextauth]/route": "app/api/auth/[...nextauth]/route.js",
+  "/icon.png/route": "app/icon.png/route.js",
   "/not-found": "app/not-found.js",
-  "/dashboard/page": "app/dashboard/page.js",
   "/dashboard/billings/page": "app/dashboard/billings/page.js"
 }
