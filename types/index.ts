@@ -96,7 +96,7 @@ export interface LoggedInUserType {
       current: string;
       next: string;
     };
-    history?: PaymentHistoryType[];
+    history: PaymentHistoryType[];
   };
   users?: UsersType[];
 };
