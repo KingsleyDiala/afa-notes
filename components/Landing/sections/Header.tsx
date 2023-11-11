@@ -1,12 +1,20 @@
-"use client";
+// Desc: Header component for landing page
+// Path: components/Landing/sections/Header.tsx
 
 import React from "react";
+import Link from "next/link";
 import Image from "next/image";
 
 // Components
 import MobileMenu from "../menu/MobileMenu";
-import { Message, Notification } from "@/components/Dashboard/notifications";
-import { Profile } from "@/components/Dashboard/menus";
+import { useSession } from "next-auth/react";
+
+// Hooks
+import { useHover } from "@/helpers/hooks";
+
+
+// Helper
+import { HeaderRight } from "../HeaderComponents";
 
 // Anchors
 interface HeaderProps {
@@ -26,7 +34,8 @@ const Header = ({
   pricing,
   testimonials,
 }: HeaderProps) => {
-
+  const { data: session } = useSession();
+  const { hovered, ref } = useHover();
   return (
     <header className="items-center flex justify-center">
       <div className="w-[95%] max-w-[1840px] h-[100px] flex items-center justify-start lg:justify-between relative">
@@ -96,13 +105,7 @@ const Header = ({
             </ul>
           </nav>
         </div>
-        <div className="hidden lg:block">
-          <div className="flex items-center justify-center gap-x-10">
-            <Message />
-            <Notification />
-            <Profile />
-          </div>
-        </div>
+        <HeaderRight />
       </div>
     </header>
   );
