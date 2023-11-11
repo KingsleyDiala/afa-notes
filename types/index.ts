@@ -96,7 +96,11 @@ export interface LoggedInUserType {
       current: string;
       next: string;
     };
-    cardName: string;
+    cardInfo: {
+      cardName: string;
+      last4Digits: string;
+      cardType: string;
+    };
     history: PaymentHistoryType[];
   };
   users?: UsersType[];
