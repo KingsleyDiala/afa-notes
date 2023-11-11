@@ -12,7 +12,6 @@ import { useRedux } from "@/helpers/hooks";
 
 // Helpers
 import { ApiCore } from "@/helpers/api/apiCore";
-import { setError, setSuccess } from "@/redux/Notification/NotificationReducer";
 import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
 
 // Data
@@ -112,6 +111,7 @@ export default function Profile() {
     { value: "Working remotely", label: "Working remotely" },
     { value: "Away", label: "Away" },
     { value: "Available", label: "Available" },
+    { value: user?.personalInfo?.status as string, label: user?.personalInfo?.status as string },
   ]);
 
   // Handle Submit
@@ -157,7 +157,7 @@ export default function Profile() {
 
       // Check if successful
       if (response.status === 200) {
-        dispatch(setLoggedInUser(response.data));
+        dispatch(setLoggedInUser(response.data.data));
         toast.success("Profile updated!");
         setLoading(false);
       }

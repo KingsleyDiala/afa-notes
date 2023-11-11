@@ -25,7 +25,7 @@ const ProfilePicture: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
 
   // Set the image to the imageUrl prop
   useEffect(() => {
-    setImage(imageUrl + `?${key}`);
+    setImage(imageUrl);
     setKey(Date.now());
   }, [imageUrl]);
 
@@ -86,7 +86,7 @@ const ProfilePicture: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
           <FaCamera size={40} className=" text-primary" />
         </div>
         <ComponentOverlay visible={loading} />
-        {image !== "undefined?0" && image !== null ? (
+        {image !== "undefined?0" && image !== null && image !== undefined ? (
           <Image
             key={key}
             src={image as string}
@@ -94,8 +94,6 @@ const ProfilePicture: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
             width={130}
             height={130}
             priority={true}
-            blurDataURL={image as string}
-            placeholder="blur"
           />
         ) : (
           <BiSolidUser size={80} className="opacity-[0.8]" />
