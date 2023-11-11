@@ -52,7 +52,7 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
                 `w-full
                   ${checked ? "ring-[2.5px] ring-accent" : "bg-white"}
                     relative flex cursor-pointer rounded-lg px-3 h-[80px] xs:h-[90px] shadow-[0px_0px_15px_0px_rgba(0,0,0,0.1)] focus:outline-none ${
-                      checked ? "lg:w-[35%] md:min-w-[320px]" : "lg:w-[20%] md:min-w-[200px]"
+                      checked ? "lg:w-[35%] md:min-w-[320px] " : "lg:w-[20%] md:min-w-[200px]"
                     }`
               }
             >
@@ -60,7 +60,7 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
                 <>
                   <div className="flex w-[100%] items-center justify-between">
                     <div className="flex items-center w-full">
-                      <div className="text-sm w-full flex flex-col gap-y-2 xs:gap-y-3">
+                      <div className="text-sm w-full flex flex-col gap-y-2 xs:gap-y-3 h-full">
                         <RadioGroup.Label
                           as="p"
                           className={`font-[700] text-[15px] xs:text-[19px]`}
@@ -69,7 +69,7 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
                         </RadioGroup.Label>
                         <RadioGroup.Description
                           as="span"
-                          className={"flex items-center justify-between"}
+                          className={"flex items-center justify-between h-[40px] sm:h-[60px"}
                         >
                           {checked ? (
                             <p className="text-[11px] xs:text-[15px] text-accent underline cursor-pointer">
