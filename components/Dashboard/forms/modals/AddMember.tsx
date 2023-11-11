@@ -118,7 +118,7 @@ const AddMember: React.FC<AddMemberProps> = ({members}) => {
         } else {
           // Send data to server
           const response = await api.update(url, data);
-          console.log("Response from server", response);
+
           if (response.status === 200) {
             // Update redux store
             dispatch(setLoggedInUser(response.data.data));

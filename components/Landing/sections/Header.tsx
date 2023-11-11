@@ -10,6 +10,7 @@ import { BasicButton } from "../ buttons";
 import { Divider, Group } from "@mantine/core";
 import MobileMenu from "../menu/MobileMenu";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { useSession } from "next-auth/react";
 import Transition from "@/components/Dashboard/animations/Transition";
 import { Indicator, Skeleton } from "@mantine/core";
@@ -31,6 +32,9 @@ import SignOut from "@/auth/utils/SignOut";
 =======
 import { HeaderRight } from "../HeaderComponents.tsx";
 >>>>>>> 6dadd56 (Styling: Add fixed Headers)
+=======
+import { HeaderRight } from "../HeaderComponents.tsx";
+>>>>>>> c92fd491290d5e3be6a80bc2d098829ae94fe645
 
 // Anchors
 interface HeaderProps {
@@ -121,6 +125,7 @@ const Header = ({
             </ul>
           </nav>
         </div>
+<<<<<<< HEAD
 <<<<<<< HEAD
         <div className="hidden lg:block">
           {session ? (
@@ -220,6 +225,9 @@ const Header = ({
 =======
         <HeaderRight />
 >>>>>>> 6dadd56 (Styling: Add fixed Headers)
+=======
+        <HeaderRight />
+>>>>>>> c92fd491290d5e3be6a80bc2d098829ae94fe645
       </div>
     </header>
   );
