@@ -27,12 +27,7 @@ export interface UsersType {
 
 // history on each payment which occured for a specific workspace
 export interface PaymentHistoryType {
-    street: string;
-    city: string;
-    state: string;
-    zipCode: string;
-    country: string;
-    customerId: string;
+    invoiceNumber: string;
     transactionReference: string;
     currency: string;
     chargedAmount: string;
@@ -42,6 +37,7 @@ export interface PaymentHistoryType {
     planId: string;
     last4Digits: string;
     cardType: string;
+    transactionDate: string;
 }
 
 export interface LoggedInUserType {
