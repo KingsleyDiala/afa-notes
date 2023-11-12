@@ -1,32 +1,33 @@
 import React, {useState } from 'react';
 import { RadioGroup } from "@headlessui/react";
 import { AiOutlineArrowRight } from "react-icons/ai";
+import { useRedux } from "@/helpers/hooks";
 
 
 const plans = [
   {
     name: "AFA Free",
+    planId: "afa_free",
     price: "0",
-    cpus: "6 CPUs",
-    disk: "160 GB SSD disk",
+    showCancelButton: false
+  },
+  {
+    name: "AFA Plus",
+    planId: "afa_plus",
+    price: "4.75",
+    showCancelButton: true
   },
   {
     name: "AFA Business",
-    price: "4.56",
-    cpus: "8 CPUs",
-    disk: "512 GB SSD disk",
-  },
-  {
-    name: "AF Plus",
-    price: "5.34",
-    cpus: "12 CPUs",
-    disk: "1024 GB SSD disk",
+    planId: "afa_business",
+    price: "7.25",
+    showCancelButton: true
   },
   {
     name: "AFA Enterprise",
-    price: "10.58",
-    cpus: "6 CPUs",
-    disk: "160 GB SSD disk",
+    planId: "afa_enterprise",
+    price: "10.45",
+    showCancelButton: true
   },
 ];
 
@@ -37,6 +38,13 @@ interface Props {
 
 const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
   const [selected, setSelected] = useState(plans[0].name);
+
+  // initialize state management
+  const { selector } = useRedux();
+
+  // grab all the payment history
+  const user: any = selector((state) => state.App.Auth.loggedInUser);
+
 
   return (
     <div className="flex flex-col gap-y-5 items-start justify-center w-[100%] h-fit px-3 md:px-7 py-7 bg-primary rounded-lg">
@@ -73,7 +81,7 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
                         >
                           {checked ? (
                             <p className="text-[11px] xs:text-[15px] text-accent underline cursor-pointer">
-                              Cancel Subscription
+                              {user.payment.isSubscriptionActive ? "Cancel Subscription" : "Reactivate Subscription"}
                             </p>
                           ) : (
                             <p className=" font-[800] text-accent text-[15px] cursor-pointer opacity-80 xs:text-[20px]">
@@ -81,12 +89,15 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
                             </p>
                           )}
                           {checked ? (
-                            <p className="px-3 py-1 bg-accent rounded-full text-primary text-[10px] xs:text-[13px] font-[600] transition-all duration-200 ease-in-out cursor-pointer">
-                              Currently active
-                            </p>
+                              <p
+                                  className={`px-3 py-1 rounded-full text-[10px] xs:text-[13px] font-[600] transition-all duration-200 ease-in-out cursor-pointer ${
+                                      user.payment.isSubscriptionActive ? 'bg-accent text-primary' : 'bg-gray text-primary'}`}
+                              >
+                                {user.payment.isSubscriptionActive ? "Currently active" : "Currently inactive"}
+                              </p>
                           ) : (
                             <p className="text-accent text-[12px] xs:text-[15px] underline flex justify-center items-center gap-x-1 transition-all duration-200 ease-in-out">
-                              Buy Now{" "}
+                              Upgrade Now{" "}
                               <AiOutlineArrowRight className="text-[13px] xs:text-[15px]" />
                             </p>
                           )}
