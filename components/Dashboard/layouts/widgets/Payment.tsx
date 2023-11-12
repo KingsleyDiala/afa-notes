@@ -25,8 +25,8 @@ const Payment:React.FC = () => {
     };
 
     const renderCardIcon = () => {
-        // const cardType = user?.payment?.cardInfo?.cardType;
-        const cardType = '' as string;
+        const cardType = user?.payment?.cardInfo?.cardType;
+       
         switch (cardType) {
             case 'VISA':
                 return <SiVisa className="text-[60px] text-[#222357] xs:text-[70px]" />;
