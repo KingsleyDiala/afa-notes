@@ -5,9 +5,6 @@ import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 
 
-// Assets
-import Logo from "../../../../public/images/Afanotes logo.png";
-
 const InvoiceTable: React.FC = () => {
 
   // initialize state management
@@ -17,7 +14,10 @@ const InvoiceTable: React.FC = () => {
   const user: any = selector((state) => state.App.Auth.loggedInUser);
   const paymentInfo: any = user.payment?.history;
 
-  const formatDate = (date: any) => {
+  // define the path to AFAnotes logo
+  const afanotesLogoPath = "/images/Afanotes logo.png";
+
+  const formatDate = (date: any, showfull: boolean) => {
     const day = date.getDate();
     const monthNames = ["January", "February", "March", "April", "May", "June",
       "July", "August", "September", "October", "November", "December"];
@@ -27,7 +27,11 @@ const InvoiceTable: React.FC = () => {
     const suffixes = ["th", "st", "nd", "rd"];
     const relevantSuffix = (day % 10 <= 3 && Math.floor(day / 10) !== 1) ? suffixes[day % 10] : suffixes[0];
 
-    return `${day}${relevantSuffix} ${month} ${year}`;
+    if(showfull === true){
+      return `${day}${relevantSuffix} ${month} ${year}`;
+    }else{
+      return `${month} ${year}`;
+    }
   };
   
   const downloadInvoice = async (invoiceDetail: any) => {
@@ -172,7 +176,10 @@ const InvoiceTable: React.FC = () => {
       <body>
           <div class="invoice-box">
               <div class="header">
-                  <Image src={Logo} alt="AFAnotes Logo" width={80} />
+                  <img src="${afanotesLogoPath}" alt="AFAnotes Logo" style="width: 200px; height: auto;"/>
+              </div>
+              <div class="details-container">
+                  <h3>Final invoice for the ${formatDate(new Date(invoiceDetail?.currentBillingMonth), false)} billing period</h3>
               </div>
               <div class="details-container">
                   <div class="your-details">
@@ -191,7 +198,7 @@ const InvoiceTable: React.FC = () => {
               </div>
               <div class="invoice-info">
                   <p>Invoice No : ${invoiceDetail?.invoiceNumber}</p><br>
-                  <p>Invoice Date : ${formatDate(new Date(invoiceDetail?.transactionDate))}</p>
+                  <p>Invoice Date : ${formatDate(new Date(invoiceDetail?.transactionDate), true)}</p>
               </div>
               <table class="items-table">
                   <tr>

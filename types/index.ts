@@ -39,6 +39,7 @@ export interface PaymentHistoryType {
     cardType: string;
     transactionDate: string;
     activeUserCost: string;
+    currentBillingMonth: string;
 }
 
 export interface LoggedInUserType {
