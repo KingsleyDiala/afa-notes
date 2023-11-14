@@ -130,6 +130,7 @@ export default function Profile() {
         personalAddress: {
           street: values.street,
           city: values.city,
+          state: values.state,
           zipCode: values.zipCode,
           country: values.country,
         },
