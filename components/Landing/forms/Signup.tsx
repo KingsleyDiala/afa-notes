@@ -47,6 +47,7 @@ function Signup() {
   const progress: number = selector(
     (state) => state.App.SignUpProgress.progress
   );
+  // @ts-ignore
   const loading: boolean = selector((state) => state.App.LoadingState.loading);
 
   // Use form hook for form validation
@@ -296,7 +297,7 @@ function Signup() {
   };
 
   // Handle resend otp
-  const handleResendOtp = async () => {
+  const handleResendOtp  = async () => {
     dispatch(setLoading(true));
     const timeout = setTimeout(async () => {
       try {
@@ -308,6 +309,7 @@ function Signup() {
         } else {
           toast.error("Something went wrong");
         }
+        dispatch(setLoading(false));
       } catch (error) {
         dispatch(setLoading(false));
         toast.error("Something went wrong");
@@ -317,7 +319,7 @@ function Signup() {
     }, 500);
 
     return () => clearTimeout(timeout);
-  };
+  }
 
   return (
     <>
@@ -415,13 +417,20 @@ function Signup() {
                 {...stepTwo.getInputProps("otpCode")}
               />
             </Group>
-            <div className="flex justify-start items-center w-full">
+            <div className="flex justify-start items-center w-full sm:flex-col gap-x-20">
               <button
-                className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent mt-[30px] md:hover:text-accent md:hover:bg-primary transition-all duration-[.2s] ease-in sm:w-full"
-                type="submit"
+                  className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent mt-[30px] transition-all duration-[.2s] ease-in sm:w-full"
+                  type="submit"
               >
                 Next
               </button>
+
+              <div
+                  className="border-[2px] cursor-pointer w-full px-[30px] py-[12px] rounded-md border-accent text-accent text-[16px] mt-[15px] transition-all duration-[.2s] ease-in sm:w-full flex justify-center items-center"
+                  onClick={() => handleResendOtp()}
+              >
+                Resend Otp
+              </div>
             </div>
           </div>
         </form>
@@ -465,13 +474,6 @@ function Signup() {
               >
                 Next
               </button>
-
-              <div
-                className="cursor-pointer border-[2px] w-full px-[30px] py-[12px] rounded-md border-accent text-accent text-[16px] mt-[15px] transition-all duration-[.2s] ease-in sm:w-full"
-                onClick={() => handleResendOtp()}
-              >
-                Resend Otp
-              </div>
             </div>
           </div>
         </form>
