@@ -38,6 +38,7 @@ export interface PaymentHistoryType {
     last4Digits: string;
     cardType: string;
     transactionDate: string;
+    activeUserCost: string;
 }
 
 export interface LoggedInUserType {
