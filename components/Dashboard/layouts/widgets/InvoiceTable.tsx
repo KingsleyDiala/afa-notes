@@ -15,7 +15,7 @@ const InvoiceTable: React.FC = () => {
   const paymentInfo: any = user.payment?.history;
 
   // define the path to AFAnotes logo
-  const afanotesLogoPath = "/images/Afanotes logo.png";
+  const afanotesLogoPath = "/images/afanotes-vertical.png";
 
   const formatDate = (date: any, showfull: boolean) => {
     const day = date.getDate();
@@ -177,7 +177,7 @@ const InvoiceTable: React.FC = () => {
       <body>
           <div class="invoice-box">
               <div class="header">
-                  <img src="${afanotesLogoPath}" alt="AFAnotes Logo" style="width: 200px; height: auto;"/>
+                  <img src="${afanotesLogoPath}" alt="AFAnotes Logo" style="width: 400px; height: auto;"/><br><br><br>
                   <h2>Final invoice for the ${formatDate(new Date(invoiceDetail?.currentBillingMonth), false)} billing period</h2>
               </div>
               <div class="details-container">
