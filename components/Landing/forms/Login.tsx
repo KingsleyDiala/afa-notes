@@ -289,9 +289,12 @@ function Login() {
             </div>
             <p className="mt-5 text-[15px] lg:mt-7 text-textBody">
               You can also{" "}
-              <Link href={"/signup"}>
-                <span className="underline">set up an account</span>
-              </Link>
+              <a
+                  href="/signup"
+                  className=" underline text-textBody hover:underline hover:text-accent transition-all duration-100 ease-in"
+              >
+                set up an account
+              </a>
             </p>
           </form>
           <>
