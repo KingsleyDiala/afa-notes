@@ -16,11 +16,11 @@ const BillingInfo: React.FC = () => {
         Billing Information
       </h3>
       <div className="w-full flex flex-col gap-y-2 text-[16px] xs:text-[19px]">
-        <p className="text-textBody">{user.payment.cardName}</p>
-        <p className="text-textBody">{user.businessInfo.businessName}</p>
-        <p className="text-textBody">{`${user.businessInfo.businessAddress.street} ${user.businessInfo.businessAddress.city} ${user.businessInfo.businessAddress.zipCode}`}</p>
-        <p className="text-textBody">{`${user.businessInfo.businessAddress.state} ${user.businessInfo.businessAddress.country}`}</p>
-        <p className="text-textBody">VAT Number: {user.businessInfo.businessTaxId}</p>
+        <p className="text-textBody">{user?.payment?.cardName}</p>
+        <p className="text-textBody">{user?.businessInfo?.businessName}</p>
+        <p className="text-textBody">{`${user?.businessInfo?.businessAddress?.street} ${user?.businessInfo?.businessAddress?.city} ${user?.businessInfo?.businessAddress?.zipCode}`}</p>
+        <p className="text-textBody">{`${user?.businessInfo?.businessAddress?.state} ${user?.businessInfo?.businessAddress?.country}`}</p>
+        <p className="text-textBody">VAT Number: {user?.businessInfo?.businessTaxId}</p>
       </div>
       <Link href={'/dashboard'}>
         <p className="cursor-pointer text-accent underline flex items-center gap-x-2 text-[19px]">

@@ -88,7 +88,7 @@ const ProfilePicture: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
         <ComponentOverlay visible={loading} />
         {image !== "undefined?0" && image !== null && image !== undefined ? (
           <Image
-            key={key}
+            // key={key}
             src={image as string}
             alt="Profile Picture"
             width={130}

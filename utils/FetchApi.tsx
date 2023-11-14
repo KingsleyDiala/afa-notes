@@ -36,7 +36,7 @@ async function getUserInfo() {
 
   const response: any = token && url && (await api.get(url, {}));
 
-  response && dispatch(setLoggedInUser(response.data.data));
+  response && dispatch(setLoggedInUser(response?.data?.data));
 
   return response && response.data;
 }
