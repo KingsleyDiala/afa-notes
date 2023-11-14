@@ -261,7 +261,7 @@ const InvoiceTable: React.FC = () => {
     pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);
 
     // Download the PDF
-    pdf.save('invoice.pdf');
+    pdf.save(`${user?.businessInfo?.businessName} invoice - no ${invoiceDetail?.invoiceNumber}.pdf`);
 
     // Clean up and remove the temporary container
     document.body.removeChild(invoiceContainer);
