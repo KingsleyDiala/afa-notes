@@ -21,7 +21,7 @@ const Greeting: React.FC = () => {
 
   // grab all the payment history
   const user: any = selector((state) => state.App.Auth.loggedInUser?.personalInfo);
-  const name: string = user.displayName || "";
+  const name: string = user?.displayName || "";
 
   return (
     <div>
