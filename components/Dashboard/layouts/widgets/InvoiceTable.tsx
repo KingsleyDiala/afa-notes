@@ -58,8 +58,9 @@ const InvoiceTable: React.FC = () => {
         }
         
         .header h2 {
-            font-size: 36px;
+            font-size: 24px;
             color: #333;
+            margin-bottom: 60px;
         }
         
         .details-container {
@@ -177,9 +178,7 @@ const InvoiceTable: React.FC = () => {
           <div class="invoice-box">
               <div class="header">
                   <img src="${afanotesLogoPath}" alt="AFAnotes Logo" style="width: 200px; height: auto;"/>
-              </div>
-              <div class="details-container">
-                  <h3>Final invoice for the ${formatDate(new Date(invoiceDetail?.currentBillingMonth), false)} billing period</h3>
+                  <h2>Final invoice for the ${formatDate(new Date(invoiceDetail?.currentBillingMonth), false)} billing period</h2>
               </div>
               <div class="details-container">
                   <div class="your-details">
