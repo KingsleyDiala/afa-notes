@@ -1,9 +1,7 @@
 'use client';
 import React from "react";
 import { useSession } from "next-auth/react";
-
-// Components
-
+import { useRedux } from "@/helpers/hooks";
 
 const Greeting: React.FC = () => {
   const currentHour: number = new Date().getHours();
@@ -18,7 +16,12 @@ const Greeting: React.FC = () => {
     greeting = "Good Evening";
   }
 
-  const name: string = session?.user?.name || "";
+  // initialize state management
+  const { selector } = useRedux();
+
+  // grab all the payment history
+  const user: any = selector((state) => state.App.Auth.loggedInUser?.personalInfo);
+  const name: string = user.displayName || "";
 
   return (
     <div>
