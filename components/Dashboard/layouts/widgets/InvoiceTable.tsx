@@ -12,7 +12,7 @@ const InvoiceTable: React.FC = () => {
 
   // grab all the payment history
   const user: any = selector((state) => state.App.Auth.loggedInUser);
-  const paymentInfo: any = user.payment?.history;
+  const paymentInfo: any = user?.payment?.history;
 
   // define the path to AFAnotes logo
   const afanotesLogoPath = "/images/afanotes-vertical.png";
