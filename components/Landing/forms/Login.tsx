@@ -60,6 +60,7 @@ function Login() {
   });
 
   const { dispatch, selector } = useRedux();
+  // @ts-ignore
   const loading: boolean = selector((state) => state.App.LoadingState.loading);
 
   // Handle first form submission then saves email address form step 2
