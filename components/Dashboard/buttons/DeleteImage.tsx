@@ -30,7 +30,7 @@ const DeleteImage: React.FC<Props> = ({ setLoading, loading, image }) => {
     const response: any = await api.delete(endpoint);
     if (response.status === 200) {
       toast.success("Profile picture deleted successfully");
-      dispatch(setLoggedInUser(response.data.data));
+      dispatch(setLoggedInUser(response?.data?.data));
       close();
     } else {
       toast.error("An error occurred while deleting your profile picture");

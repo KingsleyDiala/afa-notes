@@ -60,7 +60,7 @@ const ProfilePicture: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
       if (response.status === 200) {
         toast.success("Profile picture updated successfully");
         setSelectedFile(null);
-        dispatch(setLoggedInUser(response.data.data));
+        dispatch(setLoggedInUser(response?.data?.data));
       } else if (response === "Network Error") {
         toast.warning("Image too large. Please choose another image.");
         console.log(response);

@@ -158,7 +158,7 @@ export default function Profile() {
 
       // Check if successful
       if (response.status === 200) {
-        dispatch(setLoggedInUser(response.data.data));
+        dispatch(setLoggedInUser(response?.data?.data));
         toast.success("Profile updated!");
         setLoading(false);
       }

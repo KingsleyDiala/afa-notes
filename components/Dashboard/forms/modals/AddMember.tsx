@@ -122,7 +122,7 @@ const AddMember: React.FC<AddMemberProps> = ({members}) => {
 
           if (response.status === 200) {
             // Update redux store
-            dispatch(setLoggedInUser(response.data.data));
+            dispatch(setLoggedInUser(response?.data?.data));
             toast.success("Invitation sent successfully");
             close();
           } else {
