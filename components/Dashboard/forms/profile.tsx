@@ -274,7 +274,7 @@ export default function Profile() {
         />
 
         <TextInput
-          label="ZipCode"
+          label="Zip Code"
           placeholder="Enter Zip code or Postcode"
           {...form.getInputProps("zipCode")}
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
