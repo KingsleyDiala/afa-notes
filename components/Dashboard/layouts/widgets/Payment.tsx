@@ -11,7 +11,7 @@ const Payment:React.FC = () => {
     // grab all the payment history
     const user: any = selector((state) => state.App.Auth.loggedInUser);
 
-    const formatDate = (date) => {
+    const formatDate = (date: any) => {
         const day = date.getDate();
         const monthNames = ["January", "February", "March", "April", "May", "June",
             "July", "August", "September", "October", "November", "December"];
@@ -49,7 +49,7 @@ const Payment:React.FC = () => {
         <span className="text-[30px] m-0 p-0 font-[800] mb-3 ml-3 opacity-80 xs:text-[40px] xs:mb-6">
           .... .... ....
         </span>
-        <p className="opacity-80 xs:text-[18px]">{user.payment.cardInfo.last4Digits}</p>
+        <p className="opacity-80 xs:text-[18px]">{user?.payment?.cardInfo?.last4Digits}</p>
       </div>
       <div className="w-full">
         <p className="cursor-pointer text-accent underline flex items-center justify-center gap-x-2 text-[19px]">
@@ -57,7 +57,7 @@ const Payment:React.FC = () => {
         </p>
       </div>
       <p className="text-[20px] text-textBody xs:text-[22px]">Next billing date</p>
-      <p className="font-[700] text-accent xs:text-[18px] opacity-80">{formatDate(new Date(user.payment.billingInfo.next))}</p>
+      <p className="font-[700] text-accent xs:text-[18px] opacity-80">{formatDate(new Date(user?.payment?.billingInfo?.next))}</p>
     </div>
   );
 }
