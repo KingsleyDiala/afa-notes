@@ -298,10 +298,10 @@ const InvoiceTable: React.FC = () => {
                       key={i}
                       className="flex text-textBody text-[14px] xs:text-[16px] text-center border-b-[1px] border-[#dbdbdb]"
                   >
-                    <div className="flex-1 py-5">{new Date(data.transactionDate).toISOString().split('T')[0]}</div>
-                    <div className="flex-1 py-5">{data.invoiceNumber}</div>
-                    <div className="flex-1 py-5">{`${data.cardType} **** **** **** ${data.last4Digits}`}</div>
-                    <div className="flex-1 py-5">{`${data.currency} ${data.chargedAmount}`}</div>
+                    <div className="flex-1 py-5">{new Date(data?.transactionDate).toISOString().split('T')[0]}</div>
+                    <div className="flex-1 py-5">{data?.invoiceNumber}</div>
+                    <div className="flex-1 py-5">{`${data?.cardType} **** **** **** ${data?.last4Digits}`}</div>
+                    <div className="flex-1 py-5">{`${data?.currency} ${data?.chargedAmount}`}</div>
                     <div className="flex-1 py-5 flex justify-center items-center">
                       <GoDownload className="text-[20px] text-accent cursor-pointer xs:text-[25px]"
                                   onClick={async () => await downloadInvoice(data)}/>
