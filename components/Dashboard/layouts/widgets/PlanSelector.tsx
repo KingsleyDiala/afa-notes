@@ -81,7 +81,7 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
                         >
                           {checked ? (
                             <p className="text-[11px] xs:text-[15px] text-accent underline cursor-pointer">
-                              {user.payment.isSubscriptionActive ? "Cancel Subscription" : "Reactivate Subscription"}
+                              {user?.payment?.isSubscriptionActive ? "Cancel Subscription" : "Reactivate Subscription"}
                             </p>
                           ) : (
                             <p className=" font-[800] text-accent text-[15px] cursor-pointer opacity-80 xs:text-[20px]">
@@ -91,9 +91,9 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
                           {checked ? (
                               <p
                                   className={`px-3 py-1 rounded-full text-[10px] xs:text-[13px] font-[600] transition-all duration-200 ease-in-out cursor-pointer ${
-                                      user.payment.isSubscriptionActive ? 'bg-accent text-primary' : 'bg-gray text-primary'}`}
+                                      user?.payment?.isSubscriptionActive ? 'bg-accent text-primary' : 'bg-gray text-primary'}`}
                               >
-                                {user.payment.isSubscriptionActive ? "Currently active" : "Currently inactive"}
+                                {user?.payment?.isSubscriptionActive ? "Currently active" : "Currently inactive"}
                               </p>
                           ) : (
                             <p className="text-accent text-[12px] xs:text-[15px] underline flex justify-center items-center gap-x-1 transition-all duration-200 ease-in-out">
