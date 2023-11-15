@@ -11,7 +11,7 @@ const BillingInfo: React.FC = () => {
     const user: any = selector((state) => state.App.Auth.loggedInUser);
 
     // check if it's a free plan
-    const isPaidPlan: boolean = user?.payment?.billingCycle?.billingId === "afa_free";
+    const isPaidPlan: boolean = user?.payment?.billingCycle?.billingId !== "afa_free";
 
 
   return (

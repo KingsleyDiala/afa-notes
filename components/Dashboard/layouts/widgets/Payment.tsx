@@ -12,7 +12,7 @@ const Payment:React.FC = () => {
     const user: any = selector((state) => state.App.Auth.loggedInUser);
 
     // check if it's a free plan
-    const isPaidPlan: boolean = user?.payment?.billingCycle?.billingId === "afa_free";
+    const isPaidPlan: boolean = user?.payment?.billingCycle?.billingId !== "afa_free";
 
     const formatDate = (date: any) => {
         const day = date.getDate();
