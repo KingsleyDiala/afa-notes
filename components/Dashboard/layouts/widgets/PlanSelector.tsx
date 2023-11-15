@@ -9,6 +9,7 @@ import { useDisclosure } from "@mantine/hooks";
 import { Modal } from "@mantine/core";
 import { toast } from 'sonner';
 import { BsTrash } from 'react-icons/bs';
+import { setLoggedInUser } from '@/redux/Auth/AuthReducer';
 
 
 const plans = [
@@ -45,16 +46,18 @@ interface Props {
 
 const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
 
-  const { selector } = useRedux();
+  const { dispatch, selector } = useRedux();
+
+  const user: any = selector((state) => state.App.Auth.loggedInUser);
+  const api = new ApiCore()
+
+
   const [selected, setSelected] = useState(plans[0].name);
   const [loading, setLoading] = useState<boolean>(false);
 
   const [confirmationOpen, { open: openConfirmation, close: closeConfirmation }] = useDisclosure(false);
   const [planToChange, setPlanToChange] = useState<string>();
 
-  const user: any = selector((state) => state.App.Auth.loggedInUser);
-
-  const api = new ApiCore();
 
   const promptChangeConfirmation = (newPlan: string) => {
     setPlanToChange(newPlan);
@@ -64,6 +67,38 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
 
   const confirmChange = async () => {
     if (planToChange) {
+      setLoading(true);
+      const timeout = setTimeout(async () => {
+        try {
+          // Send data to server
+          const url = "/auth/subscription/update/";
+          const data = {
+            newPlan: selected,
+          };
+
+          // Send data to server
+          const response: any = await api.update(url, data);
+
+          if (response.status === 200) {
+            // Display notification
+            toast.success(response?.data?.message);
+
+            // Update redux store
+            dispatch(setLoggedInUser(response?.data?.data));
+
+            // close modal
+            close();
+          } else {
+            // Display notification
+            toast.error(response);
+            close();
+          }
+
+        } catch (error) {
+          // console.log("Error sending invited emails to server!", error);
+        }
+        setLoading(false);
+      }, 500);
       // your subscription change logic here
     }
     closeConfirmation();
@@ -83,7 +118,7 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
           {plans.map((plan) => (
             <RadioGroup.Option
               key={plan.name}
-              value={plan.name}
+              value={plan.planId}
               className={({ active, checked }) =>
                 `w-full
                   ${checked ? "ring-[2.5px] ring-accent" : "bg-white"}
