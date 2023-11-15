@@ -51,12 +51,15 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
   const user: any = selector((state) => state.App.Auth.loggedInUser);
   const api = new ApiCore()
 
-
-  const [selected, setSelected] = useState(plans[0].name);
+  const updatedPlanId: string = user?.payment?.billingInfo?.billingId?.planId;
+  const [selected, setSelected] = useState(updatedPlanId);
   const [loading, setLoading] = useState<boolean>(false);
 
   const [confirmationOpen, { open: openConfirmation, close: closeConfirmation }] = useDisclosure(false);
   const [planToChange, setPlanToChange] = useState<string>();
+
+  // const updatedPlanId: string = user?.payment?.billingInfo?.billingId?.planId;
+  // setSelected(updatedPlanId);
 
 
   const promptChangeConfirmation = (newPlan: string) => {
@@ -85,6 +88,9 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
 
             // Update redux store
             dispatch(setLoggedInUser(response?.data?.data));
+
+            const updatedPlanId: string = response?.data?.data?.payment?.billingInfo?.billingId?.planId
+            setSelected(updatedPlanId);
 
             // close modal
             close();
