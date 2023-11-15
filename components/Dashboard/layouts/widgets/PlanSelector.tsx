@@ -2,6 +2,13 @@ import React, {useState } from 'react';
 import { RadioGroup } from "@headlessui/react";
 import { AiOutlineArrowRight } from "react-icons/ai";
 import { useRedux } from "@/helpers/hooks";
+import { api } from '@/utils/FetchApi';
+
+import { ApiCore } from "@/helpers/api/apiCore";
+import { useDisclosure } from "@mantine/hooks";
+import { Modal } from "@mantine/core";
+import { toast } from 'sonner';
+import { BsTrash } from 'react-icons/bs';
 
 
 const plans = [
@@ -37,19 +44,40 @@ interface Props {
 }
 
 const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
-  const [selected, setSelected] = useState(plans[0].name);
 
-  // initialize state management
   const { selector } = useRedux();
+  const [selected, setSelected] = useState(plans[0].name);
+  const [loading, setLoading] = useState<boolean>(false);
 
-  // grab all the payment history
+  const [confirmationOpen, { open: openConfirmation, close: closeConfirmation }] = useDisclosure(false);
+  const [planToChange, setPlanToChange] = useState<string>();
+
   const user: any = selector((state) => state.App.Auth.loggedInUser);
+
+  const api = new ApiCore();
+
+  const promptChangeConfirmation = (newPlan: string) => {
+    setPlanToChange(newPlan);
+    setSelected(newPlan)
+    openConfirmation();
+  };
+
+  const confirmChange = async () => {
+    if (planToChange) {
+      // your subscription change logic here
+    }
+    closeConfirmation();
+  };
+
+  const handleSubscriptionChange = async (newPlan: string) => {
+    // ...your existing handleSubscriptionChange logic
+  };
 
 
   return (
-    <div className="flex flex-col gap-y-5 items-start justify-center w-[100%] h-fit px-3 md:px-7 py-7 bg-primary rounded-lg">
+      <div className="flex flex-col gap-y-5 items-start justify-center w-[100%] h-fit px-3 md:px-7 py-7 bg-primary rounded-lg">
       <h3 className="font-[600] text-[22px] text-left">Current Plan</h3>
-      <RadioGroup value={selected} onChange={setSelected} className={"w-full"}>
+      <RadioGroup value={selected} onChange={(value) => promptChangeConfirmation(value)} className={"w-full"}>
         <RadioGroup.Label className="sr-only">Plan</RadioGroup.Label>
         <div className="space-y-2 w-[100%] relative flex flex-col gap-y-2 md:flex-row md:gap-x-3 lg:items-center md:flex-wrap">
           {plans.map((plan) => (
@@ -111,6 +139,36 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
           ))}
         </div>
       </RadioGroup>
+
+      <Modal
+          opened={confirmationOpen}
+          onClose={closeConfirmation}
+          size={"auto"}
+          withCloseButton={false}
+          centered
+          radius={"md"}
+          className="overflow-hidden"
+      >
+        <div className="bg-primary py-4 w-[90vw] h-fit sm:p-6 md:py-7 sm:w-[400px] flex flex-col items-center relative justify-center gap-y-4 overflow-hidden">
+          <h3 className="font-[500] text-center text-[17px] xs:text-[18px] sm:text-[20px] opacity-90">
+            Are you ready to step up to the benefits of this new plan?
+          </h3>
+          <div className="flex flex-col items-center justify-center gap-y-3 w-full">
+            <button
+                onClick={confirmChange}
+                className="w-full md:w-[380px] flex items-center justify-center border-[1px] border-solid border-accent text-md bg-accent py-2 xs:py-4 rounded-md gap-x-[5px] sm:gap-x-[10px] text-primary shadow-s md:hover:bg-opacity-0 md:hover:text-accent transition-all duration-[.2s] ease-in active:transform active:scale-[.95] lg:py-4  hover:bg-opacity-0 hover:text-accent"
+            >
+              Accept
+            </button>
+            <button
+                onClick={closeConfirmation}
+                className="w-full md:w-[380px] flex items-center justify-center border-[1px] border-solid border-accent text-md bg-primary py-2 xs:py-4 rounded-md gap-x-[5px] sm:gap-x-[10px] text-accent shadow-s md:hover:bg-opacity-0 md:hover:text-accent transition-all duration-[.2s] ease-in active:transform active:scale-[.95] lg:py-4  hover:bg-opacity-0 hover:text-accent"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };
