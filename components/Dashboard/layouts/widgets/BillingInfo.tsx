@@ -11,15 +11,14 @@ const BillingInfo: React.FC = () => {
     const user: any = selector((state) => state.App.Auth.loggedInUser);
 
     // check if it's a free plan
-    const isPaidPlan: boolean = user?.payment?.billingCycle?.billingId !== "afa_free";
-
+    const isPaidPlan: boolean = user?.payment?.billingInfo?.billingId.planId !== "afa_free";
 
   return (
     <div className="w-full text-left bg-primary py-7 lg:py-10 px-6 gap-y-4 flex flex-col md:px-10 rounded-lg max-w-[600px] lg:px-16">
       <h3 className="font-[600] text-[20px] xs:text-[24px]">
         Billing Information
       </h3>
-      {isPaidPlan===false ? (
+      {isPaidPlan===true ? (
           <>
               <div className="w-full flex flex-col gap-y-2 text-[16px] xs:text-[19px]">
                   <p className="text-textBody">{user?.payment?.cardName}</p>
