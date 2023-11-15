@@ -9,9 +9,9 @@ const Workspace = ({ workspace }: { workspace: LoggedInUserType }) => {
     <div className="group cursor-pointer bg-[#EFEFEF] relative w-full h-[70px] rounded-md md:hover:bg-accent transition-all duration-[.2s] ease-in-out flex items-center px-2 gap-2 sm:w-full sm:gap-x-3 sm:px-4 sm:max-w-[648px] sm:h-[80px] md:h-[100px] active:scale-[0.98]">
       <div className="md:w-[60px] md:h-[60px] rounded-full overflow-hidden relative">
         <Image
-          src={workspace.personalInfo?.image.imageURL as string}
+          src={workspace.businessInfo?.businessProfileImage?.imageURL as string}
           className="w-full h-auto"
-          alt={workspace.personalInfo?.image.filename || "Profile photo"}
+          alt={workspace.businessInfo?.businessProfileImage?.filename || "Profile photo"}
           layout="fill"
           objectFit="cover"
         />
