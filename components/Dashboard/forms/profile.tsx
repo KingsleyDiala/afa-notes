@@ -153,19 +153,19 @@ export default function Profile() {
       // api url
       const url = "/auth/profile/user-company-update";
       // Send request to server
-      const response = await api.update(url, formData);
+      const response: any = await api.update(url, formData);
 
 
       // Check if successful
       if (response.status === 200) {
         dispatch(setLoggedInUser(response?.data?.data));
-        toast.success("Profile updated!");
+        toast.success(response?.data?.message);
         setLoading(false);
+        close();
       }
       // If unsuccessful, return error with notification
       else {
-        toast.error("Error updating information!")
-        console.log("Error updating Information: ", response.data);
+        toast.error(response);
         setLoading(false);
       }
     }, 500);

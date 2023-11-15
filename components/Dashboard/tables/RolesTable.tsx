@@ -67,7 +67,7 @@ const RolesTable = () => {
       <div className="flex flex-col justify-center gap-y-5 sm:flex-row sm:justify-between">
         {members && <AddMember members={members} />}
         <Input
-          onChange={(value) => handleSearch(value)}
+          onChange={(value: any) => handleSearch(value)}
           rightSection={
             <HiMagnifyingGlass
               className="opacity-30 md:transform md:scale-[1.2]"

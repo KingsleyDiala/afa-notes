@@ -13,6 +13,7 @@ import { ComponentOverlay } from "@/components/Landing/overlays";
 
 // Helpers
 import { ApiCore } from "@/helpers/api/apiCore";
+import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
 
 // Types
 import { UsersType, LoggedInUserType } from "@/types";
@@ -36,7 +37,7 @@ const Invite = () => {
   const [isDisabled, setIsDisabled] = useState<boolean>(true);
 
   const [loading, setLoading] = useState<boolean>(false);
-  const { selector } = useRedux();
+  const { selector, dispatch } = useRedux();
 
   // Users in company
   const users: UsersType[] | undefined = selector(
@@ -119,20 +120,25 @@ const Invite = () => {
           );
         } else {
           // Send data to server
-          const response = await api.update(url, data);
+          const response: any = await api.update(url, data);
 
           if (response.status === 200) {
+            // Update redux store
+            dispatch(setLoggedInUser(response?.data?.data));
             // close modal
             close();
+            
+            setData([]);
             // Display notification
-            toast.success("Invitation sent successfully!");
+            toast.success(response?.data?.message);
           } else {
             // Display notification
-            toast.error("Error sending invitation!");
+            toast.error(response);
+            close();
           }
         }
       } catch (error) {
-        console.log("Error sending invited emails to server!", error);
+        // console.log("Error sending invited emails to server!", error);
       }
       setLoading(false);
     }, 500);

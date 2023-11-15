@@ -15,26 +15,32 @@ const AUTH_SESSION_KEY = config.auth_session_key as string;
 
 // Capturing errors
 axios.interceptors.response.use((response) => {
-  return response;
+  return response
+// });
 }, (error:any) => {
   let message: string;
   // Any response outside of 2xx causes this code to render
   if (error && error.response) {
       switch (error.response.status) {
         case 401:
-          message = "401: Invalid credentials / unauthorized";
+          // message = "401: Invalid credentials / unauthorized";
+          message = error.response.data["message"];
           break;
         case 403:
-          message = '403: Access forbidden';
+          // message = '403: Access forbidden';
+          message = error.response.data["message"];
           break;
         case 404:
-          message = '404: Sorry, the data you are looking for cannot be found.';
+          // message = '404: Sorry, the data you are looking for cannot be found.';
+          message = error.response.data["message"];
           break;
         case 400:
-          message = '400: Bad Request, Try again!';
+          message = error.response.data["message"];
+          // message = '400: Bad Request, Try again!';
           break;
         case 409:
-          message = '409: The request could not be completed due to a conflict with existing data.';
+          // message = '409: The request could not be completed due to a conflict with existing data.';
+          message = error.response.data["message"];
           break;
         default: {
           message =
@@ -47,10 +53,11 @@ axios.interceptors.response.use((response) => {
       // Handle cases where error.response is not defined
       message = error.message || 'An error occurred';
   };
-  
+
   return message;
-  
-});
+
+}
+);
 
 
 // Sets the Authorization 

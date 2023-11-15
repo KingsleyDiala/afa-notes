@@ -1,11 +1,20 @@
+
+// Components
 import React, {useState} from "react";
 import { GoDownload } from "react-icons/go";
+
+// Hooks
 import { useRedux } from "@/helpers/hooks";
+
+// Helper
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 
 
 const InvoiceTable: React.FC = () => {
+
+  // If loading is true, show loading spinner
+  const [loading, setLoading] = useState<boolean>(false);
 
   // initialize state management
   const { selector } = useRedux();
@@ -35,6 +44,7 @@ const InvoiceTable: React.FC = () => {
   };
   
   const downloadInvoice = async (invoiceDetail: any) => {
+    setLoading(true);
 
     // Define the CSS styles as a string
     const invoiceCss = `
@@ -310,7 +320,11 @@ const InvoiceTable: React.FC = () => {
                     <div className="flex-1 py-5">{`${data?.currency} ${data?.chargedAmount}`}</div>
                     <div className="flex-1 py-5 flex justify-center items-center">
                       <GoDownload className="text-[20px] text-accent cursor-pointer xs:text-[25px]"
-                                  onClick={async () => await downloadInvoice(data)}/>
+                                  onClick={async () => {
+                                    setLoading(false);
+                                    await downloadInvoice(data);
+
+                                  }}/>
                     </div>
                   </div>
               ))

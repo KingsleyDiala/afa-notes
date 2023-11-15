@@ -118,19 +118,21 @@ const AddMember: React.FC<AddMemberProps> = ({members}) => {
           );
         } else {
           // Send data to server
-          const response = await api.update(url, data);
-
+          const response: any = await api.update(url, data);
           if (response.status === 200) {
             // Update redux store
             dispatch(setLoggedInUser(response?.data?.data));
-            toast.success("Invitation sent successfully");
             close();
+            
+            setData([]);
+            toast.success(response?.data?.message);
           } else {
-            toast.error("Error sending invitation");
+            toast.error(response);
+            close();
           }
         }
       } catch (error) {
-        console.log("Error sending invited emails to server!", error);
+        // console.log("Error sending invited emails to server!", error);
       }
       setLoading(false);
     }, 500);

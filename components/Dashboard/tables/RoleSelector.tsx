@@ -57,13 +57,15 @@ const RoleSelector = ({ user }: { user: UsersType | null }) => {
     if (user) {
       const url = `auth/user/privilege/update`;
       const data = { memberId: userId, memberRole: role.role};
-      const response = await api.update(url, data);
+      const response: any = await api.update(url, data);
 
       if (response.status === 200) {
-        toast.success("Role changed successfully");
         dispatch(setLoggedInUser(response?.data?.data));
+        close();
+        toast.success(response?.data?.message);
       } else {
-        toast.error("You are not authorized to perform this action. Please contact your administrator.");
+        toast.error(response);
+        close();
       }
     }
   }
