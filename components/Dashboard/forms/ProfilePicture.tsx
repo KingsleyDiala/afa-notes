@@ -56,19 +56,17 @@ const ProfilePicture: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
       // Upload the file to the server  and update the image
       const endpoint = "/auth/profile/image";
       const response: any = await api.update(endpoint, formData);
-
+      console.log(response)
       if (response.status === 200) {
         toast.success(response?.data?.message);
         setSelectedFile(null);
         dispatch(setLoggedInUser(response?.data?.data));
-      } else if (response === "Network Error") {
-        toast.warning(response);
-        // toast.warning("Image too large. Please choose another image.");
-        // console.log(response);
-      } else {
-        toast.error(response);
-        // toast.error("An error occurred while updating your profile picture");
-        // console.log(response);
+      }
+      else if (response === "Network Error") {
+        toast.warning("Image too large. Please choose another image.");
+      }
+      else {
+        toast.error("An error occurred while updating your profile picture");
       }
       setLoading(false);
       toast.dismiss(loadingNotification);
