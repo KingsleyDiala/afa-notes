@@ -38,7 +38,7 @@ const BillingInfo: React.FC = () => {
           ) : (
           <>
               <p className="text-[20px] text-textBody xs:text-[22px]">Enjoy our services!</p>
-              <p className="font-[700] text-accent xs:text-[18px] opacity-80">No billing information needed</p>
+              <p className="font-[700] text-accent xs:text-[18px] opacity-80">No billing information required</p>
           </>
       )}
 

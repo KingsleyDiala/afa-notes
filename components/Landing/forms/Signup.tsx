@@ -516,17 +516,17 @@ function Signup() {
                 Finish
               </button>
 
-              <CopyButton value="https://afanotes.com">
-                {({ copied, copy }) => (
-                  <button
-                    onClick={copy}
-                    className={`border-[2px] w-full px-[30px] py-[15px] rounded-md border-[rgba(0,0,0,.5)] text-[16px] bg-primary  md:hover:text-accent md:hover:bg-primary transition-all duration-[.2s] ease-in flex items-center justify-center gap-x-2`}
-                  >
-                    {copied ? <BiCheck size={25} /> : <IoCopy size={25} />}
-                    <p>{copied ? "Link copied" : "Copy Invite link"}</p>
-                  </button>
-                )}
-              </CopyButton>
+              {/*<CopyButton value="https://afanotes.com">*/}
+              {/*  {({ copied, copy }) => (*/}
+              {/*    <button*/}
+              {/*      onClick={copy}*/}
+              {/*      className={`border-[2px] w-full px-[30px] py-[15px] rounded-md border-[rgba(0,0,0,.5)] text-[16px] bg-primary  md:hover:text-accent md:hover:bg-primary transition-all duration-[.2s] ease-in flex items-center justify-center gap-x-2`}*/}
+              {/*    >*/}
+              {/*      {copied ? <BiCheck size={25} /> : <IoCopy size={25} />}*/}
+              {/*      <p>{copied ? "Link copied" : "Copy Invite link"}</p>*/}
+              {/*    </button>*/}
+              {/*  )}*/}
+              {/*</CopyButton>*/}
             </div>
           </div>
         </form>
