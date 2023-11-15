@@ -48,7 +48,7 @@ const Payment:React.FC = () => {
     <div className="w-full bg-primary py-7 px-3 gap-y-4 flex flex-col items-center rounded-lg max-w-[500px] lg:p-10">
       <h3 className="text-[22px] text-center font-[600] xs:text-[25px]">Payment details</h3>
 
-        {isPaidPlan===true ? (
+        {isPaidPlan===false ? (
             <>
                 <div className="flex items-center gap-x-2 h-[50px] justify-center w-full">
                     {renderCardIcon()}

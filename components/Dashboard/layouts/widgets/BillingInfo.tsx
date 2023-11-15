@@ -19,7 +19,7 @@ const BillingInfo: React.FC = () => {
       <h3 className="font-[600] text-[20px] xs:text-[24px]">
         Billing Information
       </h3>
-      {isPaidPlan===true ? (
+      {isPaidPlan===false ? (
           <>
               <div className="w-full flex flex-col gap-y-2 text-[16px] xs:text-[19px]">
                   <p className="text-textBody">{user?.payment?.cardName}</p>
