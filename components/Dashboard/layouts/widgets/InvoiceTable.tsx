@@ -51,7 +51,7 @@ const InvoiceTable: React.FC = () => {
         body {
             font-family: 'Helvetica Neue', 'Helvetica', Arial, sans-serif;
             background-color: #E7E7E7;
-            font-size: 14px;
+            font-size: 18px;
             line-height: 1.4;
             color: #555;
         }
@@ -115,19 +115,20 @@ const InvoiceTable: React.FC = () => {
             border: 1px solid #EEE;
         }
         
-        /* Assuming the first two columns together are 60% of the table width, and the last two are 40% */
         .items-table th:nth-child(1), .items-table td:nth-child(1) {
-            width: 30%; /* Adjust as needed */
+            width: 40%; /* Adjust as needed */
+            text-align: left;
         }
         
         .items-table th:nth-child(2), .items-table td:nth-child(2) {
-            width: 30%; /* Adjust as needed */
+            width: 20%; /* Adjust as needed */
+            text-align: center;
         }
         
         .items-table th:nth-child(3), .items-table td:nth-child(3),
         .summary-table td:nth-child(1) {
             width: 20%; /* Adjust as needed */
-            text-align: left;
+            text-align: center;
         }
         
         .items-table th:nth-child(4), .items-table td:nth-child(4),
@@ -217,9 +218,9 @@ const InvoiceTable: React.FC = () => {
                       <th>Subtotal</th>
                   </tr>
                   <tr>
-                      <td>Billing for Active Users</td>
+                      <td>Billing for Number of Active Users</td>
                       <td>${user?.users.length}</td>
-                      <td>${invoiceDetail.activeUserCost? invoiceDetail.activeUserCost : ""}</td>
+                      <td>$${invoiceDetail?.activeUserCost}</td>
                       <td>$${invoiceDetail.totalFees}</td>
                   </tr>
                   <!-- ... other items ... -->
