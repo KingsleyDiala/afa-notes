@@ -114,48 +114,15 @@ function Signup() {
           setAuthorization(response.data.accessToken);
           // Dispatch an action to update the registration progress to the next step
           dispatch(setProgress(progress + 1));
-        } else if (
-          response ===
-          "409: The request could not be completed due to a conflict with existing data."
-        ) {
-          // Handle conflict error: User already exists
-          stepOne.setFieldError("email", "User already exists!");
         } else {
-          // Handle other error cases
-          dispatch(
-            setError({
-              notify: true,
-              message: "Something went wrong. Contact support.",
-              title: "400 Bad Request",
-            })
-          );
-          console.log(response);
+          // Handle conflict error: User already exists
+          stepOne.setFieldError("email", response);
+          toast.error(response);
         }
-
         // Mark loading as complete
         dispatch(setLoading(false));
       } catch (error: any) {
-        // Handle AxiosError (failed request)
-        if (error.response) {
-          const status = error.response.status;
-          const data = error.response.data;
-
-          console.log(error.response);
-
-          if (status === 409) {
-            // Handle conflict error: User already exists
-            stepOne.setFieldError("email", "User already exists!");
-          } else if (status === 400) {
-            console.log(data.error); // Log the specific error message
-            // Handle other error cases as needed
-          } else {
-            console.log(error); // Log unexpected errors
-          }
-        } else {
-          console.log(error); // Log other errors (e.g., network issues)
-        }
-
-        // Mark loading as complete
+        toast.error("Something went wrong");
         dispatch(setLoading(false));
       }
     }, 500);
@@ -195,17 +162,15 @@ function Signup() {
           if (response.status === 200) {
             dispatch(setProgress(progress + 1));
           } else {
-            toast.error("Invalid code! Check email.");
-            stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);
-            console.log(response);
+            toast.error(response);
+            stepTwo.setFieldError("otpCode", `${response}`);
           }
         }
 
         dispatch(setLoading(false));
       } catch (error: any) {
-        // Handle AxiosError (failed request)
-        stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);
-        console.log(error); // Log other errors (e.g., network issues)
+        toast.error("Something went wrong");
+        dispatch(setLoading(false));
       }
     }, 500);
 
@@ -219,33 +184,19 @@ function Signup() {
     const timeout = setTimeout(async () => {
       try {
         const url: string = `/auth/register/update-company-details`;
-        const response = await api.update(url, newValues);
+        const response: any = await api.update(url, newValues);
 
         // Handle success response
         if (response.status === 200) {
+          toast.success(response?.data?.message)
           dispatch(setProgress(progress + 1));
         } else {
           // Handle other success cases or unexpected responses
-          console.log(response);
+          toast.error(response);
         }
         dispatch(setLoading(false));
       } catch (error: any) {
-        // Handle AxiosError (failed request)
-        if (error.response) {
-          const status = error.response.status;
-          const data = error.response.data;
-
-          if (status === 409) {
-            stepOne.setFieldError("email", "User already exists!");
-          } else if (status === 400) {
-            console.log(data.error); // Log the specific error message
-            // Handle other error cases as needed
-          } else {
-            console.log(error); // Log unexpected errors
-          }
-        } else {
-          console.log(error); // Log other errors (e.g., network issues)
-        }
+        toast.error("Something went wrong");
         dispatch(setLoading(false));
       }
     }, 500);
@@ -262,34 +213,23 @@ function Signup() {
       try {
         if (value.emails) {
           const url: string = "/auth/register/client/collaborator/";
-          const response = await api.create(url, values);
+          const response: any = await api.create(url, values);
 
           // Handle success response
           if (response.status === 200) {
             router.push("/dashboard");
-            dispatch(setLoading(false));
           } else {
             // Handle other success cases or unexpected responses
-            console.log(response);
+            toast.error(response);
           }
-        } else router.push("/dashboard");
-      } catch (error: any) {
-        // Handle AxiosError (failed request)
-        if (error.response) {
-          const status = error.response.status;
-          const data = error.response.data;
-
-          if (status === 409) {
-            stepOne.setFieldError("email", "User already exists!");
-          } else if (status === 400) {
-            console.log(data.error); // Log the specific error message
-            // Handle other error cases as needed
-          } else {
-            console.log(error); // Log unexpected errors
-          }
+          dispatch(setLoading(false));
         } else {
-          console.log(error); // Log other errors (e.g., network issues)
+          router.push("/dashboard");
+          dispatch(setLoading(false));
         }
+      } catch (error: any) {
+        toast.error("Something went wrong");
+        dispatch(setLoading(false));
       }
     }, 500);
 
@@ -311,10 +251,8 @@ function Signup() {
         }
         dispatch(setLoading(false));
       } catch (error) {
-        dispatch(setLoading(false));
         toast.error("Something went wrong");
-        console.error("Error resending otp:", error);
-        // Handle the error as needed, e.g., display an error message to the user.
+        dispatch(setLoading(false));
       }
     }, 500);
 
