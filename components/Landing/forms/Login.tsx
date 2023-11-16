@@ -69,6 +69,7 @@ function Login() {
     const timeout = setTimeout(async () => {
       try {
         const response: any = await api.create("/auth/login", values);
+        // console.log(`response: ${response}`)
 
         setUserData((prev: any) => ({ ...prev, email: values.email }));
 
@@ -83,27 +84,16 @@ function Login() {
           });
           setAuthorization(response.data.accessToken);
           setProgress((progress) => progress + 1);
-        }
-        // if error 500 then email needs verification
-        // Move to step 2
-        else if (response?.response?.status === 500) {
+        }else{
           form.setFieldError(
-            "email",
-            `Account hasn't yet been verified! Check email.`
+              "email",
+              `${response}`
           );
         }
-        // If error 400, user not found
-        else if (
-          response?.response?.status === 401 ||
-          response === "401: Invalid credentials / unauthorized"
-        ) {
-          form.setFieldError("email", `No user with that email found!`);
-        }
-
         dispatch(setLoading(false));
       } catch (error) {
         dispatch(setLoading(false));
-        console.error("Error during sign-in:", error);
+        // console.error("Error during sign-in:", error);
         // Handle the error as needed, e.g., display an error message to the user.
       }
     }, 500);
@@ -118,28 +108,29 @@ function Login() {
     const timeout = setTimeout(async () => {
       try {
         // Verify OTP
-        const verifyOtp: any = await api.create("/auth/validate-otp", {
+        const response: any = await api.create("/auth/validate-otp", {
           accessToken: userData?.accessToken,
           otpCode: values.otpCode,
         });
 
         // Check OTP valid
-        if (verifyOtp.status === 200) {
-          setWorkspacesToShow(verifyOtp.data.data.splice(0, 4));
+        if (response.status === 200) {
+          setWorkspacesToShow(response.data.data.splice(0, 4));
           setUserData((prev: any) => ({
             ...prev,
-            workspace: verifyOtp.data.data,
+            workspace: response.data.data,
           }));
           // Move to next section
           setProgress((progress) => progress + 1);
         } // Return error message if code invalid
         else {
-          stepTwo.setFieldError("otpCode", `Invalid code! Check email.`);
+          toast.error(response);
+          stepTwo.setFieldError("otpCode", `${response}`);
         }
         dispatch(setLoading(false));
       } catch (error) {
         dispatch(setLoading(false));
-        console.error("Error during sign-in:", error);
+        // console.error("Error during sign-in:", error);
         // Handle the error as needed, e.g., display an error message to the user.
       }
     }, 500);
@@ -172,7 +163,7 @@ function Login() {
 
       } catch (error) {
         dispatch(setLoading(false));
-        console.error("Error during sign-in:", error);
+        // console.error("Error during sign-in:", error);
         // Handle the error as needed, e.g., display an error message to the user.
       }
     }, 500);
@@ -186,10 +177,10 @@ function Login() {
     const timeout = setTimeout(async () => {
       try {
         // Get refreshToken
-        const resendOtp = await api.create("auth/resend-otp", {});
+        const response: any = await api.create("auth/resend-otp", {});
 
-        if (resendOtp.status === 200) {
-          toast.success("Otp sent! Check email.");
+        if (response.status === 200) {
+          toast.success(response?.data?.message);
         } else {
           toast.error("Something went wrong");
         }
@@ -197,7 +188,7 @@ function Login() {
       } catch (error) {
         dispatch(setLoading(false));
         toast.error("Something went wrong");
-        console.error("Error resending otp:", error);
+        // console.error("Error resending otp:", error);
         // Handle the error as needed, e.g., display an error message to the user.
       }
     }, 500);
@@ -212,7 +203,7 @@ function Login() {
     const timeout: any = setTimeout(async () => {
       const response: any = await signIn("google", { redirect: false });
 
-      console.log(response);
+      // console.log(response);
     }, 500);
 
     return () => clearTimeout(timeout);

@@ -9,12 +9,10 @@ import { useRedux } from "@/helpers/hooks";
 // Helper
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
+import { toast } from "sonner";
 
 
 const InvoiceTable: React.FC = () => {
-
-  // If loading is true, show loading spinner
-  const [loading, setLoading] = useState<boolean>(false);
 
   // initialize state management
   const { selector } = useRedux();
@@ -24,7 +22,7 @@ const InvoiceTable: React.FC = () => {
   const paymentInfo: any = user?.payment?.history;
 
   // define the path to AFAnotes logo
-  const afanotesLogoPath = "/images/afanotes-vertical.png";
+  const afanotesLogoPath = "/images/afanotes-vertical.png";0
 
   const formatDate = (date: any, showfull: boolean) => {
     const day = date.getDate();
@@ -44,8 +42,8 @@ const InvoiceTable: React.FC = () => {
   };
   
   const downloadInvoice = async (invoiceDetail: any) => {
-    setLoading(true);
-
+    toast.loading("Downloading invoice...");
+    
     // Define the CSS styles as a string
     const invoiceCss = `
         body {
@@ -322,9 +320,7 @@ const InvoiceTable: React.FC = () => {
                     <div className="flex-1 py-5 flex justify-center items-center">
                       <GoDownload className="text-[20px] text-accent cursor-pointer xs:text-[25px]"
                                   onClick={async () => {
-                                    setLoading(false);
                                     await downloadInvoice(data);
-
                                   }}/>
                     </div>
                   </div>
