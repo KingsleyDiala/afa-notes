@@ -58,18 +58,20 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
   const [confirmationOpen, { open: openConfirmation, close: closeConfirmation }] = useDisclosure(false);
   const [planToChange, setPlanToChange] = useState<string>();
 
-  // const updatedPlanId: string = user?.payment?.billingInfo?.billingId?.planId;
-  // setSelected(updatedPlanId);
-
-
   const promptChangeConfirmation = (newPlan: string) => {
-    setPlanToChange(newPlan);
-    setSelected(newPlan)
-    openConfirmation();
+    const userRole = user?.personalInfo?.role;
+    if((userRole === "superadmin" || userRole === "admin")){
+      setPlanToChange(newPlan);
+      setSelected(newPlan)
+      openConfirmation();
+    }else{
+      toast.error("You do not have permission to change the plan.");
+    }
   };
 
   const confirmChange = async () => {
-    if (planToChange) {
+    const userRole = user?.personalInfo?.role;
+    if (planToChange && (userRole === "superadmin" || userRole === "admin")) {
       setLoading(true);
       const timeout = setTimeout(async () => {
         try {
@@ -106,12 +108,22 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
         setLoading(false);
       }, 500);
       // your subscription change logic here
+    }else{
+      toast.error("You do not have permission to change the plan.");
     }
     closeConfirmation();
   };
 
-  const handleSubscriptionChange = async (newPlan: string) => {
-    // ...your existing handleSubscriptionChange logic
+  const handleCancelSubscription = async (e: any, planId: any) => {
+    e.stopPropagation(); // Prevent event bubbling to radio button
+    // API call to cancel the subscription
+    // Example: await api.post('/cancel-subscription', { planId });
+  };
+
+  const handleReactivateSubscription = async (e: any, planId: any) => {
+    e.stopPropagation(); // Prevent event bubbling to radio button
+    // API call to reactivate the subscription
+    // Example: await api.post('/reactivate-subscription', { planId });
   };
 
 
