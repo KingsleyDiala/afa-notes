@@ -6,10 +6,11 @@ import { signIn } from "next-auth/react";
 import { hasLength, useForm } from "@mantine/form";
 import { useRedux } from "@/helpers/hooks";
 import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 // Icons
 import { LiaEnvelopeSolid } from "react-icons/lia";
-import { IoIosArrowDown } from "react-icons/io";
+import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
 
 // Components
 import Link from "next/link";
@@ -34,12 +35,14 @@ import { LoggedInUserType } from "@/types";
 
 
 function Login() {
+  const router = useRouter();
+
   const api = new ApiCore();
   const [progress, setProgress] = useState<number>(1);
   const [userData, setUserData] = useState<any>({});
   const { data: session, update } = useSession();
   // Show all workspaces. I.e workspaces > 4
-  const [showAllWorkspace, setShowAllWorkspaces] = useState<boolean>(false);
+  const [showAllWorkspaces, setShowAllWorkspaces] = useState<boolean>(false);
   const [workspacesToShow, setWorkspacesToShow] = useState<any[]>([]);
 
   const form = useForm({
@@ -76,7 +79,7 @@ function Login() {
         // if response is 200 store the response to user state and move to step 2
         if (response?.status === 200) {
           // store the Token
-          setUserData((prev: any) => ({ ...prev, ...response.data }));
+          setUserData((prev: any) => ({ ...prev, ...response.data.data }));
           // Update access token Client side
           update({
             ...session,
@@ -92,9 +95,8 @@ function Login() {
         }
         dispatch(setLoading(false));
       } catch (error) {
+        toast.error("Something went wrong");
         dispatch(setLoading(false));
-        // console.error("Error during sign-in:", error);
-        // Handle the error as needed, e.g., display an error message to the user.
       }
     }, 500);
 
@@ -115,10 +117,12 @@ function Login() {
 
         // Check OTP valid
         if (response.status === 200) {
-          setWorkspacesToShow(response.data.data.splice(0, 4));
+          console.log(`Server: ${response.data.data}`)
+          // setWorkspacesToShow(response.data.data.splice(0, 4));
+          setWorkspacesToShow(response.data.data);
           setUserData((prev: any) => ({
             ...prev,
-            workspace: response.data.data,
+            workspace: response.data
           }));
           // Move to next section
           setProgress((progress) => progress + 1);
@@ -129,9 +133,8 @@ function Login() {
         }
         dispatch(setLoading(false));
       } catch (error) {
+        toast.error("Something went wrong");
         dispatch(setLoading(false));
-        // console.error("Error during sign-in:", error);
-        // Handle the error as needed, e.g., display an error message to the user.
       }
     }, 500);
 
@@ -161,10 +164,21 @@ function Login() {
           refreshToken: refreshToken,
         });
 
-      } catch (error) {
+        // // Sign user in with user object
+        // const isSuccess: any = await signIn("credentials", {
+        //   redirect: false,
+        //   token: user.token || user.accessToken,
+        //   name: user.fullname,
+        //   email: user.email,
+        //   refreshToken: refreshToken,
+        // });
+
+        router.push("/dashboard");
         dispatch(setLoading(false));
-        // console.error("Error during sign-in:", error);
-        // Handle the error as needed, e.g., display an error message to the user.
+
+      } catch (error) {
+        toast.error("Something went wrong");
+        dispatch(setLoading(false));
       }
     }, 500);
 
@@ -186,10 +200,8 @@ function Login() {
         }
         dispatch(setLoading(false));
       } catch (error) {
-        dispatch(setLoading(false));
         toast.error("Something went wrong");
-        // console.error("Error resending otp:", error);
-        // Handle the error as needed, e.g., display an error message to the user.
+        dispatch(setLoading(false));
       }
     }, 500);
 
@@ -202,8 +214,6 @@ function Login() {
 
     const timeout: any = setTimeout(async () => {
       const response: any = await signIn("google", { redirect: false });
-
-      // console.log(response);
     }, 500);
 
     return () => clearTimeout(timeout);
@@ -211,9 +221,8 @@ function Login() {
 
   // HANDLE SHOW ALL WORKSPACE
   const toggleAllWorkspace = () => {
-    setShowAllWorkspaces(true);
-    // Show all workspaces
-    setWorkspacesToShow(userData.workspace);
+    console.log(`Data: ${JSON.stringify(userData)}`)
+    setShowAllWorkspaces(current => !current);
   };
 
   // Handle inactive user (Reloads page after 5 minutes of inactivity)
@@ -389,42 +398,38 @@ function Login() {
         duration={500}
         exitDuration={300}
       >
+
         <Box className="relative ">
           <ComponentOverlay visible={loading} />
           <form
             className="flex flex-col gap-y-3 xs:gap-y-4 w-full"
-            // onSubmit={form.onSubmit((values) => handleSubmitStepOne(values))}
           >
             <h4 className="font-[600] mb-1">Choose your workspace</h4>
-            <ScrollArea className="h-fit max-h-[400px] md:max-h-[500px]">
+            <ScrollArea className="h-fit max-h-[400px] md:max-h-[500px] overflow-auto">
               <Box className="flex flex-col gap-y-3 xs:gap-y-4 w-full">
-                {workspacesToShow.map(
-                  (item: LoggedInUserType, index: number) => (
-                    <div
-                      key={index}
-                      onClick={() => handleSubmitWorkspace(item)}
-                    >
-                      <Workspace workspace={item} />
-                    </div>
-                  )
-                )}
-                {!showAllWorkspace ? (
-                  <div>
-                    {userData.workspace?.length > 4 && (
-                      <div
-                        onClick={toggleAllWorkspace}
-                        className="flex gap-x-3 cursor-pointer xs:gap-y-4 items-center"
-                      >
-                        <p className="text-textBody text-[14px]">
-                          Show 4 more workspaces
-                        </p>
-                        <IoIosArrowDown className="text-textBody" size={16} />
+                {
+                  workspacesToShow.slice(0, showAllWorkspaces ? undefined : 4).map((item, index) => (
+                      <div key={index} onClick={() => handleSubmitWorkspace(item)}>
+                        <Workspace workspace={item} />
                       </div>
-                    )}
-                  </div>
-                ) : null}
+                  ))
+                }
               </Box>
             </ScrollArea>
+            <div>
+              {workspacesToShow.length > 4 && (
+                  <div onClick={toggleAllWorkspace} className="flex gap-x-3 cursor-pointer xs:gap-y-4 items-center">
+                    <p className="text-textBody text-[14px]">
+                      {showAllWorkspaces ? "Show less" : "Show 4 more workspaces"}
+                    </p>
+                    {showAllWorkspaces ? (
+                        <IoIosArrowUp className="text-textBody" size={16} />
+                    ) : (
+                        <IoIosArrowDown className="text-textBody" size={16} />
+                    )}
+                  </div>
+              )}
+            </div>
           </form>
         </Box>
       </Transition>
