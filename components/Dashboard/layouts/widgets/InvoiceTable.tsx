@@ -24,6 +24,26 @@ const InvoiceTable: React.FC = () => {
   // define the path to AFAnotes logo
   const afanotesLogoPath = "/images/afanotes-vertical.png";
 
+  // pagination for invoice
+  const ITEMS_PER_PAGE = 13; // Set the number of items per page
+  const [currentPage, setCurrentPage] = useState(1);
+
+  // Function to get the current items to display
+  const getCurrentItems = () => {
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    const end = start + ITEMS_PER_PAGE;
+    return paymentInfo.slice(start, end);
+  };
+
+  // Function to handle page change
+  const handlePageChange = (newPage: any) => {
+    setCurrentPage(newPage);
+  };
+
+  // Calculate the total number of pages
+  const totalPages = Math.ceil(paymentInfo.length / ITEMS_PER_PAGE);
+
+
   const formatDate = (date: any, showfull: boolean) => {
     const day = date.getDate();
     const monthNames = ["January", "February", "March", "April", "May", "June",
@@ -308,7 +328,8 @@ const InvoiceTable: React.FC = () => {
                 </div>
               </div>
 
-              {paymentInfo && paymentInfo.map((data: any, i: any) => (
+              {/* Render the current items */}
+              {getCurrentItems().map((data: any, i: any) => (
                   <div
                       key={i}
                       className="flex text-textBody text-[14px] xs:text-[16px] text-center border-b-[1px] border-[#dbdbdb]"
@@ -324,10 +345,22 @@ const InvoiceTable: React.FC = () => {
                                   }}/>
                     </div>
                   </div>
-              ))
-              }
+              ))}
             </div>
           </div>
+        </div>
+
+        {/* Pagination Controls */}
+        <div className="flex justify-center gap-2 mt-4">
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNum => (
+              <button
+                  key={pageNum}
+                  onClick={() => handlePageChange(pageNum)}
+                  className={`py-1 px-3 rounded ${currentPage === pageNum ? 'bg-gray-light text-gray' : 'bg-white text-black'}`}
+              >
+                {pageNum}
+              </button>
+          ))}
         </div>
       </div>
   );
