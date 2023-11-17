@@ -87,7 +87,7 @@ const Pricing = ({ scroll }: any) => {
             <div className="flex flex-col mt-2 space-y-2">
               <div className="flex space-x-2 items-center">
                 <AiFillCheckCircle size={20} color="#EA4E43" />
-                <p className="text-[14px]">Invite up to 3 guests</p>
+                <p className="text-[14px]">Invite up to 5 guests</p>
               </div>
               <div className="flex space-x-2 items-center">
                 <AiFillCheckCircle size={20} color="#EA4E43" />
