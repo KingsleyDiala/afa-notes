@@ -58,6 +58,8 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
   const [confirmationOpen, { open: openConfirmation, close: closeConfirmation }] = useDisclosure(false);
   const [planToChange, setPlanToChange] = useState<string>();
 
+  const currentSubscription = user?.payment?.billingInfo?.billingId?.planId;
+
   const promptChangeConfirmation = (newPlan: string) => {
     const userRole = user?.personalInfo?.role;
     if((userRole === "superadmin" || userRole === "admin")){
@@ -97,6 +99,8 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
             // close modal
             close();
           } else {
+            setSelected(currentSubscription);
+            setPlanToChange(currentSubscription);
             // Display notification
             toast.error(response);
             close();
