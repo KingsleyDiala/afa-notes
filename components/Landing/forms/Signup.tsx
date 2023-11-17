@@ -79,8 +79,8 @@ function Signup() {
     initialValues: { businessName: "", businessDomain: "" },
     // functions will be used to validate values at corresponding key
     validate: {
-      businessName: (value) =>
-        value.length < 2 ? "Input must have at least 2 letters" : null,
+      businessName: (value) => value.length < 2 ? "Input must have at least 2 letters" : null,
+      businessDomain: (value) => value.length  < 2 ? "Input must have at least 2 letters" : null
     },
   });
 
@@ -138,16 +138,16 @@ function Signup() {
       try {
         const url = "/auth/verify-otp";
 
-        const isOtpVerify = await api.create(url, { ...values });
+        const response: any = await api.create(url, { ...values });
 
-        if (isOtpVerify.status === 200) {
-          const refreshToken = isOtpVerify.data.refreshToken;
+        if (response?.status === 200) {
+          const refreshToken = response.data.refreshToken;
 
           // Save new data to user object
           setUser((prev: any) => ({ ...prev, refreshToken }));
 
           // Sign user in with user object
-          const response: any = await signIn("credentials", {
+          const isSuccess: any = await signIn("credentials", {
             redirect: false,
             token: user.token || user.accessToken,
             name: user.fullname,
@@ -159,12 +159,11 @@ function Signup() {
           setAuthorization(refreshToken);
 
           // Handle success response
-          if (response.status === 200) {
-            dispatch(setProgress(progress + 1));
-          } else {
-            toast.error(response);
-            stepTwo.setFieldError("otpCode", `${response}`);
-          }
+          dispatch(setProgress(progress + 1));
+
+        }else{
+          toast.error(response);
+          stepTwo.setFieldError("otpCode", `${response}`);
         }
 
         dispatch(setLoading(false));
@@ -177,10 +176,11 @@ function Signup() {
     return () => clearTimeout(timeout);
   };
 
+
   // Handle submit step 3
   const handleSubmitStepThree = async (values: any) => {
-    const newValues = { ...values, token: user.token };
     dispatch(setLoading(true));
+    const newValues = { ...values};
     const timeout = setTimeout(async () => {
       try {
         const url: string = `/auth/register/update-company-details`;
@@ -188,7 +188,6 @@ function Signup() {
 
         // Handle success response
         if (response.status === 200) {
-          toast.success(response?.data?.message)
           dispatch(setProgress(progress + 1));
         } else {
           // Handle other success cases or unexpected responses
@@ -206,14 +205,15 @@ function Signup() {
 
   // Handle submit actions Step 1
   const handleSubmitStepFour = async (value: any) => {
-    const values = { ...value, token: user.token };
+    const values = { ...value};
+ 
     dispatch(setLoading(true));
     toast.loading("Redirecting you...");
     const timeout = setTimeout(async () => {
       try {
         if (value.emails) {
           const url: string = "/auth/register/client/collaborator/";
-          const response: any = await api.create(url, values);
+          const response: any = await api.update(url, values);
 
           // Handle success response
           if (response.status === 200) {
@@ -221,6 +221,7 @@ function Signup() {
           } else {
             // Handle other success cases or unexpected responses
             toast.error(response);
+            router.push("/dashboard");
           }
           dispatch(setLoading(false));
         } else {
@@ -383,7 +384,7 @@ function Signup() {
         <form
           className="relative"
           onSubmit={stepThree.onSubmit((values) =>
-            handleSubmitStepThree(values)
+              handleSubmitStepThree(values)
           )}
         >
           <ComponentOverlay visible={loading} />
