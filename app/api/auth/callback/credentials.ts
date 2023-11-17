@@ -31,7 +31,6 @@ export default async function handler(
       return res.status(response.status).json(response.data);
     }
   } catch (error) {
-    console.error("Error during callback:", error);
     return res.status(500).json({ error: "Internal Server Error" });
   }
 }
