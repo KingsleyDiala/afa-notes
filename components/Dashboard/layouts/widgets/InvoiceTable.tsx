@@ -22,7 +22,7 @@ const InvoiceTable: React.FC = () => {
   const paymentInfo: any = user?.payment?.history;
 
   // define the path to AFAnotes logo
-  const afanotesLogoPath = "/images/afanotes-vertical.png";0
+  const afanotesLogoPath = "/images/afanotes-vertical.png";
 
   const formatDate = (date: any, showfull: boolean) => {
     const day = date.getDate();
