@@ -58,8 +58,6 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
   const [confirmationOpen, { open: openConfirmation, close: closeConfirmation }] = useDisclosure(false);
   const [planToChange, setPlanToChange] = useState<string>();
 
-  const currentSubscription = user?.payment?.billingInfo?.billingId?.planId;
-
   const promptChangeConfirmation = (newPlan: string) => {
     const userRole = user?.personalInfo?.role;
     if((userRole === "superadmin" || userRole === "admin")){
@@ -72,9 +70,9 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
   };
 
   const confirmChange = async () => {
+    const currentSubscription = user?.payment?.billingInfo?.billingId?.planId;
     const userRole = user?.personalInfo?.role;
     if (planToChange && (userRole === "superadmin" || userRole === "admin")) {
-      setLoading(true);
       const timeout = setTimeout(async () => {
         try {
           // Send data to server
@@ -87,14 +85,13 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
           const response: any = await api.update(url, data);
 
           if (response.status === 200) {
-            // Display notification
-            toast.success(response?.data?.message);
-
-            // Update redux store
             dispatch(setLoggedInUser(response?.data?.data));
 
             const updatedPlanId: string = response?.data?.data?.payment?.billingInfo?.billingId?.planId
             setSelected(updatedPlanId);
+
+            // Display notification
+            toast.success(response?.data?.message);
 
             // close modal
             close();
@@ -103,33 +100,97 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
             setPlanToChange(currentSubscription);
             // Display notification
             toast.error(response);
-            close();
           }
 
         } catch (error) {
-          // console.log("Error sending invited emails to server!", error);
+          toast.error("Something went wrong");
         }
         setLoading(false);
       }, 500);
-      // your subscription change logic here
     }else{
       toast.error("You do not have permission to change the plan.");
     }
     closeConfirmation();
   };
 
-  const handleCancelSubscription = async (e: any, planId: any) => {
-    e.stopPropagation(); // Prevent event bubbling to radio button
-    // API call to cancel the subscription
-    // Example: await api.post('/cancel-subscription', { planId });
+  const cancelSubscription = async () => {
+    const userRole = user?.personalInfo?.role;
+    if (userRole === "superadmin" || userRole === "admin") {
+      const timeout = setTimeout(async () => {
+        try {
+          // Send data to server
+          const url = "/auth/subscription/cancel/";
+
+          // Send data to server
+          const response: any = await api.update(url, {});
+
+          if (response.status === 200) {
+            // Update redux store
+            dispatch(setLoggedInUser(response?.data?.data));
+
+            // Display notification
+            toast.success(response?.data?.message);
+
+          } else {
+            // Display notification
+            toast.error(response);
+
+          }
+
+        } catch (error) {
+          toast.error("Something went wrong");
+        }
+        setLoading(false);
+      }, 500);
+    }else{
+      toast.error("You do not have permission to change the plan.");
+    }
+    closeConfirmation();
   };
 
-  const handleReactivateSubscription = async (e: any, planId: any) => {
-    e.stopPropagation(); // Prevent event bubbling to radio button
-    // API call to reactivate the subscription
-    // Example: await api.post('/reactivate-subscription', { planId });
+  const reactivateSubscription = async () => {
+    const userRole = user?.personalInfo?.role;
+
+    if (userRole === "superadmin" || userRole === "admin") {
+      const timeout = setTimeout(async () => {
+        try {
+          // Send data to server
+          const url = "/auth/subscription/activate/";
+
+          // Send data to server
+          const response: any = await api.update(url, {});
+
+          if (response.status === 200) {
+            // Update redux store
+            dispatch(setLoggedInUser(response?.data?.data));
+
+            // Display notification
+            toast.success(response?.data?.message);
+
+          } else {
+            // Display notification
+            toast.error(response);
+          }
+
+        } catch (error) {
+          toast.error("Something went wrong");
+        }
+        setLoading(false);
+      }, 500);
+    }else{
+      toast.error("You do not have permission to change the plan.");
+    }
+    closeConfirmation();
   };
 
+  const handleCancelSubscriptionClick = (event: any) => {
+    event.stopPropagation();
+    if (user?.payment?.isSubscriptionActive) {
+      cancelSubscription();
+    } else {
+      reactivateSubscription();
+    }
+  };
 
   return (
       <div className="flex flex-col gap-y-5 items-start justify-center w-[100%] h-fit px-3 md:px-7 py-7 bg-primary rounded-lg">
@@ -139,7 +200,7 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
         <div className="space-y-2 w-[100%] relative flex flex-col gap-y-2 md:flex-row md:gap-x-3 lg:items-center md:flex-wrap">
           {plans.map((plan) => (
             <RadioGroup.Option
-              key={plan.name}
+              key={plan.planId}
               value={plan.planId}
               className={({ active, checked }) =>
                 `w-full
@@ -165,20 +226,22 @@ const MyComponent: React.FC<Props> = ({ /* Destructure props here */ }) => {
                           className={"flex items-center justify-between h-[40px] sm:h-[60px"}
                         >
                           {checked ? (
-                            <p className="text-[11px] xs:text-[15px] text-accent underline cursor-pointer">
-                              {user?.payment?.isSubscriptionActive ? "Cancel Subscription" : "Reactivate Subscription"}
-                            </p>
+                              <p className="text-[11px] xs:text-[15px] text-accent underline cursor-pointer"
+                                 onClick={(event) => handleCancelSubscriptionClick(event)}>
+                                {user?.payment?.isSubscriptionActive === true ? "Cancel Subscription" : "Reactivate Subscription"}
+                              </p>
                           ) : (
                             <p className=" font-[800] text-accent text-[15px] cursor-pointer opacity-80 xs:text-[20px]">
                               ${plan.price}
                             </p>
                           )}
+
                           {checked ? (
                               <p
                                   className={`px-3 py-1 rounded-full text-[10px] xs:text-[13px] font-[600] transition-all duration-200 ease-in-out cursor-pointer ${
                                       user?.payment?.isSubscriptionActive ? 'bg-accent text-primary' : 'bg-gray text-primary'}`}
                               >
-                                {user?.payment?.isSubscriptionActive ? "Currently active" : "Currently inactive"}
+                                {user?.payment?.isSubscriptionActive === true ? "Currently active" : "Currently inactive"}
                               </p>
                           ) : (
                             <p className="text-accent text-[12px] xs:text-[15px] underline flex justify-center items-center gap-x-1 transition-all duration-200 ease-in-out">
