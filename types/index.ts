@@ -91,6 +91,7 @@ export interface LoggedInUserType {
   };
 
   payment?: {
+    isCardTokenized: boolean;
     isSubscriptionActive: boolean;
     billingInfo: {
       tx_ref: string;
