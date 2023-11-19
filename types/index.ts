@@ -1,4 +1,5 @@
 export interface UsersType {
+  userId: string;
   fullname: string;
   email: string;
   displayName: string;
@@ -8,7 +9,6 @@ export interface UsersType {
     imageURL: string;
     createdAt: Date;
   };
-  verified: boolean;
   personalNumber: string;
   role: string;
   personalAddress: {
@@ -21,8 +21,6 @@ export interface UsersType {
   isActive: boolean;
   status: string;
   companyId: string;
-  _id: string;
-  registrationDate: Date;
 };
 // history on each payment which occured for a specific workspace
 export interface PaymentHistoryType {
@@ -32,7 +30,6 @@ export interface PaymentHistoryType {
   chargedAmount: string;
   appFee: string;
   totalFees: string;
-  merchantFee: string;
   planId: string;
   last4Digits: string;
   cardType: string;
@@ -48,7 +45,10 @@ export interface LoggedInUserType {
     email: string;
     displayName: string;
     image: {
+      createdAt: string;
+      filename: string;
       imageURL: string;
+      profileId: string;
     };
     personalNumber: string;
     role: string;
@@ -76,7 +76,10 @@ export interface LoggedInUserType {
       country: string;
     };
     businessProfileImage: {
+      filename: string;
+      profileId: string;
       imageURL: string;
+      createdAt: string;
     }
   };
 
