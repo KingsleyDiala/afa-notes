@@ -1,4 +1,5 @@
 export interface UsersType {
+  userId: string;
   fullname: string;
   email: string;
   displayName: string;
@@ -8,6 +9,7 @@ export interface UsersType {
     imageURL: string;
     createdAt: Date;
   };
+  verified: boolean;
   personalNumber: string;
   role: string;
   personalAddress: {
@@ -20,7 +22,7 @@ export interface UsersType {
   isActive: boolean;
   status: string;
   companyId: string;
-  userId: string;
+  registrationDate: Date;
 };
 // history on each payment which occured for a specific workspace
 export interface PaymentHistoryType {
@@ -30,6 +32,7 @@ export interface PaymentHistoryType {
   chargedAmount: string;
   appFee: string;
   totalFees: string;
+  merchantFee: string;
   planId: string;
   last4Digits: string;
   cardType: string;
@@ -50,6 +53,7 @@ export interface LoggedInUserType {
       imageURL: string;
       profileId: string;
     };
+    verified: boolean;
     personalNumber: string;
     role: string;
     personalAddress: {
@@ -62,6 +66,7 @@ export interface LoggedInUserType {
     isActive: boolean;
     status: string;
     companyId: string;
+    registrationDate: string;
   };
   businessInfo?: {
     businessPhone: string;
@@ -87,6 +92,7 @@ export interface LoggedInUserType {
     isCardTokenized: boolean;
     isSubscriptionActive: boolean;
     billingInfo: {
+      tx_ref: string;
       billingId: string;
       current: string;
       next: string;
