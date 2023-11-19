@@ -9,8 +9,10 @@ export interface UsersType {
   personalNumber: string;
   role: string;
   personalAddress: {
+    street: string;
     city: string;
     state: string;
+    zipCode: string;
     country: string;
   };
   isActive: boolean;
