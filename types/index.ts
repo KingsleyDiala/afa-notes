@@ -21,7 +21,7 @@ export interface UsersType {
   isActive: boolean;
   status: string;
   companyId: string;
-  _id: string;
+  userId: string;
   registrationDate: Date;
 };
 // history on each payment which occured for a specific workspace

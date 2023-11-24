@@ -52,7 +52,7 @@ const RoleSelector = ({ user }: { user: UsersType | null }) => {
 
   // Handle role change
   const handleRoleChange = async (role: Role) => {
-    const userId = user?._id;
+    const userId = user?.userId;
 
     if (user) {
       const url = `auth/user/privilege/update`;
