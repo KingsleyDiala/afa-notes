@@ -20,7 +20,7 @@ const Hero = ({ scroll }: any) => {
           </h1>
           <p className="text-[16px] xs:text-[19px] text-center xl:w-[80%] text-textBody mb-9 sm:w-[456px] lg:text-left lg:mb-0">
             Faster Communication, Fewer “Unread” Messages: Work Smarter With
-            AFANotes
+            AFAnotes
           </p>
           <div className="hidden lg:block">
             <BasicButton label="Try AFA Risk-Free" link="/signup" />

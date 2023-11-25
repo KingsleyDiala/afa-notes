@@ -325,8 +325,8 @@ export default function Profile() {
         />
 
         <TextInput
-          label="Business tax ID"
-          placeholder="Enter Business tax ID"
+          label="Business Tax ID"
+          placeholder="Enter Business Tax ID"
           {...form.getInputProps("businessTaxId")}
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
@@ -376,7 +376,7 @@ export default function Profile() {
 
         <TextInput
           label="Zip Code"
-          placeholder="Enter Zip code or Postcode"
+          placeholder="Enter Zip code or Post code"
           {...form.getInputProps("businessZipCode")}
           className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
           size="lg"
