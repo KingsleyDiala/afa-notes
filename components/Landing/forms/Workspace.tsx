@@ -22,14 +22,15 @@ interface WorkspaceProps {
 }
 
 const Workspace: React.FC<WorkspaceProps> = ({ }) => {
-  const {  selector } = useRedux();
+
+  const { selector } = useRedux();
+  const user = selector((state) => state.App.Auth.loggedInUser);
   const [loading, setLoading] = useState<boolean>(false);
   const [showAllWorkspaces, setShowAllWorkspaces] = useState<boolean>(false);
-  const [workspaceToShow, setWorkspacesToShow] = useState<any>([]);
+  const [workspaceToShow, setWorkspacesToShow] = useState<any>(user?.workspace || []);
   const api = new ApiCore();
   const router = useRouter();
 
-  const user = selector((state) => state.App.Auth.loggedInUser);
 
   // HANDLE SUBMIT WORKSPACE
   const handleSubmitWorkspace = (workspace: LoggedInUserType) => {
@@ -84,7 +85,6 @@ const Workspace: React.FC<WorkspaceProps> = ({ }) => {
       <Box className="relative ">
         <ComponentOverlay visible={loading} />
         <form className="flex flex-col gap-y-3 xs:gap-y-4 w-full">
-          <h4 className="font-[600] mb-1">Choose your workspace</h4>
           <ScrollArea className="h-fit max-h-[400px] md:max-h-[500px] overflow-auto">
             <Box className="flex flex-col gap-y-3 xs:gap-y-4 w-full">
               {workspaceToShow
