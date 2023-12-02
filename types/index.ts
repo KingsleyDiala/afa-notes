@@ -24,6 +24,7 @@ export interface UsersType {
   userId: string;
   registrationDate: Date;
 };
+
 // history on each payment which occured for a specific workspace
 export interface PaymentHistoryType {
   invoiceNumber: string;
@@ -40,6 +41,43 @@ export interface PaymentHistoryType {
   activeUserCost: string;
   currentBillingMonth: string;
 }
+
+type Image = {
+  imageURL: string;
+};
+
+type PersonalInfo = {
+  userId: string;
+  email: string;
+  image: Image;
+  role: string;
+  companyId: string;
+};
+
+type BusinessProfileImage = {
+  createdAt?: string;
+  filename: string;
+  profileId: string;
+  imageURL: string;
+};
+
+type BusinessInfo = {
+  businessName: string;
+  businessProfileImage: BusinessProfileImage;
+};
+
+type User = {
+  userId: string;
+  image: Image;
+};
+
+type Workspace = {
+  personalInfo: PersonalInfo;
+  businessInfo: BusinessInfo;
+  users: User[];
+};
+
+
 export interface LoggedInUserType {
   hasMultiple: boolean,
   personalInfo?: {
@@ -105,4 +143,5 @@ export interface LoggedInUserType {
     history: PaymentHistoryType[];
   };
   users?: UsersType[];
+  workspace?: Workspace;
 };

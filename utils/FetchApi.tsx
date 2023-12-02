@@ -9,32 +9,32 @@ import { useRedux } from "@/helpers/hooks";
 import { ApiCore, setAuthorization } from "@/helpers/api/apiCore";
 import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
 
+// import session type
+
 const api = new ApiCore();
 export { api };
 
 import React, { ReactNode } from "react";
 
 const FetchApi = ({ children }: { children: ReactNode }) => {
-  getUserInfo();
-
+  // get user session
+  const session: any = useSession();
+  getUserInfo(session);
   return <>{children}</>;
 };
 
 export default FetchApi;
 
-async function getUserInfo() {
+export async function getUserInfo(session: any) {
   const { dispatch } = useRedux();
-  const session: any = useSession();
   // RefreshToken for communication with api
   const refreshToken: string = session.data?.user.refreshToken;
-
   // Set Authorization token
   setAuthorization(refreshToken);
   // GET USER INFO AND STORE ON REDUX
-  const token: string = session.data?.user.refreshToken;
   const url: string = `https://api.afanotes.com/api/v1/auth/user`;
 
-  const response: any = token && url && (await api.get(url, {}));
+  const response: any = refreshToken && url && (await api.get(url, {}));
 
   response && dispatch(setLoggedInUser(response?.data?.data));
 

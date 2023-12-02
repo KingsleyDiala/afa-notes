@@ -1,17 +1,65 @@
+'use client';
 import React from "react";
 import { Avatar } from "@mantine/core";
 import { IoIosArrowForward } from "react-icons/io";
 import { LoggedInUserType } from "@/types";
 import Image from "next/image";
+import { toast } from "sonner";
+import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { ApiCore } from "@/helpers/api/apiCore";
+import { useRedux } from "@/helpers/hooks";
+import { setLoading } from "@/redux/loading/LoadingReducer";
 
-const Workspace = ({ workspace }: { workspace: LoggedInUserType }) => {
+const Workspace: React.FC<{ workspace: LoggedInUserType }> = ({ workspace }) => {
+  const router = useRouter();
+  const api = new ApiCore();
+  const { dispatch } = useRedux();
+
+  // Handle submit workspace
+  const handleSubmitWorkspace = () => {
+    dispatch(setLoading(true));
+    toast.loading("Redirecting to dashboard...");
+    const timeout = setTimeout(async () => {
+      try {
+        console.log({
+          userId: workspace.personalInfo?.userId,
+          companyId: workspace.personalInfo?.companyId,
+        });
+        // Get refreshToken
+        const getRefreshToken = await api.create("auth/login/switch-workspace", {
+          userId: workspace.personalInfo?.userId,
+          companyId: workspace.personalInfo?.companyId,
+        });
+        const refreshToken: string = getRefreshToken.data.refreshToken;
+
+        console.log(refreshToken);
+        
+
+        router.push("/dashboard");
+        dispatch(setLoading(false));
+      } catch (error) {
+        toast.error("Something went wrong");
+        dispatch(setLoading(false));
+      }
+    }, 500);
+
+    return () => clearTimeout(timeout);
+  };
+
   return (
-    <div className="group cursor-pointer bg-[#EFEFEF] relative w-full h-[70px] rounded-md md:hover:bg-accent transition-all duration-[.2s] ease-in-out flex items-center px-2 gap-2 sm:w-full sm:gap-x-3 sm:px-4 sm:max-w-[648px] sm:h-[80px] md:h-[100px] active:scale-[0.98]">
+    <div
+      className="group cursor-pointer bg-[#EFEFEF] relative w-full h-[70px] rounded-md md:hover:bg-accent transition-all duration-[.2s] ease-in-out flex items-center px-2 gap-2 sm:w-full sm:gap-x-3 sm:px-4 sm:max-w-[648px] sm:h-[80px] md:h-[100px] active:scale-[0.98]"
+    >
       <div className="md:w-[60px] md:h-[60px] rounded-full overflow-hidden relative">
         <Image
+          sizes="60px"
           src={workspace.businessInfo?.businessProfileImage?.imageURL as string}
           className="w-full h-auto"
-          alt={workspace.businessInfo?.businessProfileImage?.filename || "Profile photo"}
+          alt={
+            workspace.businessInfo?.businessProfileImage?.filename ||
+            "Profile photo"
+          }
           layout="fill"
           objectFit="cover"
         />
@@ -27,7 +75,10 @@ const Workspace = ({ workspace }: { workspace: LoggedInUserType }) => {
                 user,
                 index // Only take the first 5 users
               ) => (
-                <div key={index} className="md:w-[20px] md:h-[20px] rounded-full overflow-hidden relative">
+                <div
+                  key={index}
+                  className="md:w-[20px] md:h-[20px] rounded-full overflow-hidden relative"
+                >
                   <Image
                     src={user.image.imageURL}
                     className="w-full h-auto"

@@ -47,6 +47,7 @@ export default function Home() {
       t < 0.5 ? 16 * Math.pow(t, 5) : 1 - Math.pow(-2 * t + 2, 5) / 2,
   });
 
+
   return (
     <main className="w-full h-full">
       <ScrollToTop />
