@@ -203,7 +203,7 @@ function Login() {
   const handleGoogleSignIn = () => {
     dispatch(setLoading(true));
     const timeout: any = setTimeout(async () => {
-      const response: any = await signIn("google", { redirect: false });
+      const response: any = await signIn("google", { redirect: false, callbackUrl: "/login/workspace" });
       if (response?.error) {
         toast.error("Something went wrong");
         dispatch(setLoading(false));
