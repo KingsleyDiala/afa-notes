@@ -8,6 +8,7 @@ import { GoSignOut } from "react-icons/go";
 import Link from "next/link";
 import { RxDashboard } from "react-icons/rx";
 import { useRedux } from "@/helpers/hooks";
+import { BsPersonWorkspace } from "react-icons/bs";
 
 // Icons
 import { BiSolidUser } from "react-icons/bi";
@@ -30,7 +31,9 @@ const Notification: React.FC = () => {
           <>
             <Popover.Button className={"focus:outline-none"}>
               <div className="relative w-[60px] h-[60px] cursor-pointer rounded-full flex justify-center items-center overflow-hidden bg-gray-light">
-                {image !== "undefined?0" && image !== null && image !== undefined ? (
+                {image !== "undefined?0" &&
+                image !== null &&
+                image !== undefined ? (
                   <Image
                     key={key}
                     src={image}
@@ -61,6 +64,14 @@ const Notification: React.FC = () => {
                   >
                     <p>Dashboard </p>
                     <RxDashboard size={21} />
+                  </Link>
+
+                  <Link
+                    href={"/login/workspace"}
+                    className="flex items-center justify-between gap-x-2 text-textBody cursor-pointer font-[600] w-[200px] hover:bg-accent-light transition-all ease-in-out duration-200 bg-opacity-2 px-5 py-2 rounded-md"
+                  >
+                    <p>Workspace </p>
+                    <BsPersonWorkspace size={21} />
                   </Link>
 
                   <div

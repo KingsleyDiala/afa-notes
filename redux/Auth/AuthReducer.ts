@@ -1,6 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-import { UsersType } from "@/types";
 import { LoggedInUserType } from "@/types";
 
 interface initialStateProps {

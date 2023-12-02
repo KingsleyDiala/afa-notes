@@ -70,6 +70,7 @@ const options: NextAuthOptions = {
           apiToken: credentials?.token,
           refreshToken: credentials?.refreshToken,
         };
+        console.log(user);
         return Promise.resolve(user);
       },
     }),
@@ -81,7 +82,13 @@ const options: NextAuthOptions = {
   callbacks: {
     // SIGN IN CALLBACK
     async signIn({ account, profile, user }) {
-      return true;
+      if (account?.provider === 'google') {
+        return profile?.email_verified === true ? Promise.resolve(true) : Promise.resolve(false);
+      } else if (account?.provider === 'credentials') {
+        return Promise.resolve(true);
+      } else {
+        return Promise.resolve(false);
+      }
     },
 
     // JWT CALLBACK

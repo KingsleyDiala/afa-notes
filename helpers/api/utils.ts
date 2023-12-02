@@ -1,3 +1,5 @@
+import { ApiCore } from "./apiCore";
+
 type DownloadFile = {
   data: any;
   filename: string;
@@ -36,4 +38,17 @@ const downloadFile = ({ data, filename, mime, bom }: DownloadFile) => {
   }, 200);
 };
 
-export { downloadFile };
+const apiCore = new ApiCore();
+interface getWorkspaceProps {
+  userId: string;
+  companyId: string;
+  };
+
+  // Get workspace from Api
+const getWorkspace = (props: getWorkspaceProps) => {
+  return apiCore.create("/auth/login/final-verify", props);
+}
+
+
+
+export { downloadFile, getWorkspace };

@@ -56,7 +56,6 @@ const ProfilePicture: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
       // Upload the file to the server  and update the image
       const endpoint = "/auth/profile/image";
       const response: any = await api.update(endpoint, formData);
-      console.log(response)
       if (response.status === 200) {
         toast.success(response?.data?.message);
         setSelectedFile(null);

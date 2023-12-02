@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description: "Sign up for AFA Notes",
 };
 
-export default function SignupLayout({
+export default async function SignupLayout({
   children,
 }: {
   children: React.ReactNode;

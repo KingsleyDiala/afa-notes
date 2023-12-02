@@ -20,6 +20,7 @@ import { BsPersonGear } from 'react-icons/bs';
 import { VscUngroupByRefType } from 'react-icons/vsc';
 import { AiOutlineUsergroupAdd, AiOutlineArrowRight } from "react-icons/ai";
 import { HiOutlineMenuAlt2 } from "react-icons/hi";
+import { BsPersonWorkspace } from "react-icons/bs";
 
 
 const Menu = () => {
@@ -81,8 +82,24 @@ const Menu = () => {
               <p className="md:text-[14px] opacity-80">Invite Members</p>
             </div>
           </Link>
+
+          <Link href={"/login/workspace"}>
+            <div
+              className={`flex justify-center items-center gap-x-5 rounded-2xl font-[600]  ${
+                pathname === "/dashboard/invite-members"
+                  ? "text-accent border-accent"
+                  : ""
+              }`}
+            >
+              <BsPersonWorkspace size={39} className="opacity-[0.8]" />
+              <p className="md:text-[14px] opacity-80">Workspace</p>
+            </div>
+          </Link>
         </div>
-        <div onClick={handleSignOut} className="flex items-center gap-x-2 ml-3 text-accent cursor-pointer font-[600]">
+        <div
+          onClick={handleSignOut}
+          className="flex items-center gap-x-2 ml-3 text-accent cursor-pointer font-[600]"
+        >
           <p>Sign Out</p>
           <AiOutlineArrowRight size={21} />
         </div>

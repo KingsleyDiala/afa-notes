@@ -117,8 +117,8 @@ function Login() {
 
         // Check OTP valid
         if (response.status === 200) {
-          console.log(`Server: ${response.data.data}`)
-          // setWorkspacesToShow(response.data.data.splice(0, 4));
+          console.log(`Server: ${response.data}`)
+          console.log(response.data)
           setWorkspacesToShow(response.data.data);
           setUserData((prev: any) => ({
             ...prev,
@@ -152,26 +152,17 @@ function Login() {
           companyId: workspace.personalInfo?.companyId,
         });
         const refreshToken: string = getRefreshToken.data.refreshToken;
-
         // Log user in with the info
+
         await signIn("credentials", {
           redirect: true,
           id: getRefreshToken.data.data.personalInfo?.userId,
           name: getRefreshToken.data.data.personalInfo?.fullname,
           email: getRefreshToken.data.data.personalInfo?.email,
           image: getRefreshToken.data.data.personalInfo?.image.imageURL,
-          token: userData.token,
           refreshToken: refreshToken,
+          apiToken: userData?.accessToken,
         });
-
-        // // Sign user in with user object
-        // const isSuccess: any = await signIn("credentials", {
-        //   redirect: false,
-        //   token: user.token || user.accessToken,
-        //   name: user.fullname,
-        //   email: user.email,
-        //   refreshToken: refreshToken,
-        // });
 
         router.push("/dashboard");
         dispatch(setLoading(false));
@@ -194,7 +185,7 @@ function Login() {
         const response: any = await api.create("auth/resend-otp", {});
 
         if (response.status === 200) {
-          toast.success(response?.data?.message);
+          toast.success('Otp sent successfully. Please check your email');
         } else {
           toast.error("Something went wrong");
         }
@@ -211,9 +202,14 @@ function Login() {
   // HANDLE GOOGLE SIGN IN
   const handleGoogleSignIn = () => {
     dispatch(setLoading(true));
-
     const timeout: any = setTimeout(async () => {
       const response: any = await signIn("google", { redirect: false });
+      if (response?.error) {
+        toast.error("Something went wrong");
+        dispatch(setLoading(false));
+      } else {
+        router.push("/login/workspace");
+      }
     }, 500);
 
     return () => clearTimeout(timeout);
@@ -221,7 +217,6 @@ function Login() {
 
   // HANDLE SHOW ALL WORKSPACE
   const toggleAllWorkspace = () => {
-    console.log(`Data: ${JSON.stringify(userData)}`)
     setShowAllWorkspaces(current => !current);
   };
 

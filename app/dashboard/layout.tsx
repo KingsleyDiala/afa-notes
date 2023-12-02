@@ -8,7 +8,6 @@ import { getServerSession } from "next-auth";
 // Components;
 import AppShell from "@/components/Dashboard/layouts/AppShell";
 import { ComponentOverlay } from "@/components/Landing/overlays";
-import FetchApi from "@/utils/FetchApi";
 
 
 export const metadata: Metadata = {
@@ -27,7 +26,7 @@ export default async function RootLayout({
   if (session) setAuthorization(session.user.refreshToken);
 
   return (
-    <FetchApi>
+    <>
 
         {session ? (
           <AppShell>
@@ -38,6 +37,6 @@ export default async function RootLayout({
             <ComponentOverlay visible={true} />
           </div>
         )}
-    </FetchApi>
+    </>
   );
 };

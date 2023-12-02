@@ -2,6 +2,8 @@
 // Components
 import React, {useState} from "react";
 import { GoDownload } from "react-icons/go";
+import { Divider, Box} from "@mantine/core";
+
 
 // Hooks
 import { useRedux } from "@/helpers/hooks";
@@ -11,6 +13,7 @@ import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { toast } from "sonner";
 
+import { CgTrashEmpty } from "react-icons/cg";
 
 const InvoiceTable: React.FC = () => {
 
@@ -303,66 +306,95 @@ const InvoiceTable: React.FC = () => {
   };
 
   return (
-      <div className="w-full bg-primary rounded-lg py-7 px-2 xs:px-4 sm:px-6 flex flex-col gap-y-4 overflow-hidden">
-        <p className="font-[600] text-[19px] px-2 xs:px-5 md:px-7 opacity-80 sm:font-[700]">
-          Tax Invoices
-        </p>
-        <div className="w-[300px] xs:w-full overflow-hidden relative">
-          <div className="flex items-center justify-start overflow-x-scroll w-full relative">
-            <div className="flex flex-col min-w-[700px] sm:min-w-[800px] w-full">
-              <div className="flex bg-[#EFEFEF] py-4 font-bold items-center justify-center rounded-lg">
-                <div className="flex-1 text-[15px] xs:text-[16px] text-center opacity-60">
-                  Date
+    <div className="w-full bg-primary rounded-lg py-7 px-2 xs:px-4 sm:px-6 flex flex-col gap-y-4 overflow-hidden">
+      <p className="font-[600] text-[19px] px-2 xs:px-5 md:px-7 opacity-80 sm:font-[700]">
+        Tax Invoices
+      </p>
+      <div className="w-[300px] xs:w-full overflow-hidden relative">
+        <div className="flex items-center justify-start overflow-x-scroll w-full relative">
+          <div className="flex flex-col min-w-[700px] sm:min-w-[800px] w-full">
+            <div className="flex bg-[#EFEFEF] py-4 font-bold items-center justify-center rounded-lg">
+              <div className="flex-1 text-[15px] xs:text-[16px] text-center opacity-60">
+                Date
+              </div>
+              <div className="flex-1 text-[15px] xs:text-[16px] text-center opacity-60">
+                Invoice #
+              </div>
+              <div className="flex-1 text-[15px] xs:text-[16px] text-center opacity-60">
+                Method
+              </div>
+              <div className="flex-1 text-[15px] xs:text-[16px] text-center opacity-60">
+                Total Amount
+              </div>
+              <div className="flex-1 text-[15px] xs:text-[16px] text-center opacity-60">
+                Download
+              </div>
+            </div>
+
+            {/* Render the current items */}
+            {getCurrentItems().map((data: any, i: any) => (
+              <div
+                key={i}
+                className="flex text-textBody text-[14px] xs:text-[16px] text-center border-b-[1px] border-[#dbdbdb]"
+              >
+                <div className="flex-1 py-5">
+                  {new Date(data?.transactionDate).toISOString().split("T")[0]}
                 </div>
-                <div className="flex-1 text-[15px] xs:text-[16px] text-center opacity-60">
-                  Invoice #
-                </div>
-                <div className="flex-1 text-[15px] xs:text-[16px] text-center opacity-60">
-                  Method
-                </div>
-                <div className="flex-1 text-[15px] xs:text-[16px] text-center opacity-60">
-                  Total Amount
-                </div>
-                <div className="flex-1 text-[15px] xs:text-[16px] text-center opacity-60">
-                  Download
+                <div className="flex-1 py-5">{data?.invoiceNumber}</div>
+                <div className="flex-1 py-5">{`${data?.cardType} **** **** **** ${data?.last4Digits}`}</div>
+                <div className="flex-1 py-5">{`${data?.currency} ${data?.chargedAmount}`}</div>
+                <div className="flex-1 py-5 flex justify-center items-center">
+                  <GoDownload
+                    className="text-[20px] text-accent cursor-pointer xs:text-[25px]"
+                    onClick={async () => {
+                      await downloadInvoice(data);
+                    }}
+                  />
                 </div>
               </div>
-
-              {/* Render the current items */}
-              {getCurrentItems().map((data: any, i: any) => (
-                  <div
-                      key={i}
-                      className="flex text-textBody text-[14px] xs:text-[16px] text-center border-b-[1px] border-[#dbdbdb]"
-                  >
-                    <div className="flex-1 py-5">{new Date(data?.transactionDate).toISOString().split('T')[0]}</div>
-                    <div className="flex-1 py-5">{data?.invoiceNumber}</div>
-                    <div className="flex-1 py-5">{`${data?.cardType} **** **** **** ${data?.last4Digits}`}</div>
-                    <div className="flex-1 py-5">{`${data?.currency} ${data?.chargedAmount}`}</div>
-                    <div className="flex-1 py-5 flex justify-center items-center">
-                      <GoDownload className="text-[20px] text-accent cursor-pointer xs:text-[25px]"
-                                  onClick={async () => {
-                                    await downloadInvoice(data);
-                                  }}/>
-                    </div>
+            ))}
+            <div>
+              {
+                /* Render the empty container */
+                getCurrentItems().length === 0 && (
+                  <div className="flex w-full items-center justify-between py-7">
+                    <Divider
+                      w={"100%"}
+                      my="xs"
+                      variant="dashed"
+                      labelPosition="center"
+                      label={
+                        <>
+                          <CgTrashEmpty size={12} />
+                          <Box ml={5}>0 invoice to show</Box>
+                        </>
+                      }
+                    />
                   </div>
-              ))}
+                )
+              }
             </div>
           </div>
         </div>
-
-        {/* Pagination Controls */}
-        <div className="flex justify-center gap-2 mt-4">
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map(pageNum => (
-              <button
-                  key={pageNum}
-                  onClick={() => handlePageChange(pageNum)}
-                  className={`py-1 px-3 rounded ${currentPage === pageNum ? 'bg-gray-light text-gray' : 'bg-white text-black'}`}
-              >
-                {pageNum}
-              </button>
-          ))}
-        </div>
       </div>
+
+      {/* Pagination Controls */}
+      <div className="flex justify-center gap-2 mt-4">
+        {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => (
+          <button
+            key={pageNum}
+            onClick={() => handlePageChange(pageNum)}
+            className={`py-1 px-3 rounded ${
+              currentPage === pageNum
+                ? "bg-gray-light text-gray"
+                : "bg-white text-black"
+            }`}
+          >
+            {pageNum}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 };
 
