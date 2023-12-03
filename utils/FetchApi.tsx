@@ -14,7 +14,7 @@ import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
 // import session type
 
 const api = new ApiCore();
-
+export {api};
 
 
 const FetchApi = ({ children }: { children: ReactNode }) => {

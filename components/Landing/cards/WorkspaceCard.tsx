@@ -48,20 +48,17 @@ const Workspace: React.FC<{ workspace: LoggedInUserType }> = ({ workspace }) => 
   };
 
   return (
-    <div
-      className="group cursor-pointer bg-[#EFEFEF] relative w-full h-[70px] rounded-md md:hover:bg-accent transition-all duration-[.2s] ease-in-out flex items-center px-2 gap-2 sm:w-full sm:gap-x-3 sm:px-4 sm:max-w-[648px] sm:h-[80px] md:h-[100px] active:scale-[0.98]"
-    >
+    <div className="group cursor-pointer bg-[#EFEFEF] relative w-full h-[70px] rounded-md md:hover:bg-accent transition-all duration-[.2s] ease-in-out flex items-center px-2 gap-2 sm:w-full sm:gap-x-3 sm:px-4 sm:max-w-[648px] sm:h-[80px] md:h-[100px] active:scale-[0.98]">
       <div className="md:w-[60px] md:h-[60px] rounded-full overflow-hidden relative">
         <Image
-          sizes="60px"
+          fill
+          sizes="100%"
           src={workspace.businessInfo?.businessProfileImage?.imageURL as string}
           className="w-full h-auto"
           alt={
             workspace.businessInfo?.businessProfileImage?.filename ||
             "Profile photo"
           }
-          layout="fill"
-          objectFit="cover"
         />
       </div>
       <div className="flex flex-col justify-between gap-y-2">
@@ -69,7 +66,7 @@ const Workspace: React.FC<{ workspace: LoggedInUserType }> = ({ workspace }) => 
           {workspace.businessInfo?.businessName.toUpperCase()}
         </p>
         <div className="flex items-center gap-x-2">
-          <Avatar.Group spacing={"xs"} variant="transparent">
+          <div className="flex items-center space-x-[-8px]">
             {workspace.users?.slice(0, 5).map(
               (
                 user,
@@ -83,14 +80,14 @@ const Workspace: React.FC<{ workspace: LoggedInUserType }> = ({ workspace }) => 
                     src={user.image.imageURL}
                     className="w-full h-auto"
                     alt={user.image.filename || "Profile photo"}
-                    layout="fill"
-                    objectFit="cover"
+                    fill
+                    sizes="100%"
                     quality={1}
                   />
                 </div>
               )
             )}
-          </Avatar.Group>
+          </div>
           <p className="text-textBody text-[10px] group-hover:text-light">
             {workspace.users?.length} members
           </p>
