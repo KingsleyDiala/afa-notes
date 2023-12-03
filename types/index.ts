@@ -21,25 +21,25 @@ export interface UsersType {
   isActive: boolean;
   status: string;
   companyId: string;
-  _id: string;
+  userId: string;
   registrationDate: Date;
 };
 
 // history on each payment which occured for a specific workspace
 export interface PaymentHistoryType {
-    invoiceNumber: string;
-    transactionReference: string;
-    currency: string;
-    chargedAmount: string;
-    appFee: string;
-    totalFees: string;
-    merchantFee: string;
-    planId: string;
-    last4Digits: string;
-    cardType: string;
-    transactionDate: string;
-    activeUserCost: string;
-    currentBillingMonth: string;
+  invoiceNumber: string;
+  transactionReference: string;
+  currency: string;
+  chargedAmount: string;
+  appFee: string;
+  totalFees: string;
+  merchantFee: string;
+  planId: string;
+  last4Digits: string;
+  cardType: string;
+  transactionDate: string;
+  activeUserCost: string;
+  currentBillingMonth: string;
 }
 
 type Image = {
@@ -127,6 +127,7 @@ export interface LoggedInUserType {
   };
 
   payment?: {
+    isCardTokenized: boolean;
     isSubscriptionActive: boolean;
     billingInfo: {
       tx_ref: string;
