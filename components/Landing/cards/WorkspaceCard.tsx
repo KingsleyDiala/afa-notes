@@ -66,7 +66,7 @@ const Workspace: React.FC<{ workspace: LoggedInUserType }> = ({ workspace }) => 
           {workspace.businessInfo?.businessName.toUpperCase()}
         </p>
         <div className="flex items-center gap-x-2">
-          <div className="flex items-center space-x-[-8px]">
+          <div className="flex items-center space-x-[-8px] opacity-90">
             {workspace.users?.slice(0, 5).map(
               (
                 user,
