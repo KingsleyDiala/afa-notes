@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+'use client'
+
+import React, { useState, useEffect } from 'react';
 import { ApiCore } from '@/helpers/api/apiCore';
 
 // import Types
@@ -48,15 +50,16 @@ const RoleSelector = ({ user }: { user: UsersType | null }) => {
     },
   ];
 
-  const [selected, setSelected] = useState(user?.role);
+  const [selected, setSelected] = useState<string | undefined>(user?.role);
+  const [previousSelected, setPreviousSelected] = useState<string | undefined>(user?.role);
 
   // Handle role change
   const handleRoleChange = async (role: Role) => {
     const userId = user?._id;
-
+    console.log(user);
     if (user) {
       const url = `auth/user/privilege/update`;
-      const data = { memberId: userId, memberRole: role.role};
+      const data = { memberId: userId, memberRole: role.role };
       const response: any = await api.update(url, data);
 
       if (response.status === 200) {
@@ -64,11 +67,17 @@ const RoleSelector = ({ user }: { user: UsersType | null }) => {
         close();
         toast.success(response?.data?.message);
       } else {
+        setSelected(previousSelected);
         toast.error(response);
         close();
       }
     }
-  }
+  };
+
+  // Change selected
+  useEffect(() => {
+    setPreviousSelected(selected);
+  }, [selected]);
 
     return (
       <div className="w-fit px-2 py-3 bg-gray-light shadow-[0px_0px_5px_1px_rgba(0,0,0,0.2)] rounded-lg">
