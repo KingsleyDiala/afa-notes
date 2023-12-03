@@ -4,6 +4,7 @@ import { useSession } from "next-auth/react";
 
 // components
 import { useRedux } from "@/helpers/hooks";
+import SignOut from "@/auth/utils/SignOut";
 
 // Helpers
 import { ApiCore, setAuthorization } from "@/helpers/api/apiCore";
@@ -19,7 +20,9 @@ import React, { ReactNode } from "react";
 const FetchApi = ({ children }: { children: ReactNode }) => {
   // get user session
   const session: any = useSession();
-  getUserInfo(session);
+  if (session.status === "authenticated") {
+    getUserInfo(session);
+  }
   return <>{children}</>;
 };
 
@@ -36,7 +39,11 @@ export async function getUserInfo(session: any) {
 
   const response: any = refreshToken && url && (await api.get(url, {}));
 
-  response && dispatch(setLoggedInUser(response?.data?.data));
+  if (response.status === 401) {
+    SignOut();
+  } else {
+    response && dispatch(setLoggedInUser(response?.data?.data));
+  }
 
   return response && response.data;
 }
