@@ -110,10 +110,9 @@ const RolesTable = () => {
                         <Image
                           src={item.image.imageURL}
                           alt="User Photo"
-                          layout="fill"
-                          objectFit="cover"
-                          priority={true}
-                          quality={100}
+                          fill
+                          sizes="100%"
+                          className=" w-full h-auto"
                         />
                       </div>
                       <div className="flex flex-col justify-start items-start">

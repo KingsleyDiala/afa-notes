@@ -1,6 +1,7 @@
 "use client";
 // Hooks
 import { useSession } from "next-auth/react";
+import React, { ReactNode } from "react";
 
 // components
 import { useRedux } from "@/helpers/hooks";
@@ -13,16 +14,23 @@ import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
 // import session type
 
 const api = new ApiCore();
-export { api };
 
-import React, { ReactNode } from "react";
+
 
 const FetchApi = ({ children }: { children: ReactNode }) => {
   // get user session
   const session: any = useSession();
-  if (session.status === "authenticated") {
-    getUserInfo(session);
+  const { dispatch } = useRedux();
+
+  async function fetchUser() { 
+    if (session.status === "authenticated") {
+      const user = await getUserInfo(session);
+      // Set user on redux
+      dispatch(setLoggedInUser(user.data));
+    }
   }
+
+  fetchUser();
   return <>{children}</>;
 };
 
@@ -41,8 +49,6 @@ export async function getUserInfo(session: any) {
 
   if (response.status === 401) {
     SignOut();
-  } else {
-    response && dispatch(setLoggedInUser(response?.data?.data));
   }
 
   return response && response.data;
