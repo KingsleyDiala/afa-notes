@@ -61,3 +61,11 @@ declare module "next-auth" {
     id?: string;
   }
 };
+
+declare global {
+  interface Window {
+    getpaidSetup: (config: any) => void;
+  }
+}
+
+// ... rest of your code

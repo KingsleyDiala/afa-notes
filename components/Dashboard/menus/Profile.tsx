@@ -98,16 +98,7 @@ const Notification: React.FC = () => {
                         </p>
                       </div>
                     </div>
-                    <p className="font-[700] text-[15px] opacity-70 text-black-light">
-                      {user?.businessInfo?.businessName &&
-                      user?.businessInfo?.businessName?.length > 27
-                        ? user?.businessInfo?.businessName
-                            ?.slice(0, 27)
-                            .concat("...")
-                        : user?.businessInfo?.businessName}
-                    </p>
                   </div>
-                  <Divider size={"xs"} className="w-full my-2" />
                   <Link
                     href={"/dashboard"}
                     className="flex items-center justify-between gap-x-2 text-textBody cursor-pointer font-[600] w-[250px] hover:bg-accent-light transition-all ease-in-out duration-200 bg-opacity-2 px-5 py-2 rounded-md"
