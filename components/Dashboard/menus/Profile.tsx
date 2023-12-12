@@ -9,6 +9,8 @@ import Link from "next/link";
 import { RxDashboard } from "react-icons/rx";
 import { useRedux } from "@/helpers/hooks";
 import { BsPersonWorkspace } from "react-icons/bs";
+import { Divider } from "@mantine/core";
+import { MdContactSupport } from "react-icons/md";
 
 // Icons
 import { BiSolidUser } from "react-icons/bi";
@@ -78,17 +80,33 @@ const Notification: React.FC = () => {
                       )}
                       <div>
                         <p className="font-[600] text-textBody">
-                          {user?.personalInfo?.fullname && user?.personalInfo?.fullname?.length > 27 ? user?.personalInfo?.fullname?.slice(0, 27).concat("...") : user?.personalInfo?.fullname}
+                          {user?.personalInfo?.fullname &&
+                          user?.personalInfo?.fullname?.length > 27
+                            ? user?.personalInfo?.fullname
+                                ?.slice(0, 27)
+                                .concat("...")
+                            : user?.personalInfo?.fullname}
                         </p>
                         <p className="font-[400] text-[12px] text-textBody opacity-70">
-                          {user?.personalInfo?.email && user?.personalInfo?.email?.length > 27 ? user?.personalInfo?.email?.slice(0, 27).concat("...") : user?.personalInfo?.email}
+                          {user?.personalInfo?.email &&
+                          user?.personalInfo?.email?.length > 27
+                            ? user?.personalInfo?.email
+                                ?.slice(0, 27)
+                                .concat("...")
+                            : user?.personalInfo?.email}
                         </p>
                       </div>
                     </div>
-                    <p className="font-[700] text-[15px] opacity-60">
-                      {user?.businessInfo?.businessName && user?.businessInfo?.businessName?.length > 27 ? user?.businessInfo?.businessName?.slice(0, 27).concat("...") : user?.businessInfo?.businessName}
+                    <p className="font-[700] text-[15px] opacity-90 text-black-light">
+                      {user?.businessInfo?.businessName &&
+                      user?.businessInfo?.businessName?.length > 27
+                        ? user?.businessInfo?.businessName
+                            ?.slice(0, 27)
+                            .concat("...")
+                        : user?.businessInfo?.businessName}
                     </p>
                   </div>
+                  <Divider size={"xs"} className="w-full my-2" />
                   <Link
                     href={"/dashboard"}
                     className="flex items-center justify-between gap-x-2 text-textBody cursor-pointer font-[600] w-[250px] hover:bg-accent-light transition-all ease-in-out duration-200 bg-opacity-2 px-5 py-2 rounded-md"
@@ -103,6 +121,14 @@ const Notification: React.FC = () => {
                   >
                     <p>Workspace </p>
                     <BsPersonWorkspace size={21} />
+                  </Link>
+
+                  <Link
+                    href={"/contact"}
+                    className="flex items-center justify-between gap-x-2 text-textBody cursor-pointer font-[600] w-[250px] hover:bg-accent-light transition-all ease-in-out duration-200 bg-opacity-2 px-5 py-2 rounded-md"
+                  >
+                    <p>Support </p>
+                    <MdContactSupport size={21} />
                   </Link>
 
                   <div

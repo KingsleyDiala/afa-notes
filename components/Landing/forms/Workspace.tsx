@@ -32,6 +32,13 @@ const Workspace: React.FC<WorkspaceProps> = ({ }) => {
   const router = useRouter();
 
 
+  // If user undefined, redirect to dasboard
+  useEffect(() => {
+    if (!user) {
+      router.push('/dashboard');
+    }
+  }, []);
+
   // HANDLE SUBMIT WORKSPACE
   const handleSubmitWorkspace = (workspace: LoggedInUserType) => {
     // Display loading
