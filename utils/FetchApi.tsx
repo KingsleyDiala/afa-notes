@@ -37,7 +37,6 @@ const FetchApi = ({ children }: { children: ReactNode }) => {
 export default FetchApi;
 
 export async function getUserInfo(session: any) {
-  const { dispatch } = useRedux();
   // RefreshToken for communication with api
   const refreshToken: string = session.data?.user.refreshToken;
   // Set Authorization token
