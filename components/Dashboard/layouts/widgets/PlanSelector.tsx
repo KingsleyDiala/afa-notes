@@ -138,13 +138,15 @@ const MyComponent: React.FC<Props> = (
 
         return () => clearTimeout(timeout);
       } else {
-        makePayment({
+        await makePayment({
           personalEmail: user?.personalInfo?.email,
           personalFullName: user?.personalInfo?.fullname,
-          planId: planToChange,
           personalPhoneNumber: user?.personalInfo?.personalNumber,
+          planId: planToChange,
           refreshToken: session?.data?.user?.refreshToken,
         });
+        setSelected(planToChange);
+
       }
     } else {
       toast.error("You do not have permission to change the plan.");
