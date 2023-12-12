@@ -175,7 +175,7 @@ export default function Profile() {
 
   return (
     <Box
-      className="relative"
+      className="relative h-fit"
       component="form"
       onSubmit={form.onSubmit((values) => handleFormSubmit(values))}
     >
@@ -189,12 +189,12 @@ export default function Profile() {
         className="w-full mb-7 lg:max-w-[840px]"
         size={"xs"}
       />
-      <div className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-5 sm:gap-y-10 lg:gap-x-10">
+      <div className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-8 sm:gap-y-10 lg:gap-x-10 opacity-90">
         <TextInput
           label="Full name"
           placeholder="William Jones"
           {...form.getInputProps("fullName")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
         />
@@ -203,7 +203,7 @@ export default function Profile() {
           label="Display name"
           placeholder="William Jones"
           {...form.getInputProps("displayName")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
         />
@@ -212,7 +212,7 @@ export default function Profile() {
           label="Email"
           placeholder="Enter Email"
           {...form.getInputProps("email")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
           disabled
@@ -220,7 +220,7 @@ export default function Profile() {
 
         <Select
           radius={"md"}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           label="Status"
           size="lg"
           data={statusData}
@@ -241,7 +241,7 @@ export default function Profile() {
           label="Phone"
           placeholder="Enter Phone number"
           {...form.getInputProps("phone")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
         />
@@ -250,7 +250,7 @@ export default function Profile() {
           label="Address"
           placeholder="Enter Address"
           {...form.getInputProps("street")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
         />
@@ -259,7 +259,7 @@ export default function Profile() {
           label="City"
           placeholder="Enter City"
           {...form.getInputProps("city")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
         />
@@ -268,7 +268,7 @@ export default function Profile() {
           label="State"
           placeholder="Enter State (optional)"
           {...form.getInputProps("state")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
         />
@@ -277,7 +277,7 @@ export default function Profile() {
           label="Zip Code"
           placeholder="Enter Zip code or Postcode"
           {...form.getInputProps("zipCode")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
         />
@@ -286,7 +286,7 @@ export default function Profile() {
           data={countries}
           label="Country"
           placeholder="Select your country"
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
           searchable
@@ -303,12 +303,12 @@ export default function Profile() {
         size={"xs"}
       />
 
-      <div className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-5 sm:gap-y-10 lg:gap-x-10">
+      <div className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-8 sm:gap-y-10 lg:gap-x-10 opacity-90">
         <TextInput
           label="Business name"
           placeholder="Enter Business name"
           {...form.getInputProps("businessName")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
           disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
@@ -318,7 +318,7 @@ export default function Profile() {
           label="Business domain"
           placeholder="Enter Business domain"
           {...form.getInputProps("businessDomain")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
           disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
@@ -328,7 +328,7 @@ export default function Profile() {
           label="Business Tax ID"
           placeholder="Enter Business Tax ID"
           {...form.getInputProps("businessTaxId")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
           disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
@@ -338,7 +338,7 @@ export default function Profile() {
           label="Business Phone"
           placeholder="Enter Business Phone"
           {...form.getInputProps("businessPhone")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
           disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
@@ -348,7 +348,7 @@ export default function Profile() {
           label="Business Address"
           placeholder="Enter Business address"
           {...form.getInputProps("businessStreet")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
           disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
@@ -358,7 +358,7 @@ export default function Profile() {
           label="City"
           placeholder="Enter City"
           {...form.getInputProps("businessCity")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
           disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
@@ -368,7 +368,7 @@ export default function Profile() {
           label="State"
           placeholder="Enter State (optional)"
           {...form.getInputProps("businessState")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
           disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
@@ -378,7 +378,7 @@ export default function Profile() {
           label="Zip Code"
           placeholder="Enter Zip code or Post code"
           {...form.getInputProps("businessZipCode")}
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
           disabled={user?.personalInfo?.role === "admin" || user?.personalInfo?.role === "superadmin" ? false : true}
@@ -388,7 +388,7 @@ export default function Profile() {
           data={countries}
           label="Country"
           placeholder="Select Enter country"
-          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px]"
+          className="sm:min-w-[320px] rounded-lg lg:min-w-[400px] mb-5 sm:mb-0"
           size="lg"
           radius={"md"}
           searchable

@@ -70,7 +70,6 @@ const options: NextAuthOptions = {
           apiToken: credentials?.token,
           refreshToken: credentials?.refreshToken,
         };
-        console.log(user);
         return Promise.resolve(user);
       },
     }),
