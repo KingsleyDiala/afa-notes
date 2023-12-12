@@ -1,11 +1,9 @@
 'use client';
 import React from "react";
-import { Avatar } from "@mantine/core";
 import { IoIosArrowForward } from "react-icons/io";
 import { LoggedInUserType } from "@/types";
 import Image from "next/image";
 import { toast } from "sonner";
-import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { ApiCore } from "@/helpers/api/apiCore";
 import { useRedux } from "@/helpers/hooks";

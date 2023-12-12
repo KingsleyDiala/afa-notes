@@ -189,7 +189,7 @@ export default function Profile() {
         className="w-full mb-7 lg:max-w-[840px]"
         size={"xs"}
       />
-      <div className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-5 sm:gap-y-10 lg:gap-x-10">
+      <div className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-5 sm:gap-y-10 lg:gap-x-10 opacity-90">
         <TextInput
           label="Full name"
           placeholder="William Jones"
@@ -303,7 +303,7 @@ export default function Profile() {
         size={"xs"}
       />
 
-      <div className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-5 sm:gap-y-10 lg:gap-x-10">
+      <div className="relative sm:flex flex-wrap items-center gap-x-5 gap-y-5 sm:gap-y-10 lg:gap-x-10 opacity-90">
         <TextInput
           label="Business name"
           placeholder="Enter Business name"
