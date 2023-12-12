@@ -165,7 +165,6 @@ function Login() {
         });
 
         router.push("/dashboard");
-        dispatch(setLoading(false));
 
       } catch (error) {
         toast.error("Something went wrong");
@@ -368,16 +367,16 @@ function Login() {
                 {...stepTwo.getInputProps("otpCode")}
               />
             </Group>
-            <div className="flex justify-start items-center w-full sm:flex-col gap-x-4">
+            <div className="flex justify-start items-center w-full sm:flex-col gap-x-4 mt-10 sm:mt-0">
               <button
-                className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent mt-[30px] transition-all duration-[.2s] ease-in sm:w-full"
+                className="border-[2px] w-full px-[30px] py-[15px] rounded-md border-accent text-primary text-[16px] bg-accent sm:mt-[30px] transition-all duration-[.2s] ease-in sm:w-full"
                 type="submit"
               >
                 Next
               </button>
 
               <div
-                className="border-[2px] cursor-pointer w-full px-[30px] py-[12px] rounded-md border-accent text-accent text-[16px] mt-[15px] transition-all duration-[.2s] ease-in sm:w-full flex justify-center items-center"
+                className="border-[2px] cursor-pointer w-full px-[30px] py-[12px] rounded-md border-accent text-accent text-[16px] sm:mt-[15px] transition-all duration-[.2s] ease-in sm:w-full flex justify-center items-center"
                 onClick={() => handleResendOtp()}
               >
                 Resend Otp

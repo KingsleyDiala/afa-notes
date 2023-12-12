@@ -11,6 +11,7 @@ import { useRedux } from "@/helpers/hooks";
 import { BsPersonWorkspace } from "react-icons/bs";
 import { Divider } from "@mantine/core";
 import { MdContactSupport } from "react-icons/md";
+import { VscFeedback } from "react-icons/vsc";
 
 // Icons
 import { BiSolidUser } from "react-icons/bi";
@@ -97,7 +98,7 @@ const Notification: React.FC = () => {
                         </p>
                       </div>
                     </div>
-                    <p className="font-[700] text-[15px] opacity-90 text-black-light">
+                    <p className="font-[700] text-[15px] opacity-70 text-black-light">
                       {user?.businessInfo?.businessName &&
                       user?.businessInfo?.businessName?.length > 27
                         ? user?.businessInfo?.businessName
@@ -122,6 +123,14 @@ const Notification: React.FC = () => {
                     <p>Workspace </p>
                     <BsPersonWorkspace size={21} />
                   </Link>
+
+                  {/* <Link
+                    href={"/contact"}
+                    className="flex items-center justify-between gap-x-2 text-textBody cursor-pointer font-[600] w-[250px] hover:bg-accent-light transition-all ease-in-out duration-200 bg-opacity-2 px-5 py-2 rounded-md"
+                  >
+                    <p>Feedback </p>
+                    <VscFeedback size={21} />
+                  </Link> */}
 
                   <Link
                     href={"/contact"}
