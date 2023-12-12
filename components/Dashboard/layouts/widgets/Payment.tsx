@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { SiVisa, SiMastercard, SiAmericanexpress, SiDiscover } from 'react-icons/si';
 import { FaCreditCard } from 'react-icons/fa'; // Importing from Font Awesome collection
 import { CiEdit } from 'react-icons/ci';
@@ -18,6 +18,7 @@ const Payment:React.FC = () => {
 
     // Get the current plan subscription
     const currentPlanId: string = user?.payment?.billingInfo?.billingId?.planId;
+    const [selected, setSelected] = useState(currentPlanId);
 
     // check if it's a free plan
     const isPaidPlan: boolean = user?.payment?.billingInfo?.billingId.planId !== "afa_free";
@@ -44,6 +45,7 @@ const Payment:React.FC = () => {
             personalPhoneNumber: user?.personalInfo?.personalNumber,
             refreshToken: session.data?.user.refreshToken, // Ensure session data is available
         });
+        setSelected(currentPlanId);
     };
 
 
