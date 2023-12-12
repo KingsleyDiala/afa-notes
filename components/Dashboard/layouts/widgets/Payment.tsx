@@ -3,13 +3,21 @@ import { SiVisa, SiMastercard, SiAmericanexpress, SiDiscover } from 'react-icons
 import { FaCreditCard } from 'react-icons/fa'; // Importing from Font Awesome collection
 import { CiEdit } from 'react-icons/ci';
 import { useRedux } from "@/helpers/hooks";
+import {makePayment} from "@/components/Dashboard/layouts/widgets/flutterwaves";
+import {useSession} from "next-auth/react";
 
 const Payment:React.FC = () => {
+    // Refresh token
+    const session: any = useSession();
+
     // initialize state management
     const { selector } = useRedux();
 
     // grab all the payment history
     const user: any = selector((state) => state.App.Auth.loggedInUser);
+
+    // Get the current plan subscription
+    const currentPlanId: string = user?.payment?.billingInfo?.billingId?.planId;
 
     // check if it's a free plan
     const isPaidPlan: boolean = user?.payment?.billingInfo?.billingId.planId !== "afa_free";
@@ -26,6 +34,18 @@ const Payment:React.FC = () => {
 
         return `${day}${relevantSuffix} ${month} ${year}`;
     };
+
+    // Updated makePayment function call with necessary parameters
+    const handlePaymentUpdate = () => {
+        makePayment({
+            personalEmail: user?.personalInfo?.email,
+            personalFullName: user?.personalInfo?.fullName,
+            planId: currentPlanId, // Make sure this variable is defined and updated accordingly
+            personalPhoneNumber: user?.personalInfo?.personalNumber,
+            refreshToken: session.data?.user.refreshToken, // Ensure session data is available
+        });
+    };
+
 
     const renderCardIcon = () => {
         const cardType = user?.payment?.cardInfo?.cardType;
@@ -57,10 +77,12 @@ const Payment:React.FC = () => {
                     </span>
                     <p className="opacity-80 xs:text-[18px]">{user?.payment?.cardInfo?.last4Digits}</p>
                 </div>
-                <div className="w-full">
-                    <p className="cursor-pointer text-accent underline flex items-center justify-center gap-x-2 text-[19px]">
+                <div>
+                    <button
+                        onClick={handlePaymentUpdate}
+                        className="cursor-pointer text-accent underline flex items-center justify-center gap-x-2 text-[19px]">
                         Update Payment Method <CiEdit className="text-[25px] xs:text-[30px]" />
-                    </p>
+                    </button>
                 </div>
                 <p className="text-[20px] text-textBody xs:text-[22px]">Next billing date</p>
                 <p className="font-[700] text-accent xs:text-[18px] opacity-80">{formatDate(new Date(user?.payment?.billingInfo?.next))}</p>

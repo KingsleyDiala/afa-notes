@@ -109,12 +109,7 @@ const MyComponent: React.FC<Props> = (
 
             if (response.status === 200) {
               dispatch(setLoggedInUser(response?.data?.data));
-
               setSelected(planToChange);
-
-              const updatedPlanId: string =
-                response?.data?.data?.payment?.billingInfo?.billingId?.planId;
-              setSelected(updatedPlanId);
 
               // Display notification
               toast.success(response?.data?.message);
@@ -138,7 +133,7 @@ const MyComponent: React.FC<Props> = (
 
         return () => clearTimeout(timeout);
       } else {
-        await makePayment({
+        makePayment({
           personalEmail: user?.personalInfo?.email,
           personalFullName: user?.personalInfo?.fullname,
           personalPhoneNumber: user?.personalInfo?.personalNumber,
@@ -146,7 +141,7 @@ const MyComponent: React.FC<Props> = (
           refreshToken: session?.data?.user?.refreshToken,
         });
         setSelected(planToChange);
-
+        setPlanToChange(planToChange);
       }
     } else {
       toast.error("You do not have permission to change the plan.");
