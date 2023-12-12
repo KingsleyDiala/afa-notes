@@ -58,9 +58,40 @@ const Notification: React.FC = () => {
             >
               <Popover.Panel className="absolute -right-0 z-10 mt-3 w-screen max-w-sm transform px-4 sm:px-0 lg:max-w-[400px] h-fit bg-primary">
                 <div className="flex flex-col gap-y-2 items-center justify-center px-3 py-2 rounded-lg bg-primary right-0 z-[10] absolute shadow-[0px_2px_5px_1px_rgba(0,0,0,0.1)]">
+                  <div className="flex flex-col items-start justify-center gap-y-2 w-[250px] py-2 px-2 select-none">
+                    <p className="font-[800] text-[13px] opacity-70">ACCOUNT</p>
+                    <div className="flex items-center gap-x-3">
+                      {image !== "undefined?0" &&
+                      image !== null &&
+                      image !== undefined ? (
+                        <Image
+                          key={key}
+                          src={image}
+                          alt="Profile Picture"
+                          width={30}
+                          height={30}
+                          priority
+                          className="rounded-full"
+                        />
+                      ) : (
+                        <BiSolidUser size={30} className="opacity-[0.8]" />
+                      )}
+                      <div>
+                        <p className="font-[600] text-textBody">
+                          {user?.personalInfo?.fullname && user?.personalInfo?.fullname?.length > 27 ? user?.personalInfo?.fullname?.slice(0, 27).concat("...") : user?.personalInfo?.fullname}
+                        </p>
+                        <p className="font-[400] text-[12px] text-textBody opacity-70">
+                          {user?.personalInfo?.email && user?.personalInfo?.email?.length > 27 ? user?.personalInfo?.email?.slice(0, 27).concat("...") : user?.personalInfo?.email}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="font-[700] text-[15px] opacity-60">
+                      {user?.businessInfo?.businessName && user?.businessInfo?.businessName?.length > 27 ? user?.businessInfo?.businessName?.slice(0, 27).concat("...") : user?.businessInfo?.businessName}
+                    </p>
+                  </div>
                   <Link
                     href={"/dashboard"}
-                    className="flex items-center justify-between gap-x-2 text-textBody cursor-pointer font-[600] w-[200px] hover:bg-accent-light transition-all ease-in-out duration-200 bg-opacity-2 px-5 py-2 rounded-md"
+                    className="flex items-center justify-between gap-x-2 text-textBody cursor-pointer font-[600] w-[250px] hover:bg-accent-light transition-all ease-in-out duration-200 bg-opacity-2 px-5 py-2 rounded-md"
                   >
                     <p>Dashboard </p>
                     <RxDashboard size={21} />
@@ -68,7 +99,7 @@ const Notification: React.FC = () => {
 
                   <Link
                     href={"/login/workspace"}
-                    className="flex items-center justify-between gap-x-2 text-textBody cursor-pointer font-[600] w-[200px] hover:bg-accent-light transition-all ease-in-out duration-200 bg-opacity-2 px-5 py-2 rounded-md"
+                    className="flex items-center justify-between gap-x-2 text-textBody cursor-pointer font-[600] w-[250px] hover:bg-accent-light transition-all ease-in-out duration-200 bg-opacity-2 px-5 py-2 rounded-md"
                   >
                     <p>Workspace </p>
                     <BsPersonWorkspace size={21} />
@@ -76,7 +107,7 @@ const Notification: React.FC = () => {
 
                   <div
                     onClick={() => SignOut()}
-                    className="flex items-center justify-between gap-x-2 text-accent cursor-pointer font-[600] w-[200px] hover:bg-accent-light transition-all ease-in-out duration-200 bg-opacity-2 px-5 py-2 rounded-md"
+                    className="flex items-center justify-between gap-x-2 text-accent cursor-pointer font-[600] w-[250px] hover:bg-accent-light transition-all ease-in-out duration-200 bg-opacity-2 px-5 py-2 rounded-md"
                   >
                     <p>Sign Out </p>
                     <GoSignOut size={21} />
