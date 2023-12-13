@@ -15,38 +15,42 @@ export const makePayment = ({ personalEmail, personalFullName, personalPhoneNumb
     customer_name: personalFullName, // personalFullName
     amount: 1.0, // leave this as a default for the purpose of authentication
     currency: "USD", // the currency, leave as it is
-    txref: "txn_" + Date.now(), // leave as it is like this
-    redirect_url: redirectAFAnotesURL,
-    onclose: function () {
-      alert(
-        "You closed the payment modal. If you experienced issues, please try again or contact support."
-      );
-    },
+    txref: "txn_"+ Date.now(), // leave as it is like this
     custom_title: "AFAnotes Card Verification", // leave as it is, it's a custom title
     custom_description: `To ensure that the card belongs to you, we'll perform a quick verification process`, // custom description (leave as it is)
     custom_logo: pathToAfanotesLogo, // AFAnotes logo
     payment_options: "card", // leave as it is, it's only the card option
     callback: function (res) {
-      const result = res.data;
+      const result = res["data"]["transactionobject"];
 
-      if (result.transactionobject.status === "successful") {
+      // Data to be sent in the body of the POST request
+      const flutterwaveHockData = {
+        data: result,
+        planId: paymentPlanId
+      };
+
+      // Headers to be included in the request
+      const headers = {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${refreshToken}`,
+        // Add other headers here
+      };
+
+      // URL to database
+      const SERVER_URL = `https://api.afanotes.com/api/v1/auth/payment-callback`
+
+      if (result.status === "successful") {
         // handle successful payment or verify the payment
-        axios
-          .post("https://api.afanotes.com/api/v1/auth/payment-callback", {
-            data: result["transactionobject"],
-            planId: paymentPlanId,
-            headers: {
-              Authorization: `Bearer ${refreshToken}`,
-            },
-          })
-          .then((response) => {
-            console.log("Payment Response:", response.data);
-          })
-          .catch((error) => {
-            console.error("Error sending payment data to server:", error);
-          });
+        axios.post(SERVER_URL,  { flutterwaveHockData }, { headers: headers },)
+            .then((response) => {
+              // console.log("Payment Response:", response.data.data);
+              window.location.href = redirectAFAnotesURL;
+            })
+            .catch((error) => {
+              // console.error("Error sending payment data to server:", error);
+            });
       } else {
-        console.error("Error initiating payment:", result);
+        // console.error("Error initiating payment:", result);
       }
     },
   };

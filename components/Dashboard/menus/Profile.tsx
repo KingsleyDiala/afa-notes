@@ -81,12 +81,12 @@ const Notification: React.FC = () => {
                       )}
                       <div>
                         <p className="font-[600] text-textBody">
-                          {user?.personalInfo?.fullname &&
-                          user?.personalInfo?.fullname?.length > 27
-                            ? user?.personalInfo?.fullname
+                          {user?.personalInfo?.displayName &&
+                          user?.personalInfo?.displayName?.length > 27
+                            ? user?.personalInfo?.displayName
                                 ?.slice(0, 27)
                                 .concat("...")
-                            : user?.personalInfo?.fullname}
+                            : user?.personalInfo?.displayName}
                         </p>
                         <p className="font-[400] text-[12px] text-textBody opacity-70">
                           {user?.personalInfo?.email &&
