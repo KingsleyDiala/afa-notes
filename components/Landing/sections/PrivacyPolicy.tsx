@@ -17,11 +17,11 @@ const PrivacyPolicy = () => {
                 <div className="flex flex-col space-y-6 lg:w-1/2">
                     <h1 className="text-2xl font-bold">Privacy Policy</h1>
                     <p className="text-gray-600">Effective: December 1, 2023</p>
-                    <p>Afanotes Privacy Policy describes how Afanotes collects, uses, and discloses your information.</p>
+                    <p>AFAnotes Privacy Policy describes how AFAnotes collects, uses, and discloses your information.</p>
                     <p>This Privacy Policy also explains your choices surrounding how we use your personal information, which include how you can object to certain uses of the information and how you can access and update certain information.</p>
                     <p><strong>Here are some important definitions to help you understand our terms and this Privacy Policy:</strong></p>
-                    <p>Afanotes, and our relevant affiliates are referred to as “Afanotes,” “we,” “us,” and “our.”</p>
-                    <p>AFAnotes operates under Coneura LLC as a registered DBA (Doing Business As). Any references to 'AFAnotes' within this Privacy Policy pertain to the activities and practices of the AFAnotes website/product specifically.</p>
+                    <p>AFAnotes, and our relevant affiliates are referred to as “AFAnotes,” “we,” “us,” and “our.”</p>
+                    <p>AFAnotes operates under Coneura Technologies Limited as a Trademark. Any references to 'AFAnotes' within this Privacy Policy pertain to the activities and practices of the AFAnotes website/product specifically.</p>
                     <p>Our public websites, including <a href="https://www.afanotes.com"><u>www.afanotes.com</u></a>, are referred to as the “Website.”</p>
                     <p>Content submitted, posted or modified by users in the Service is organized into separated sections that are referred to as “Workspaces.”</p>
 
@@ -41,7 +41,7 @@ const PrivacyPolicy = () => {
                         <li>Additional Information for California Resident</li>
                         <li>Data Privacy Framework</li>
                         <li>Changes to Our Privacy Policy</li>
-                        <li>Contacting Afanotes</li>
+                        <li>Contacting AFAnotes</li>
                     </ul>
                     <h2 className="text-xl font-bold">1. Information We Collect and Receive</h2>
                     <p>We collect data when you provide it, use our services, or through third-party sources. Here's a breakdown:</p>
@@ -97,7 +97,7 @@ const PrivacyPolicy = () => {
 
                     <h3><strong>C. Information from Other Sources</strong></h3>
                     <p>
-                        We may obtain information about you from other sources, including through third-party services and organizations. For example, if you access our Website or Services through a third-party application, such as a social networking site or a third-party login service, we may collect information about you from that third party that you have made available via your privacy settings. In addition, if you register a Afanotes account or associate a Afanotes account with an email address provisioned by your organization, we may obtain information from third party data enrichment providers to help us to better tailor business-to-business marketing and sales outreach to you.
+                        We may obtain information about you from other sources, including through third-party services and organizations. For example, if you access our Website or Services through a third-party application, such as a social networking site or a third-party login service, we may collect information about you from that third party that you have made available via your privacy settings. In addition, if you register a AFAnotes account or associate a AFAnotes account with an email address provisioned by your organization, we may obtain information from third party data enrichment providers to help us to better tailor business-to-business marketing and sales outreach to you.
                     </p>
 
                     <h2 className="text-xl font-bold">2. How we use your information</h2>
@@ -117,7 +117,7 @@ const PrivacyPolicy = () => {
                     <p>Serve Administrative and Communication Purposes, such as:</p>
                     <ul className="list-disc pl-5">
                         <li>Pursuing legitimate interests, such as research and development (including marketing research), network and information security, and fraud prevention;</li>
-                        <li>Sending communications about new product features, promotions, Afanotes strategic partners, and other news about Afanotes;</li>
+                        <li>Sending communications about new product features, promotions, AFAnotes strategic partners, and other news about AFAnotes;</li>
                         <li>Measuring interest and engagement in our Services, including analyzing your usage of the Services;</li>
                         <li>Developing new products and services and improving the Services;</li>
                         <li>Ensuring internal quality control and safety;</li>
@@ -129,12 +129,12 @@ const PrivacyPolicy = () => {
 
                     <p>
                         <strong>Facilitating Collaboration in a Workspace: </strong>
-                        If you join a Workspace owned by another user or organization, or collaborate with other users on Afanotes, Afanotes may share basic information about you such as your name, email address, profile picture, Workspace name and Workspace ID with the other users or organizations.
+                        If you join a Workspace owned by another user or organization, or collaborate with other users on AFAnotes, AFAnotes may share basic information about you such as your name, email address, profile picture, Workspace name and Workspace ID with the other users or organizations.
                     </p>
 
                     <p>
                         <strong>Managing Workspaces for Organizations: </strong>
-                        If you register a Afanotes account or associate a Afanotes account with an email address provisioned by your organization, Afanotes will not share information about you and any Workspaces owned or managed by you with your organization. Such information could include your name, email address, and profile picture, as well as the Workspace name, Workspace ID, membership size, creation date of your Workspace, email address, and content within your Workspace with your organization.
+                        If you register a AFAnotes account or associate a AFAnotes account with an email address provisioned by your organization, AFAnotes will not share information about you and any Workspaces owned or managed by you with your organization. Such information could include your name, email address, and profile picture, as well as the Workspace name, Workspace ID, membership size, creation date of your Workspace, email address, and content within your Workspace with your organization.
                     </p>
 
                     <p>
@@ -177,7 +177,7 @@ const PrivacyPolicy = () => {
                     <h2 className="text-xl font-bold">3. Disclosing your information</h2>
                     <p>We may disclose your information to various categories of third parties for several reasons as detailed below:</p>
 
-                    <p><strong>Service Providers: </strong>We may disclose information we collect about you to our third-party service providers. The categories of service providers to whom we entrust your information include service providers for: (i) the provision of the Services; (ii) the provision of information, products, and other services you have requested, including Non-Afanotes Services as that term is defined in the Agreement; (iii) marketing and advertising; (iv) payment and transaction processing; (v) customer service activities; (vi) the provision of IT and related services; and (vii) fraud prevention and user authentication.</p>
+                    <p><strong>Service Providers: </strong>We may disclose information we collect about you to our third-party service providers. The categories of service providers to whom we entrust your information include service providers for: (i) the provision of the Services; (ii) the provision of information, products, and other services you have requested, including Non-AFAnotes Services as that term is defined in the Agreement; (iii) marketing and advertising; (iv) payment and transaction processing; (v) customer service activities; (vi) the provision of IT and related services; and (vii) fraud prevention and user authentication.</p>
                     <p><strong>Business Partners: </strong>At your request, we may provide information to business partners to provide you with a product or service of interest to you. We may also provide information to business partners with whom we jointly offer products or services.</p>
                     <p><strong>Affiliates: </strong>We may disclose information to our affiliated entities, who are under common ownership and/or control with us.</p>
                     <p><strong>Advertising Partners: </strong>We do not disclose or use your information to advertise any third party’s products or services via the Services. However, we may disclose your information to third-party advertising partners to market our own Services and grow our Services’ user base, such as to provide targeted marketing about our own Services via third-party services.</p>
@@ -225,7 +225,7 @@ const PrivacyPolicy = () => {
                     <h2 className="text-xl font-bold">12. Changes To This Privacy Policy</h2>
                     <p>We may revise this Privacy Policy from time to time in our sole discretion. If there are any material changes to this Privacy Policy, we will notify you as required by applicable law. You understand and agree that you will be deemed to have accepted the updated Privacy Policy if you continue to use the Services after the new Privacy Policy takes effect.</p>
 
-                    <h2 className="text-xl font-bold">13. Contacting Afanotes</h2>
+                    <h2 className="text-xl font-bold">13. Contacting AFAnotes</h2>
                     <p>If you have any questions about our privacy practices or this Privacy Policy, please contact us at: <a href="mailto:contact@afanotes.com"><u>contact@afanotes.com</u></a>.</p>
 
 
