@@ -25,7 +25,7 @@ const Downloads = ({ scroll }: any) => {
             Android Devices
           </h1>
           <p className="text-[16px] text-center text-primary sm:text-[22px] lg:text-start lg:w-[80%]">
-            AFANotes makes integration fast and simple with one uniform
+            AFAnotes makes integration fast and simple with one uniform
             application compatible with both iOS and Android devices. So, you
             can start sending notes in seconds.
           </p>

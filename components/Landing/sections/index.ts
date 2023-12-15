@@ -9,6 +9,5 @@ export { default as AppOS } from './AppOS';
 export { default as Pricing } from './Pricing';
 export { default as CTA } from './CTA';
 export { default as Testimonials } from './Testimonials';
-export { default as Header2 } from './Header2';
 export { default as Contact } from './Contact';
 export { default as Signup } from './Signup';
