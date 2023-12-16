@@ -386,7 +386,7 @@ const MyComponent: React.FC<Props> = (
       >
         <div className="bg-primary py-4 w-[90vw] h-fit sm:p-6 md:py-7 sm:w-[400px] flex flex-col items-center relative justify-center gap-y-4 overflow-hidden">
           <h3 className="font-[500] text-center text-[17px] xs:text-[18px] sm:text-[20px] opacity-90">
-            Your plan will be cancelled.
+            Your plan will be cancelled
           </h3>
           <div className="flex flex-col items-center justify-center gap-y-3 w-full">
             <button
