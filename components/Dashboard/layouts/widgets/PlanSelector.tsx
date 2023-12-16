@@ -59,7 +59,7 @@ const MyComponent: React.FC<Props> = (
   const api = new ApiCore();
 
   const currentPlan: string = user?.payment?.billingInfo?.billingId?.planId;
-  const [selected, setSelected] = useState<string>(currentPlan);
+  const [selectedPlan, setSelectedPlan] = useState<string>(user?.payment?.billingInfo?.billingId?.planId);
   const [loading, setLoading] = useState<boolean>(false);
 
   // Subscription confirmation modal
@@ -106,7 +106,7 @@ const MyComponent: React.FC<Props> = (
 
             if (response.status === 200) {
               dispatch(setLoggedInUser(response?.data?.data));
-              setSelected(planToChange);
+              setSelectedPlan(planToChange);
 
               // Display notification
               toast.success(response?.data?.message);
@@ -114,7 +114,7 @@ const MyComponent: React.FC<Props> = (
               // close modal
               closeConfirmation();
             } else {
-              setSelected(currentSubscription);
+              setSelectedPlan(currentSubscription);
               setPlanToChange(currentSubscription);
               // Display notification
               toast.warning(response);
@@ -136,7 +136,7 @@ const MyComponent: React.FC<Props> = (
           personalPhoneNumber: user?.personalInfo?.personalNumber,
           planId: planToChange
         });
-        setSelected(planToChange);
+        setSelectedPlan(planToChange);
         setPlanToChange(planToChange);
       }
     } else {
@@ -222,7 +222,7 @@ const MyComponent: React.FC<Props> = (
         makePayment({
           personalEmail: user?.personalInfo?.email,
           personalFullName: user?.personalInfo?.fullName,
-          planId: currentPlan,
+          planId: selectedPlan,
           personalPhoneNumber: user?.personalInfo?.personalNumber
         });
       }
@@ -242,8 +242,6 @@ const MyComponent: React.FC<Props> = (
   };
 
   useEffect(() => {
-    // Set selected plan to current plan
-    setSelected(user?.payment?.billingInfo?.billingId?.planId);
     // Dynamically load the Flutterwave script when the component mounts
     const script = document.createElement("script");
     script.src =
@@ -256,7 +254,7 @@ const MyComponent: React.FC<Props> = (
     <div className="flex flex-col gap-y-5 items-start justify-center w-[100%] h-fit px-3 md:px-7 py-7 bg-primary rounded-lg">
       <h3 className="font-[600] text-[22px] text-left">Current Plan</h3>
       <RadioGroup
-        value={selected}
+        value={currentPlan}
         onChange={(value) => promptChangeConfirmation(value)}
         className={"w-full"}
       >
@@ -354,7 +352,7 @@ const MyComponent: React.FC<Props> = (
           <h3 className="font-[500] text-center text-[17px] xs:text-[18px] sm:text-[20px] opacity-90">
             Your plan will be changed to{" "}
             {planToChange?.toUpperCase().split("_").join(" ") ||
-              currentPlan?.toUpperCase().split("_").join(" ")}
+              selectedPlan?.toUpperCase().split("_").join(" ")}
           </h3>
           <div className="flex flex-col items-center justify-center gap-y-3 w-full">
             <button
