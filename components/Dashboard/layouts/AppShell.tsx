@@ -1,13 +1,9 @@
 'use client';
-import React, { ReactNode } from 'react';
-import {
-  Header as Topbar,
-  Sidebar,
-  MobileTopbar,
-} from "@/components/Dashboard/layouts";
+import React, {ReactNode} from 'react';
+import {Header as Topbar, MobileTopbar, Sidebar,} from "@/components/Dashboard/layouts";
 
 // Component
-import { AppShell as Shell, Navbar, Header } from "@mantine/core";
+import {AppShell as Shell, Header, Navbar} from "@mantine/core";
 
 interface AppShellProps {
   children: ReactNode;

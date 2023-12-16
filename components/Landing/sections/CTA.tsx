@@ -5,7 +5,7 @@ import Image from "next/image";
 import Logo from "../../../public/images/Afanotes logo.png";
 
 // Components
-import { BasicButton } from "../buttons";
+import {BasicButton} from "../buttons";
 
 const CTA = () => {
   return (

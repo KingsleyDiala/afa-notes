@@ -1,18 +1,18 @@
 'use client'
 
-import React, { useState, useEffect } from 'react';
-import { ApiCore } from '@/helpers/api/apiCore';
+import React, {useEffect, useState} from 'react';
+import {ApiCore} from '@/helpers/api/apiCore';
 
 // import Types
-import { UsersType } from "@/types";
+import {UsersType} from "@/types";
 
 // Hooks
-import { useRedux } from "@/helpers/hooks";
-import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
+import {useRedux} from "@/helpers/hooks";
+import {setLoggedInUser} from "@/redux/Auth/AuthReducer";
 
 // Component
-import { RadioGroup } from "@headlessui/react";
-import { toast } from 'sonner';
+import {RadioGroup} from "@headlessui/react";
+import {toast} from 'sonner';
 
 // Icon
 

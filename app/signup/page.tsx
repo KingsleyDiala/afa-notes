@@ -1,9 +1,8 @@
-
 import React from 'react';
-import { Signup as SignupSection } from '@/components/Landing/sections';
-import { Metadata } from 'next';
-import { getServerSession } from 'next-auth';
-import { redirect } from 'next/navigation';
+import {Signup as SignupSection} from '@/components/Landing/sections';
+import {Metadata} from 'next';
+import {getServerSession} from 'next-auth';
+import {redirect} from 'next/navigation';
 
 export const metadata: Metadata = {
   title: "Sign Up | AFA Notes",

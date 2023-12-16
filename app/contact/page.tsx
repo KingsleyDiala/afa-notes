@@ -3,7 +3,7 @@ import React from "react";
 
 
 // Components
-import { Footer, Header2, Contact as ContactSection } from "@/components/Landing/sections";
+import {Contact as ContactSection, Footer, Header2} from "@/components/Landing/sections";
 
 const Contact = () => {
   return (

@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
-import { SiVisa, SiMastercard, SiAmericanexpress, SiDiscover } from 'react-icons/si';
-import { FaCreditCard } from 'react-icons/fa'; // Importing from Font Awesome collection
-import { CiEdit } from 'react-icons/ci';
-import { useRedux } from "@/helpers/hooks";
+import {SiAmericanexpress, SiDiscover, SiMastercard, SiVisa} from 'react-icons/si';
+import {FaCreditCard} from 'react-icons/fa'; // Importing from Font Awesome collection
+import {CiEdit} from 'react-icons/ci';
+import {useRedux} from "@/helpers/hooks";
 import {makePayment} from "@/components/Dashboard/layouts/widgets/flutterwaves";
 
 const Payment:React.FC = () => {

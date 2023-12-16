@@ -1,9 +1,6 @@
-import { Carousel } from "@mantine/carousel";
-import { useMediaQuery } from "@mantine/hooks";
-import {
-  useMantineTheme,
-  rem,
-} from "@mantine/core";
+import {Carousel} from "@mantine/carousel";
+import {useMediaQuery} from "@mantine/hooks";
+import {rem, useMantineTheme,} from "@mantine/core";
 import React, {ReactNode} from "react";
 
 interface CardCarouselProps {

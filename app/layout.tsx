@@ -1,6 +1,6 @@
 import "../public/styles/globals.css";
 import "../public/fonts/inter/inter.css";
-import type { Metadata } from "next";
+import type {Metadata} from "next";
 import Providers from "./Providers"
 
 export const metadata: Metadata = {

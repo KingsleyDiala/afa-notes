@@ -1,7 +1,7 @@
-import React, {useState} from 'react';
-import { CiEdit } from 'react-icons/ci';
+import React from 'react';
+import {CiEdit} from 'react-icons/ci';
 import Link from 'next/link';
-import { useRedux } from "@/helpers/hooks";
+import {useRedux} from "@/helpers/hooks";
 
 const BillingInfo: React.FC = () => {
     // initialize state management

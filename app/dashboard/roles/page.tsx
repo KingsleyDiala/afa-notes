@@ -3,7 +3,7 @@ import React from 'react';
 
 // Component
 import RolesTable from '@/components/Dashboard/tables/RolesTable';
-import { ComponentOverlay } from '@/components/Landing/overlays';
+import {ComponentOverlay} from '@/components/Landing/overlays';
 
 // Hooks
 import {useRedux} from '@/helpers/hooks';

@@ -1,14 +1,14 @@
 "use client";
-import React, { useRef } from "react";
+import React, {useRef} from "react";
 import Image from "next/image";
 
 // Components
-import { Divider } from "@mantine/core";
-import { BasicButton, ArrowLeft, ArrowRight } from "../buttons";
+import {Divider} from "@mantine/core";
+import {ArrowLeft, ArrowRight, BasicButton} from "../buttons";
 
 // Icons
-import { AiFillCheckCircle } from "react-icons/ai";
-import { PiChatsLight } from "react-icons/pi";
+import {AiFillCheckCircle} from "react-icons/ai";
+import {PiChatsLight} from "react-icons/pi";
 
 const Pricing = ({ scroll }: any) => {
   const scrollContainer = useRef<HTMLDivElement>(null);

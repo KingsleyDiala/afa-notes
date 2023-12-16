@@ -1,11 +1,11 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import { useSession } from "next-auth/react";
-import { BasicButton } from "../buttons";
-import { Divider, Group } from "@mantine/core";
-import { Message, Notification } from "@/components/Dashboard/notifications";
-import { Profile } from "@/components/Dashboard/menus";
+import {useSession} from "next-auth/react";
+import {BasicButton} from "../buttons";
+import {Divider, Group} from "@mantine/core";
+import {Message, Notification} from "@/components/Dashboard/notifications";
+import {Profile} from "@/components/Dashboard/menus";
 
 const HeaderRight: React.FC = () => {
   const { data: session } = useSession();

@@ -1,14 +1,14 @@
 'use client'
-import React, {useState, useRef, ChangeEvent, useEffect} from 'react';
+import React, {ChangeEvent, useEffect, useRef, useState} from 'react';
 import Image from 'next/image';
-import { DeleteImage } from '../buttons';
-import { BiSolidUser } from 'react-icons/bi';
-import { ApiCore } from '@/helpers/api/apiCore';
-import { toast } from 'sonner';
-import { ComponentOverlay } from '@/components/Landing/overlays';
-import { useRedux } from '@/helpers/hooks';
-import { setLoggedInUser } from '@/redux/Auth/AuthReducer';
-import { FaCamera } from 'react-icons/fa';
+import {DeleteImage} from '../buttons';
+import {BiSolidUser} from 'react-icons/bi';
+import {ApiCore} from '@/helpers/api/apiCore';
+import {toast} from 'sonner';
+import {ComponentOverlay} from '@/components/Landing/overlays';
+import {useRedux} from '@/helpers/hooks';
+import {setLoggedInUser} from '@/redux/Auth/AuthReducer';
+import {FaCamera} from 'react-icons/fa';
 
 
 // Instantiate ApiCore

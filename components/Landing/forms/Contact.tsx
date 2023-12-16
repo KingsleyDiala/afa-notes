@@ -1,19 +1,14 @@
 "use client";
-import React, { useState } from "react";
+import React, {useState} from "react";
 
 // Components
-import {
-  useForm,
-  isNotEmpty,
-  isEmail,
-  hasLength,
-} from "@mantine/form";
-import { TextInput, Textarea, Box, Select } from "@mantine/core";
-import { ComponentOverlay } from "../overlays";
+import {hasLength, isEmail, isNotEmpty, useForm,} from "@mantine/form";
+import {Box, Select, Textarea, TextInput} from "@mantine/core";
+import {ComponentOverlay} from "../overlays";
 
 // Data
 import countries from "@/constants/Landing/countries";
-import { api } from "@/utils/FetchApi";
+import {api} from "@/utils/FetchApi";
 import {toast} from 'sonner';
 
 // Types

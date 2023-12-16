@@ -1,13 +1,9 @@
 "use client";
 import React from "react";
-import { ScrollToTop } from "@/components/Landing/buttons";
+import {ScrollToTop} from "@/components/Landing/buttons";
 
 // Components
-import {
-  PrivacyPolicy as PrivacyPolicySection,
-  Footer,
-  Header2,
-} from "@/components/Landing/sections";
+import {Footer, Header2, PrivacyPolicy as PrivacyPolicySection,} from "@/components/Landing/sections";
 
 const PrivacyPolicy = () => {
   return (

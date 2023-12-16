@@ -1,13 +1,12 @@
 "use client";
-import React from "react";
-import { Popover, Transition } from "@headlessui/react";
-import { Fragment } from "react";
-import { Indicator } from "@mantine/core";
+import React, {Fragment} from "react";
+import {Popover, Transition} from "@headlessui/react";
+import {Indicator} from "@mantine/core";
 import NotificationCard from "@/components/Landing/cards/NotificationCard";
 
 // Icons
-import { BsBell } from "react-icons/bs";
-import { Empty } from "@/components/Landing/cards";
+import {BsBell} from "react-icons/bs";
+import {Empty} from "@/components/Landing/cards";
 
 // Types
 type NotificationType = { name: string; description: string; };

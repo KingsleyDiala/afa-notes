@@ -1,5 +1,4 @@
-import  store from "@/redux/store";
-import { RootState } from "@/redux/store";
+import store, {RootState} from "@/redux/store";
 
 type Selector<T> = (state: RootState) => T;
 

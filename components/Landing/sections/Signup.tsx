@@ -1,21 +1,21 @@
 'use client'
 // Hooks
-import React, { useState } from 'react';
-import { useRedux } from '@/helpers/hooks';
+import React from 'react';
+import {useRedux} from '@/helpers/hooks';
 
 
 // Components
 import Image from "next/image";
-import { Signup as SignupFrom } from '../forms';
+import {Signup as SignupFrom} from '../forms';
 import Link from 'next/link';
-import { Transition } from '@mantine/core';
+import {Transition} from '@mantine/core';
 
 // Assets
 import logo from '../../../public/images/afa-note-logo.png'
-import { BiSolidEnvelope } from 'react-icons/bi';
-import { SiGnuprivacyguard } from 'react-icons/si';
-import { BsBuildingsFill } from 'react-icons/bs';
-import { FaUserCircle } from 'react-icons/fa';
+import {BiSolidEnvelope} from 'react-icons/bi';
+import {SiGnuprivacyguard} from 'react-icons/si';
+import {BsBuildingsFill} from 'react-icons/bs';
+import {FaUserCircle} from 'react-icons/fa';
 
 const Signup = () => {
   const { selector, dispatch } = useRedux()

@@ -1,6 +1,6 @@
 'use client';
-import { LoadingOverlay } from "@mantine/core";
-import { Transition } from "@headlessui/react";
+import {LoadingOverlay} from "@mantine/core";
+import {Transition} from "@headlessui/react";
 
 const customLoader = (
   <svg

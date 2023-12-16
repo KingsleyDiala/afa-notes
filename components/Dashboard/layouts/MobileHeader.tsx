@@ -1,26 +1,25 @@
 'use client'
-import React, { useState } from 'react';
+import React, {useState} from 'react';
 import SignOut from '@/auth/utils/SignOut';
 
 // Hooks
-import { useClickOutside } from '@mantine/hooks';
-import { usePathname } from 'next/navigation';
+import {useClickOutside} from '@mantine/hooks';
+import {usePathname} from 'next/navigation';
 
 // Component
 import Image from "next/image";
 import Link from 'next/link';
-import { Transition } from "@mantine/core";
+import {Transition} from "@mantine/core";
 
 // Assets
 import logo from '../../../public/images/afa-note-logo.png';
 
 // Icons
-import { TfiReceipt } from 'react-icons/tfi';
-import { BsPersonGear } from 'react-icons/bs';
-import { VscUngroupByRefType } from 'react-icons/vsc';
-import { AiOutlineUsergroupAdd, AiOutlineArrowRight } from "react-icons/ai";
-import { HiOutlineMenuAlt2 } from "react-icons/hi";
-import { BsPersonWorkspace } from "react-icons/bs";
+import {TfiReceipt} from 'react-icons/tfi';
+import {BsPersonGear, BsPersonWorkspace} from 'react-icons/bs';
+import {VscUngroupByRefType} from 'react-icons/vsc';
+import {AiOutlineArrowRight, AiOutlineUsergroupAdd} from "react-icons/ai";
+import {HiOutlineMenuAlt2} from "react-icons/hi";
 
 
 const Menu = () => {

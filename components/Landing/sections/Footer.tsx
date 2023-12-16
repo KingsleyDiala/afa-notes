@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 // Assets
 import logo from '../../../public/images/Afanotes logo.png'
-import {AiFillYoutube, AiOutlineInstagram, AiOutlineTwitter,} from "react-icons/ai";
+import {AiOutlineTwitter,} from "react-icons/ai";
 import {BiLogoFacebookCircle, BiLogoLinkedin} from "react-icons/bi";
 
 const Footer = () => {

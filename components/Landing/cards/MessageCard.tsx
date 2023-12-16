@@ -1,6 +1,6 @@
 import React from "react";
 // Icon
-import { BiSolidUser } from "react-icons/bi";
+import {BiSolidUser} from "react-icons/bi";
 
 // Types
 interface Props {

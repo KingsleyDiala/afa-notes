@@ -1,7 +1,7 @@
 'use client';
 import React from "react";
-import { useSession } from "next-auth/react";
-import { useRedux } from "@/helpers/hooks";
+import {useSession} from "next-auth/react";
+import {useRedux} from "@/helpers/hooks";
 
 const Greeting: React.FC = () => {
   const currentHour: number = new Date().getHours();

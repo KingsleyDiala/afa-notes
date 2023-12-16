@@ -1,19 +1,18 @@
-
 // Components
 import React, {useState} from "react";
-import { GoDownload } from "react-icons/go";
-import { Divider, Box} from "@mantine/core";
+import {GoDownload} from "react-icons/go";
+import {Box, Divider} from "@mantine/core";
 
 
 // Hooks
-import { useRedux } from "@/helpers/hooks";
+import {useRedux} from "@/helpers/hooks";
 
 // Helper
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
-import { toast } from "sonner";
+import {toast} from "sonner";
 
-import { CgTrashEmpty } from "react-icons/cg";
+import {CgTrashEmpty} from "react-icons/cg";
 
 const InvoiceTable: React.FC = () => {
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useHover as Hover } from "@mantine/hooks";
+import {useHover as Hover} from "@mantine/hooks";
 
 const useHover = () => {
   const { hovered, ref } = Hover();

@@ -1,11 +1,11 @@
 import React from "react";
-import { BsTrash } from "react-icons/bs";
-import { toast } from "sonner";
-import { useRedux } from "@/helpers/hooks";
-import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
-import { ApiCore } from "@/helpers/api/apiCore";
-import { useDisclosure } from "@mantine/hooks";
-import { Modal } from "@mantine/core";
+import {BsTrash} from "react-icons/bs";
+import {toast} from "sonner";
+import {useRedux} from "@/helpers/hooks";
+import {setLoggedInUser} from "@/redux/Auth/AuthReducer";
+import {ApiCore} from "@/helpers/api/apiCore";
+import {useDisclosure} from "@mantine/hooks";
+import {Modal} from "@mantine/core";
 
 interface Props {
   setLoading: React.Dispatch<React.SetStateAction<boolean>>;

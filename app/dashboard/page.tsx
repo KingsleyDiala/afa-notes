@@ -1,12 +1,11 @@
 'use client';
 // Hooks
-import { useRedux } from '@/helpers/hooks';
+import {useRedux} from '@/helpers/hooks';
 
 // Components
 import Profile from '@/components/Dashboard/forms/profile';
-import { ComponentOverlay } from '@/components/Landing/overlays';
+import {ComponentOverlay} from '@/components/Landing/overlays';
 import ProfilePicture from '@/components/Dashboard/forms/ProfilePicture';
-
 
 
 const Page = () => {

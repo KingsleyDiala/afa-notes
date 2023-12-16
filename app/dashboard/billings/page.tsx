@@ -1,6 +1,6 @@
 import React from 'react';
 // Import components here
-import { PlansAndBilling } from '@/components/Dashboard/sections';
+import {PlansAndBilling} from '@/components/Dashboard/sections';
 
 const Page = () => {
   return (

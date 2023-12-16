@@ -1,6 +1,4 @@
-
-
-import { Profile, User } from "next-auth";
+import {Profile, User} from "next-auth";
 
 // Extend Profile interface with missing properties
 

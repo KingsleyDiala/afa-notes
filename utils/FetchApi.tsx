@@ -1,15 +1,15 @@
 "use client";
 // Hooks
-import { useSession } from "next-auth/react";
-import React, { ReactNode } from "react";
+import {useSession} from "next-auth/react";
+import React, {ReactNode} from "react";
 
 // components
-import { useRedux } from "@/helpers/hooks";
+import {useRedux} from "@/helpers/hooks";
 import SignOut from "@/auth/utils/SignOut";
 
 // Helpers
-import { ApiCore, setAuthorization } from "@/helpers/api/apiCore";
-import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
+import {ApiCore, setAuthorization} from "@/helpers/api/apiCore";
+import {setLoggedInUser} from "@/redux/Auth/AuthReducer";
 
 // import session type
 

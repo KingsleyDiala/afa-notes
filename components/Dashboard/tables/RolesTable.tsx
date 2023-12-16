@@ -1,22 +1,22 @@
 "use client";
-import React, { useState, useEffect, Fragment } from "react";
+import React, {Fragment, useEffect, useState} from "react";
 
 // Hooks
-import { useRedux } from "@/helpers/hooks";
+import {useRedux} from "@/helpers/hooks";
 
 // Component
-import { Input, Divider, Box } from "@mantine/core";
+import {Box, Divider, Input} from "@mantine/core";
 import Image from "next/image";
-import { AddMember } from "../forms/modals";
-import { Transition, Popover } from "@headlessui/react";
+import {AddMember} from "../forms/modals";
+import {Popover, Transition} from "@headlessui/react";
 import RoleSelector from "./RoleSelector";
 
 // Icon
-import { HiMagnifyingGlass } from "react-icons/hi2";
-import { MdKeyboardArrowDown } from "react-icons/md";
+import {HiMagnifyingGlass} from "react-icons/hi2";
+import {MdKeyboardArrowDown} from "react-icons/md";
 
 // import Types
-import { UsersType } from "@/types";
+import {UsersType} from "@/types";
 
 interface DefaultUsers {
   value: string;

@@ -1,10 +1,9 @@
-
 // Component
 import Image from 'next/image';
 import Greeting from '../greeting';
 import Link from 'next/link';
-import { Message, Notification } from '../notifications';
-import { Profile } from '../menus';
+import {Message, Notification} from '../notifications';
+import {Profile} from '../menus';
 
 // Assets
 import logo from '../../../public/images/afa-note-logo.png'

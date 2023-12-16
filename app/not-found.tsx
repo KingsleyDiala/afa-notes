@@ -3,10 +3,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import logo from "@/public/images/afa-note-logo.png";
-import { BasicButton } from "@/components/Landing/buttons";
+import {BasicButton} from "@/components/Landing/buttons";
 
 // Icons
-import { VscError } from "react-icons/vsc";
+import {VscError} from "react-icons/vsc";
 
 export default function NothingFound() {
   return (

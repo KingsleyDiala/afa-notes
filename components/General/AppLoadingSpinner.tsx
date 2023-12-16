@@ -1,13 +1,13 @@
 'use client'
-import React, { useState, useEffect } from 'react';
-import { ComponentOverlay } from '../Landing/overlays';
+import React, {useEffect, useState} from 'react';
+import {ComponentOverlay} from '../Landing/overlays';
 import Transition from "@/components/Dashboard/animations/Transition";
-import { Toaster } from 'sonner';
-import { AnimatePresence } from "framer-motion";
-import { MantineProvider } from "@mantine/core";
-import { Provider } from "react-redux";
+import {Toaster} from 'sonner';
+import {AnimatePresence} from "framer-motion";
+import {MantineProvider} from "@mantine/core";
+import {Provider} from "react-redux";
 import store from "@/redux/store";
-import { SessionProvider } from "next-auth/react";
+import {SessionProvider} from "next-auth/react";
 
 // Types
 interface Props {

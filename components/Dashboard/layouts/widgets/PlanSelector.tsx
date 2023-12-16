@@ -1,14 +1,14 @@
-import React, { useState, useEffect } from "react";
-import { RadioGroup } from "@headlessui/react";
-import { AiOutlineArrowRight } from "react-icons/ai";
-import { useRedux } from "@/helpers/hooks";
+import React, {useEffect, useState} from "react";
+import {RadioGroup} from "@headlessui/react";
+import {AiOutlineArrowRight} from "react-icons/ai";
+import {useRedux} from "@/helpers/hooks";
 
-import { ApiCore } from "@/helpers/api/apiCore";
-import { useDisclosure } from "@mantine/hooks";
-import { Modal } from "@mantine/core";
-import { toast } from "sonner";
-import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
-import { makePayment } from "./flutterwaves.js";
+import {ApiCore} from "@/helpers/api/apiCore";
+import {useDisclosure} from "@mantine/hooks";
+import {Modal} from "@mantine/core";
+import {toast} from "sonner";
+import {setLoggedInUser} from "@/redux/Auth/AuthReducer";
+import {makePayment} from "./flutterwaves.js";
 
 const plans = [
   {

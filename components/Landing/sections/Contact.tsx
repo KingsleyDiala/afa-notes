@@ -2,10 +2,10 @@ import React from 'react';
 import Image from 'next/image';
 
 // Icons
-import { BsCheck2Circle } from 'react-icons/bs';
+import {BsCheck2Circle} from 'react-icons/bs';
 
 // Component
-import { ContactFrom } from '../forms';
+import {ContactFrom} from '../forms';
 
 // Assets
 import note from '../../../public/images/icons/Table/sticky-notes 2.png'

@@ -1,4 +1,4 @@
-import { combineReducers } from "redux";
+import {combineReducers} from "redux";
 
 // Reducers
 import LoadingState from "./loading/LoadingReducer";

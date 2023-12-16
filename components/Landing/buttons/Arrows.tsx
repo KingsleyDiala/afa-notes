@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Icons
-import { AiOutlineLeft, AiOutlineRight } from 'react-icons/ai';
+import {AiOutlineLeft, AiOutlineRight} from 'react-icons/ai';
 
 interface ArrowProp {
   onclick: () => void;

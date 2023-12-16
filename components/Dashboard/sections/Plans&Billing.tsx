@@ -1,8 +1,8 @@
 'use client';
 import React from 'react';
 // Import components here
-import { Tab } from "@headlessui/react";
-import { PlanSelector, Payment, BillingInfo, InvoiceTable } from '../layouts/widgets';
+import {Tab} from "@headlessui/react";
+import {BillingInfo, InvoiceTable, Payment, PlanSelector} from '../layouts/widgets';
 
 interface Props {
   // Define props here

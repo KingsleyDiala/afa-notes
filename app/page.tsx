@@ -1,10 +1,21 @@
 'use client'
 // Components
-import { Header, Hero, Footer, Benefits, Steps, Table, AppOS, Pricing, CTA, Testimonials } from "@/components/Landing/sections";
-import { ScrollToTop } from "@/components/Landing/buttons";
+import {
+    AppOS,
+    Benefits,
+    CTA,
+    Footer,
+    Header,
+    Hero,
+    Pricing,
+    Steps,
+    Table,
+    Testimonials
+} from "@/components/Landing/sections";
+import {ScrollToTop} from "@/components/Landing/buttons";
 
 // Hooks
-import { useScrollIntoView } from "@mantine/hooks";
+import {useScrollIntoView} from "@mantine/hooks";
 import Head from "next/head";
 
 

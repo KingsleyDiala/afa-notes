@@ -1,6 +1,6 @@
 import React from 'react'
 import Link from 'next/link';
-import { BasicButtonProps } from './types';
+import {BasicButtonProps} from './types';
 
 const BasicButton = ({ label, link, styles, outlined }: BasicButtonProps) => {
   return (

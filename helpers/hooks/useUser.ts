@@ -1,4 +1,4 @@
-import { ApiCore } from "@/helpers/api/apiCore";
+import {ApiCore} from "@/helpers/api/apiCore";
 
 export default function useUser() {
   const api = new ApiCore();

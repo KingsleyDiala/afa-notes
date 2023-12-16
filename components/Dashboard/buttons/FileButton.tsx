@@ -1,9 +1,8 @@
 'use client'
-import { useState } from "react";
-import { FileButton as File, Group, Button } from "@mantine/core";
+import {useState} from "react";
+import {Button, FileButton as File, Group} from "@mantine/core";
 
 // component
-import { ButtonFilled } from ".";
 
 export default function FileButton() {
   const [file, setFile] = useState<File | null>(null);

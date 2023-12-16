@@ -1,14 +1,14 @@
 "use client";
-import React, { useRef } from "react";
+import React, {useRef} from "react";
 import Image from "next/image";
 
 // Components
-import { Divider } from "@mantine/core";
-import { TableCard } from "../cards";
+import {Divider} from "@mantine/core";
+import {TableCard} from "../cards";
 
 // Data
-import { tableData } from "@/constants/Landing/data";
-import { ArrowLeft, ArrowRight } from "../buttons";
+import {tableData} from "@/constants/Landing/data";
+import {ArrowLeft, ArrowRight} from "../buttons";
 
 const Table = () => {
   const scrollContainer = useRef<HTMLDivElement>(null);
