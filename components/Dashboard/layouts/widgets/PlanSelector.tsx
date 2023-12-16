@@ -110,6 +110,7 @@ const MyComponent: React.FC<Props> = (
             if (response.status === 200) {
               dispatch(setLoggedInUser(response?.data?.data));
               setSelected(planToChange);
+              setPlanToChange(planToChange);
 
               // Display notification
               toast.success(response?.data?.message);
