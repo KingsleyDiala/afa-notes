@@ -4,11 +4,9 @@ import { FaCreditCard } from 'react-icons/fa'; // Importing from Font Awesome co
 import { CiEdit } from 'react-icons/ci';
 import { useRedux } from "@/helpers/hooks";
 import {makePayment} from "@/components/Dashboard/layouts/widgets/flutterwaves";
-import {useSession} from "next-auth/react";
 
 const Payment:React.FC = () => {
     // Refresh token
-    const session: any = useSession();
 
     // initialize state management
     const { selector } = useRedux();
@@ -43,7 +41,6 @@ const Payment:React.FC = () => {
             personalFullName: user?.personalInfo?.fullName,
             planId: currentPlanId, // Make sure this variable is defined and updated accordingly
             personalPhoneNumber: user?.personalInfo?.personalNumber,
-            refreshToken: session.data?.user.refreshToken, // Ensure session data is available
         });
         setSelected(currentPlanId);
     };
@@ -51,7 +48,6 @@ const Payment:React.FC = () => {
 
     const renderCardIcon = () => {
         const cardType = user?.payment?.cardInfo?.cardType;
-       
         switch (cardType) {
             case 'VISA':
                 return <SiVisa className="text-[60px] text-[#222357] xs:text-[70px]" />;
@@ -68,7 +64,7 @@ const Payment:React.FC = () => {
 
     return (
     <div className="w-full bg-primary py-7 px-3 gap-y-4 flex flex-col items-center rounded-lg max-w-[500px] lg:p-10">
-      <h3 className="text-[22px] text-center font-[600] xs:text-[25px]">Payment details</h3>
+       <h3 className="text-[22px] text-center font-[600] xs:text-[25px]">Payment details</h3>
 
         {isPaidPlan===true ? (
             <>

@@ -9,7 +9,6 @@ import { Modal } from "@mantine/core";
 import { toast } from "sonner";
 import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
 import { makePayment } from "./flutterwaves.js";
-import { useSession } from "next-auth/react"
 
 const plans = [
   {
@@ -45,8 +44,6 @@ const MyComponent: React.FC<Props> = (
     /* Destructure props here */
   }
 ) => {
-  // Refresh token
-  const session: any = useSession();
 
   const { dispatch, selector } = useRedux();
 
@@ -61,8 +58,8 @@ const MyComponent: React.FC<Props> = (
 
   const api = new ApiCore();
 
-  const updatedPlanId: string = user?.payment?.billingInfo?.billingId?.planId;
-  const [selected, setSelected] = useState(updatedPlanId);
+  const currentPlan: string = user?.payment?.billingInfo?.billingId?.planId;
+  const [selected, setSelected] = useState<string>(currentPlan);
   const [loading, setLoading] = useState<boolean>(false);
 
   // Subscription confirmation modal
@@ -137,8 +134,7 @@ const MyComponent: React.FC<Props> = (
           personalEmail: user?.personalInfo?.email,
           personalFullName: user?.personalInfo?.fullname,
           personalPhoneNumber: user?.personalInfo?.personalNumber,
-          planId: planToChange,
-          refreshToken: session?.data?.user?.refreshToken,
+          planId: planToChange
         });
         setSelected(planToChange);
         setPlanToChange(planToChange);
@@ -226,9 +222,8 @@ const MyComponent: React.FC<Props> = (
         makePayment({
           personalEmail: user?.personalInfo?.email,
           personalFullName: user?.personalInfo?.fullName,
-          planId: updatedPlanId,
-          personalPhoneNumber: user?.personalInfo?.personalNumber,
-          refreshToken: session.data?.user.refreshToken,
+          planId: currentPlan,
+          personalPhoneNumber: user?.personalInfo?.personalNumber
         });
       }
     } else {
@@ -247,6 +242,8 @@ const MyComponent: React.FC<Props> = (
   };
 
   useEffect(() => {
+    // Set selected plan to current plan
+    setSelected(user?.payment?.billingInfo?.billingId?.planId);
     // Dynamically load the Flutterwave script when the component mounts
     const script = document.createElement("script");
     script.src =
@@ -357,7 +354,7 @@ const MyComponent: React.FC<Props> = (
           <h3 className="font-[500] text-center text-[17px] xs:text-[18px] sm:text-[20px] opacity-90">
             Your plan will be changed to{" "}
             {planToChange?.toUpperCase().split("_").join(" ") ||
-              updatedPlanId?.toUpperCase().split("_").join(" ")}
+              currentPlan?.toUpperCase().split("_").join(" ")}
           </h3>
           <div className="flex flex-col items-center justify-center gap-y-3 w-full">
             <button
