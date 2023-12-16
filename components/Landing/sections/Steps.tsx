@@ -56,7 +56,7 @@ const Steps = ({ scroll }: any) => {
               </h4>
               <p className="text-textBody sm:w-[90%] text-[16px] xs:text-[17px] sm:text-[23px] text-center sm:text-start lg:w-[80%]">
                 No need to waste time putting together your daily to-do list.
-                AFANotes allows you to streamline daily tasks using unread
+                AFAnotes allows you to streamline daily tasks using unread
                 digital sticky notes. So you can get straight to business fast.
               </p>
             </div>

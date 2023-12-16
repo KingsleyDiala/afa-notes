@@ -29,7 +29,7 @@ export const tableData: TableCardProps[] = [
 
   {
     data: {
-      heading: "AFANotes Note-Sharing System",
+      heading: "AFAnotes System",
       icon: "/images/icons/Table/sticky-notes 2.png",
       tableData: [
         "Simplify your communication with direct note-sharing capabilities that don’t get lost in the crowd",
