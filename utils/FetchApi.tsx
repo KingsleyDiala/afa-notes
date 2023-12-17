@@ -45,8 +45,7 @@ export async function getUserInfo(session: any) {
   const url: string = `https://api.afanotes.com/api/v1/auth/user`;
 
   const response: any = refreshToken && url && (await api.get(url, {}));
-
-  if (response.status === 401) {
+  if (response === "Unauthorized") {
     SignOut();
   }
 
