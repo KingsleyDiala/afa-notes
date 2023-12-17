@@ -92,8 +92,8 @@ const Table = () => {
 
                   <th className="min-w-[36%] min-h-[120px] p-5 ">
                     <div className="flex flex-row items-center space-x-3">
-                      <div className="w-[55px] h-[55px] rounded-full bg-accent flex items-center justify-center">
-                        <Image src={'/images/icons/Table/sticky.svg'} alt='icon' width={30} height={30} />
+                      <div className="w-[55px] h-[55px] rounded-full bg-accent flex items-center justify-center relative">
+                        <Image src={'/images/icons/Table/sticky.svg'} alt='icon'width={28} height={28} />
                       </div>
                       <p>AFAnotes Platform</p>
                     </div>
