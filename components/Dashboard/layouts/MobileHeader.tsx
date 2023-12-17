@@ -86,7 +86,7 @@ const Menu = () => {
           <Link href={"/login/workspace"}>
             <div
               className={`flex justify-center items-center gap-x-5 rounded-2xl font-[600]  ${
-                pathname === "/dashboard/invite-members"
+                pathname === "/login/workspace"
                   ? "text-accent border-accent"
                   : ""
               }`}

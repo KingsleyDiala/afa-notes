@@ -100,7 +100,7 @@ const Pricing = ({ scroll }: any) => {
             <p className="text-[14px] mt-2">Unlimited blocks for individuals</p>
             <p className="text-[14px] mb-7">Limited block trial for teams</p>
             <BasicButton
-              link="/signup"
+              link="/dashboard/billings"
               label="Get Started"
               outlined
               styles={"w-full py-[10px]"}
@@ -172,7 +172,7 @@ const Pricing = ({ scroll }: any) => {
               <strong>$4.75</strong> billed monthly
             </p>
             <BasicButton
-              link="/signup"
+              link="/dashboard/billings"
               label="Get Started"
               outlined
               styles={"w-full py-[10px]"}
@@ -250,7 +250,7 @@ const Pricing = ({ scroll }: any) => {
               <strong>$7.25</strong> billed monthly
             </p>
             <BasicButton
-              link="/signup"
+              link="/dashboard/billings"
               label="Get Started"
               styles={"w-full py-[10px]"}
             />
@@ -320,7 +320,7 @@ const Pricing = ({ scroll }: any) => {
               Contact Sales for a price estimate
             </p>
             <BasicButton
-              link="/signup"
+              link="/contact"
               label="Talk to sales"
               outlined
               styles={"w-full py-[10px]"}

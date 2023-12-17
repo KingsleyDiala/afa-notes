@@ -14,7 +14,7 @@ const BillingInfo: React.FC = () => {
     const isPaidPlan: boolean = user?.payment?.billingInfo?.billingId.planId !== "afa_free";
 
   return (
-    <div className="w-full text-left bg-primary py-7 lg:py-10 px-6 gap-y-4 flex flex-col md:px-10 rounded-lg max-w-[600px] lg:px-16">
+    <div className="w-full text-left bg-primary py-10 lg:py-10 px-6 gap-y-4 flex flex-col md:px-10 rounded-2xl max-w-[600px] lg:px-16">
       <h3 className="font-[600] text-[20px] xs:text-[24px]">
         Billing Information
       </h3>

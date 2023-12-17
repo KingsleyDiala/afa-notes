@@ -83,7 +83,7 @@ const RoleSelector = ({ user }: { user: UsersType | null }) => {
       <div className="w-fit px-2 py-3 bg-gray-light shadow-[0px_0px_5px_1px_rgba(0,0,0,0.2)] rounded-lg">
         <div className="mx-auto w-full max-w-md">
           <RadioGroup value={selected} onChange={(value) => setSelected(value)}>
-            <RadioGroup.Label className="sr-only">Server size</RadioGroup.Label>
+            <RadioGroup.Label className="sr-only">Roles</RadioGroup.Label>
             <div className="space-y-2">
               {roles.map((role) => (
                 <RadioGroup.Option
