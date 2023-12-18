@@ -305,11 +305,11 @@ const InvoiceTable: React.FC = () => {
   };
 
   return (
-    <div className="w-full bg-primary rounded-lg py-7 px-2 xs:px-4 sm:px-6 flex flex-col gap-y-4 overflow-hidden">
+    <div className="w-full bg-primary rounded-lg py-7 px-2 sm:px-6 flex flex-col gap-y-4 overflow-hidden">
       <p className="font-[600] text-[19px] px-2 xs:px-5 md:px-7 opacity-80 sm:font-[700]">
         Tax Invoices
       </p>
-      <div className="w-[300px] xs:w-full overflow-hidden relative">
+      <div className=" xs:w-full overflow-hidden relative">
         <div className="flex items-center justify-start overflow-x-scroll w-full relative">
           <div className="flex flex-col min-w-[700px] sm:min-w-[800px] w-full">
             <div className="flex bg-[#EFEFEF] py-4 font-bold items-center justify-center rounded-lg">

@@ -44,7 +44,8 @@ const Steps = ({ scroll }: any) => {
             <Image
               src={smartphone1}
               alt="Afa Notes app screenshot"
-              width={480}
+              height={750}
+              blurDataURL="/images/landing/Smartphone-dark-mockup-11-Recovered9282 1.png"
             />
           </div>
 

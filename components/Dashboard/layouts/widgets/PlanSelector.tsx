@@ -1,14 +1,14 @@
-import React, {useEffect, useState} from "react";
-import {RadioGroup} from "@headlessui/react";
-import {AiOutlineArrowRight} from "react-icons/ai";
-import {useRedux} from "@/helpers/hooks";
+import React, { useState, useEffect } from "react";
+import { RadioGroup } from "@headlessui/react";
+import { AiOutlineArrowRight } from "react-icons/ai";
+import { useRedux } from "@/helpers/hooks";
 
-import {ApiCore} from "@/helpers/api/apiCore";
-import {useDisclosure} from "@mantine/hooks";
-import {Modal} from "@mantine/core";
-import {toast} from "sonner";
-import {setLoggedInUser} from "@/redux/Auth/AuthReducer";
-import {makePayment} from "./flutterwaves.js";
+import { ApiCore } from "@/helpers/api/apiCore";
+import { useDisclosure } from "@mantine/hooks";
+import { Modal } from "@mantine/core";
+import { toast } from "sonner";
+import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
+import { makePayment } from "./flutterwaves.js";
 
 const plans = [
   {
@@ -59,6 +59,8 @@ const MyComponent: React.FC<Props> = (
   const api = new ApiCore();
 
   const currentPlan: string = user?.payment?.billingInfo?.billingId?.planId;
+  const currentPlanPrice: number = user?.payment?.billingInfo?.billingId?.amount;
+
   const [selectedPlan, setSelectedPlan] = useState<string>(user?.payment?.billingInfo?.billingId?.planId);
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -251,7 +253,7 @@ const MyComponent: React.FC<Props> = (
   }, []);
 
   return (
-    <div className="flex flex-col gap-y-5 items-start justify-center w-[100%] h-fit px-3 md:px-7 py-7 bg-primary rounded-lg">
+    <div className="flex flex-col gap-y-5 items-start justify-center w-[100%] h-fit px-3 md:px-7 py-10 bg-primary rounded-2xl">
       <h3 className="font-[600] text-[22px] text-left">Current Plan</h3>
       <RadioGroup
         value={currentPlan}
@@ -260,7 +262,7 @@ const MyComponent: React.FC<Props> = (
       >
         <RadioGroup.Label className="sr-only">Plan</RadioGroup.Label>
         <div className="space-y-2 w-[100%] relative flex flex-col gap-y-2 md:flex-row md:gap-x-3 lg:items-center md:flex-wrap">
-          {plans.map((plan) => (
+          {plans.map((plan: any) => (
             <RadioGroup.Option
               key={plan.planId}
               value={plan.planId}
@@ -324,7 +326,9 @@ const MyComponent: React.FC<Props> = (
                             </p>
                           ) : (
                             <p className="text-accent text-[12px] xs:text-[15px] underline flex justify-center items-center gap-x-1 transition-all duration-200 ease-in-out">
-                              Upgrade Now{" "}
+                              {Math.floor(currentPlanPrice) > Math.floor(plan.price)
+                                ? "Downgrade Now "
+                                : "Upgrade Now "}
                               <AiOutlineArrowRight className="text-[13px] xs:text-[15px]" />
                             </p>
                           )}
@@ -342,13 +346,13 @@ const MyComponent: React.FC<Props> = (
       <Modal
         opened={confirmationOpen}
         onClose={closeConfirmation}
-        size={"auto"}
+        size={"md"}
         withCloseButton={false}
         centered
         radius={"md"}
         className="overflow-hidden"
       >
-        <div className="bg-primary py-4 w-[90vw] h-fit sm:p-6 md:py-7 sm:w-[400px] flex flex-col items-center relative justify-center gap-y-4 overflow-hidden">
+        <div className="bg-primary py-4 h-fit sm:p-6 md:py-7 sm:w-[400px] flex flex-col items-center relative justify-center gap-y-4 overflow-hidden">
           <h3 className="font-[500] text-center text-[17px] xs:text-[18px] sm:text-[20px] opacity-90">
             Your plan will be changed to{" "}
             {planToChange?.toUpperCase().split("_").join(" ") ||
@@ -378,13 +382,13 @@ const MyComponent: React.FC<Props> = (
       <Modal
         opened={confirmCancel}
         onClose={closeCancelConfirmation}
-        size={"auto"}
+        size={"md"}
         withCloseButton={false}
         centered
         radius={"md"}
         className="overflow-hidden"
       >
-        <div className="bg-primary py-4 w-[90vw] h-fit sm:p-6 md:py-7 sm:w-[400px] flex flex-col items-center relative justify-center gap-y-4 overflow-hidden">
+        <div className="bg-primary py-4 h-fit sm:p-6 md:py-7 sm:w-[400px] flex flex-col items-center relative justify-center gap-y-4 overflow-hidden">
           <h3 className="font-[500] text-center text-[17px] xs:text-[18px] sm:text-[20px] opacity-90">
             Your plan will be cancelled
           </h3>

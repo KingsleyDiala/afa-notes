@@ -67,12 +67,15 @@ const Downloads = ({ scroll }: any) => {
           </div>
         </div>
         <div>
-          <div className="w-[280px] h-[280px] sm:w-[391px] sm:h-[391px] bg-primary rounded-full relative lg:w-[443px] lg:h-[443px]">
+          <div className="w-[280px] h-[280px] sm:w-[391px] sm:h-[391px] bg-primary rounded-full relative lg:w-[463px] lg:h-[463px]">
             <Image
-              src={Photo}
-              width={280}
+              src={'/images/landing/apps-download.png'}
               alt="App Mock up for IOS and Android"
               className="transform scale-[1] ml-[-10px] sm:w-[100%] sm:h-[auto] sm:scale-[1.1] lg:scale-[1.3]"
+              fill
+              blurDataURL={'/images/landing/apps-download.png'}
+              placeholder="blur"
+              sizes="100%"
             />
           </div>
         </div>

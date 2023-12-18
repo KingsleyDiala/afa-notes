@@ -113,8 +113,6 @@ function Login() {
 
         // Check OTP valid
         if (response.status === 200) {
-          console.log(`Server: ${response.data}`)
-          console.log(response.data)
           setWorkspacesToShow(response.data.data);
           setUserData((prev: any) => ({
             ...prev,
@@ -281,8 +279,8 @@ function Login() {
             <p className="mt-5 text-[15px] lg:mt-7 text-textBody">
               You can also{" "}
               <a
-                  href="/signup"
-                  className=" underline text-textBody hover:underline hover:text-accent transition-all duration-100 ease-in"
+                href="/signup"
+                className=" underline text-textBody hover:underline hover:text-accent transition-all duration-100 ease-in"
               >
                 set up an account
               </a>
@@ -292,7 +290,7 @@ function Login() {
             <div className="mt-[30px] flex flex-col xs:flex-wrap xs:justify-center xs:flex-row gap-y-3 xs:gap-x-5 sm:justify-start">
               <button
                 onClick={handleGoogleSignIn}
-                className="w-full sm:w-fit xs:px-[10px] py-[10px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[50px] sm:py-[15px]"
+                className="w-full sm:w-fit xs:px-[10px] py-[15px] border-[1px] border-[rgba(0,0,0,.3)] rounded-md flex items-center justify-center gap-x-2 sm:px-[50px] sm:py-[15px]"
               >
                 <FcGoogle size={18} className="md:transform md:scale-[1.2]" />
                 <p className="text-[12px] text-textBody sm:text-[13px]">
@@ -388,36 +386,41 @@ function Login() {
         duration={500}
         exitDuration={300}
       >
-
         <Box className="relative ">
           <ComponentOverlay visible={loading} />
-          <form
-            className="flex flex-col gap-y-3 xs:gap-y-4 w-full"
-          >
+          <form className="flex flex-col gap-y-3 xs:gap-y-4 w-full">
             <h4 className="font-[600] mb-1">Choose your workspace</h4>
             <ScrollArea className="h-fit max-h-[400px] md:max-h-[500px] overflow-auto">
               <Box className="flex flex-col gap-y-3 xs:gap-y-4 w-full">
-                {
-                  workspacesToShow.slice(0, showAllWorkspaces ? undefined : 4).map((item, index) => (
-                      <div key={index} onClick={() => handleSubmitWorkspace(item)}>
-                        <Workspace workspace={item} />
-                      </div>
-                  ))
-                }
+                {workspacesToShow
+                  .slice(0, showAllWorkspaces ? undefined : 4)
+                  .map((item, index) => (
+                    <div
+                      key={index}
+                      onClick={() => handleSubmitWorkspace(item)}
+                    >
+                      <Workspace workspace={item} />
+                    </div>
+                  ))}
               </Box>
             </ScrollArea>
             <div>
               {workspacesToShow.length > 4 && (
-                  <div onClick={toggleAllWorkspace} className="flex gap-x-3 cursor-pointer xs:gap-y-4 items-center">
-                    <p className="text-textBody text-[14px]">
-                      {showAllWorkspaces ? "Show less" : "Show 4 more workspaces"}
-                    </p>
-                    {showAllWorkspaces ? (
-                        <IoIosArrowUp className="text-textBody" size={16} />
-                    ) : (
-                        <IoIosArrowDown className="text-textBody" size={16} />
-                    )}
-                  </div>
+                <div
+                  onClick={toggleAllWorkspace}
+                  className="flex gap-x-3 cursor-pointer xs:gap-y-4 items-center"
+                >
+                  <p className="text-textBody text-[14px]">
+                    {showAllWorkspaces
+                      ? "Show less"
+                      : `Show ${workspacesToShow.length - 4} more workspaces`}
+                  </p>
+                  {showAllWorkspaces ? (
+                    <IoIosArrowUp className="text-textBody" size={16} />
+                  ) : (
+                    <IoIosArrowDown className="text-textBody" size={16} />
+                  )}
+                </div>
               )}
             </div>
           </form>

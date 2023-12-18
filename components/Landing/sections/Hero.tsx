@@ -30,9 +30,11 @@ const Hero = ({ scroll }: any) => {
           <div className=" w-[280px] xs:w-[328px] h-[280px] xs:h-[328px] sm:w-[427px] sm:h-[427px] bg-accent rounded-full relative mb-[60px] xs:mb-[80px] sm:mb-[110px] lg:w-[511px] lg:h-[511px]">
             <Image
               priority
-              className=" transform scale-[.9] xs:scale-[1] sm:scale-[1.1] xl:scale-[.85] ml-4 "
+              className=" transform scale-[.9] xs:scale-[1] sm:scale-[1.1] xl:scale-[.90] ml-4 "
               alt="Image of Afa Note app"
               src={photo}
+              blurDataURL={"/images/landing/Smartphone-dark-mockup- 1.png"}
+              height={700}
             />
           </div>
         </div>
