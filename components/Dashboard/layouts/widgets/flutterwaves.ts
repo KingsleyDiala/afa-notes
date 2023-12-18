@@ -1,4 +1,4 @@
-import axios from "axios";
+import {api} from "@/utils/FetchApi";
 
 // types
 interface IFlutterwave {
@@ -6,6 +6,8 @@ interface IFlutterwave {
   personalPhoneNumber: string;
   personalFullName: string;
   planId: string;
+
+  // refreshToken: string;
 }
 // this function is used to make payment using flutterwave
 export const makePayment = ({ personalEmail, personalFullName, personalPhoneNumber, planId}: IFlutterwave) => {
@@ -23,7 +25,7 @@ export const makePayment = ({ personalEmail, personalFullName, personalPhoneNumb
     amount: 1.0, // leave this as a default for the purpose of authentication
     currency: "USD", // the currency, leave as it is
     txref: "txn_" + Date.now(), // leave as it is like this
-    redirect_url: redirectAFAnotesURL,
+    // redirect_url: redirectAFAnotesURL,
     onclose: function () {
       alert(
         "You closed the payment modal. If you experienced issues, please try again or contact support."
@@ -33,22 +35,30 @@ export const makePayment = ({ personalEmail, personalFullName, personalPhoneNumb
     custom_description: `To ensure that the card belongs to you, we'll perform a quick verification process`, // custom description (leave as it is)
     custom_logo: pathToAfanotesLogo, // AFAnotes logo
     payment_options: "card", // leave as it is, it's only the card option
-    callback: function (res:any) {
-      const result = res.data;
+    callback: function (res: any) {
+
+      const result = res["data"]["transactionobject"];
 
       if (result.transactionobject.status === "successful") {
-        // handle successful payment or verify the payment
-        axios
-          .post("https://api.afanotes.com/api/v1/auth/payment-callback", {
-            data: result["transactionobject"],
-            planId: paymentPlanId,
-          })
-          .then((response) => {
-            console.log("Payment Response:", response.data);
-          })
-          .catch((error) => {
-            console.error("Error sending payment data to server:", error);
-          });
+
+        // Data to be sent in the body of the POST request
+        const data = {
+          "planId": paymentPlanId,
+          "data": result
+        };
+
+        // URL to database
+        const url = "/auth/payment-callback"
+
+        // Send data to server
+        // const response = await api.update(url, data);
+        // console.log(`Server response: ${JSON.stringify(response)}`)
+        // console.log(`Server response: ${response.status}`)
+        // console.log(`Server response: ${response}`)
+        // if (response.status === 200) {
+        //   window.location.href = redirectAFAnotesURL;
+        // }
+
       } else {
         console.error("Error initiating payment:", result);
       }

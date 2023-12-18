@@ -61,7 +61,7 @@ const MyComponent: React.FC<Props> = (
   const currentPlan: string = user?.payment?.billingInfo?.billingId?.planId;
   const currentPlanPrice: number = user?.payment?.billingInfo?.billingId?.amount;
 
-  const [selectedPlan, setSelectedPlan] = useState<string>(user?.payment?.billingInfo?.billingId?.planId);
+  const [selectedPlan, setSelectedPlan] = useState<string>(user?.payment?.billingInfo?.billingId?.planId.toString());
   const [loading, setLoading] = useState<boolean>(false);
 
   // Subscription confirmation modal
@@ -91,8 +91,7 @@ const MyComponent: React.FC<Props> = (
   // Update current subscription
   const confirmChange = async () => {
     const currentSubscription = user?.payment?.billingInfo?.billingId?.planId;
-
-    if (planToChange && (userRole === "superadmin" || userRole === "admin")) {
+    if (userRole === "superadmin" || userRole === "admin") {
       if (isCardTokenized) {
         toast.loading("Updating plan...", { duration: 1000 });
         const timeout = setTimeout(async () => {
@@ -132,14 +131,14 @@ const MyComponent: React.FC<Props> = (
 
         return () => clearTimeout(timeout);
       } else {
+        setSelectedPlan(selectedPlan);
+        setPlanToChange(selectedPlan);
         makePayment({
           personalEmail: user?.personalInfo?.email,
           personalFullName: user?.personalInfo?.fullname,
           personalPhoneNumber: user?.personalInfo?.personalNumber,
-          planId: planToChange
+          planId: selectedPlan
         });
-        setSelectedPlan(planToChange);
-        setPlanToChange(planToChange);
       }
     } else {
       toast.error("You do not have permission to change the plan.");
@@ -221,12 +220,15 @@ const MyComponent: React.FC<Props> = (
 
         return () => clearTimeout(timeout);
       } else {
+        console.log(`Data: ${currentPlan} \t ${planToChange}`)
         makePayment({
           personalEmail: user?.personalInfo?.email,
-          personalFullName: user?.personalInfo?.fullName,
-          planId: selectedPlan,
-          personalPhoneNumber: user?.personalInfo?.personalNumber
+          personalFullName: user?.personalInfo?.fullname,
+          personalPhoneNumber: user?.personalInfo?.personalNumber,
+          planId: planToChange?.toString()
         });
+        setSelectedPlan(planToChange?.toString());
+        setPlanToChange(planToChange);
       }
     } else {
       toast.error("You do not have permission to change the plan.");
@@ -362,8 +364,7 @@ const MyComponent: React.FC<Props> = (
             <button
               onClick={() =>
                 user?.payment?.isSubscriptionActive
-                  ? confirmChange()
-                  : reactivateSubscription()
+                  ? confirmChange() : reactivateSubscription()
               }
               className="w-full md:w-[380px] flex items-center justify-center border-[1px] border-solid border-accent text-md bg-primary py-2 xs:py-4 rounded-md gap-x-[5px] sm:gap-x-[10px] text-accent shadow-s transition-all duration-[.2s] ease-in active:transform active:scale-[.95] lg:py-4 "
             >

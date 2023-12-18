@@ -3,7 +3,8 @@ import {SiAmericanexpress, SiDiscover, SiMastercard, SiVisa} from 'react-icons/s
 import {FaCreditCard} from 'react-icons/fa'; // Importing from Font Awesome collection
 import {CiEdit} from 'react-icons/ci';
 import {useRedux} from "@/helpers/hooks";
-import {makePayment} from "@/components/Dashboard/layouts/widgets/flutterwaves";
+// import {makePayment} from "@/components/Dashboard/layouts/widgets/flutterwaves";
+import { makePayment } from "./flutterwaves";
 
 const Payment:React.FC = () => {
     // Refresh token
@@ -16,7 +17,7 @@ const Payment:React.FC = () => {
 
     // Get the current plan subscription
     const currentPlanId: string = user?.payment?.billingInfo?.billingId?.planId;
-    const [selected, setSelected] = useState(currentPlanId);
+    const [selected, setSelected] = useState(user?.payment?.billingInfo?.billingId?.planId);
 
     // check if it's a free plan
     const isPaidPlan: boolean = user?.payment?.billingInfo?.billingId.planId !== "afa_free";

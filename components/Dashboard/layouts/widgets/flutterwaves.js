@@ -1,11 +1,13 @@
 import axios from "axios";
+import {api} from "../../../../utils/FetchApi";
+import {data} from "autoprefixer";
 
 // this function is used to make payment using flutterwave
-export const makePayment = ({ personalEmail, personalFullName, personalPhoneNumber, planId, refreshToken}) => {
+export const makePayment = ({ personalEmail, personalFullName, personalPhoneNumber, planId}) => {
   const API_publicKey = process.env.NEXT_PUBLIC_FLUTTER_API_PUBLIC_KEY; // the flutterwave public key, this should be in the .env file
   const paymentPlanId = planId; // the business plan selected in the previous section
   const pathToAfanotesLogo =
-    "https://afa-notes.vercel.app/_next/image?url=%2Fimages%2Fafa-note-logo.png&w=128&q=75"; // the logo of the website
+      "https://afa-notes.vercel.app/_next/image?url=%2Fimages%2Fafa-note-logo.png&w=128&q=75"; // the logo of the website
   const redirectAFAnotesURL = process.env.NEXT_PUBLIC_FLUTTER_SUCCESS_REDIRECT_URL; // the main website
 
   const paymentConfig = {
@@ -20,35 +22,25 @@ export const makePayment = ({ personalEmail, personalFullName, personalPhoneNumb
     custom_description: `To ensure that the card belongs to you, we'll perform a quick verification process`, // custom description (leave as it is)
     custom_logo: pathToAfanotesLogo, // AFAnotes logo
     payment_options: "card", // leave as it is, it's only the card option
-    callback: function (res) {
+    callback: async function (res) {
       const result = res["data"]["transactionobject"];
 
-      // Data to be sent in the body of the POST request
-      const flutterwaveHockData = {
-        data: result,
-        planId: paymentPlanId
-      };
-
-      // Headers to be included in the request
-      const headers = {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${refreshToken}`,
-        // Add other headers here
-      };
-
-      // URL to database
-      const SERVER_URL = `https://api.afanotes.com/api/v1/auth/payment-callback`
-
       if (result.status === "successful") {
-        // handle successful payment or verify the payment
-        axios.post(SERVER_URL,  { flutterwaveHockData }, { headers: headers },)
-            .then((response) => {
-              // console.log("Payment Response:", response.data.data);
-              window.location.href = redirectAFAnotesURL;
-            })
-            .catch((error) => {
-              // console.error("Error sending payment data to server:", error);
-            });
+
+        // Data to be sent in the body of the POST request
+        const data = {
+          "planId": paymentPlanId,
+          "data": result
+        };
+
+        // URL to database
+        const url = "/auth/payment-callback"
+
+        // Send data to server
+        const response = await api.update(url, data);
+        if (response.status === 200) {
+          window.location.href = redirectAFAnotesURL;
+        }
       } else {
         // console.error("Error initiating payment:", result);
       }

@@ -43,6 +43,7 @@ export async function getUserInfo(session: any) {
   setAuthorization(refreshToken);
   // GET USER INFO AND STORE ON REDUX
   const url: string = `https://api.afanotes.com/api/v1/auth/user`;
+  // const url: string = `http://localhost:8080/api/v1/auth/user`;
 
   const response: any = refreshToken && url && (await api.get(url, {}));
   if (response === "Unauthorized") {
