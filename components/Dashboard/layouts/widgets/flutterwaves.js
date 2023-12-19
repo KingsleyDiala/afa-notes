@@ -1,6 +1,5 @@
-import axios from "axios";
-import {api} from "../../../../utils/FetchApi";
-import {data} from "autoprefixer";
+import {ApiCore} from "@/helpers/api/apiCore";
+const api = new ApiCore();
 
 // this function is used to make payment using flutterwave
 export const makePayment = ({ personalEmail, personalFullName, personalPhoneNumber, planId}) => {
