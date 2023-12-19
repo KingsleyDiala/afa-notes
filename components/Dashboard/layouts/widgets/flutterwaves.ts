@@ -34,7 +34,7 @@ export const makePayment = ({ personalEmail, personalFullName, personalPhoneNumb
     custom_description: `To ensure that the card belongs to you, we'll perform a quick verification process`, // custom description (leave as it is)
     custom_logo: pathToAfanotesLogo, // AFAnotes logo
     payment_options: "card", // leave as it is, it's only the card option
-    callback: function (res: any) {
+    callback: async function (res: any) {
 
       const result = res["data"]["transactionobject"];
 
@@ -50,13 +50,13 @@ export const makePayment = ({ personalEmail, personalFullName, personalPhoneNumb
         const url = "/auth/payment-callback"
 
         // Send data to server
-        // const response = await api.update(url, data);
-        // console.log(`Server response: ${JSON.stringify(response)}`)
-        // console.log(`Server response: ${response.status}`)
-        // console.log(`Server response: ${response}`)
-        // if (response.status === 200) {
-        //   window.location.href = redirectAFAnotesURL;
-        // }
+        const response = await api.update(url, data);
+        console.log(`Server response: ${JSON.stringify(response)}`)
+        console.log(`Server response: ${response.status}`)
+        console.log(`Server response: ${response}`)
+        if (response.status === 200) {
+          window.location.href = redirectAFAnotesURL;
+        }
 
       } else {
         console.error("Error initiating payment:", result);
