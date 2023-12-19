@@ -10,9 +10,6 @@ axios.defaults.baseURL = process.env.NEXT_PUBLIC_API_URL as string;
 // Confidential
 const AUTH_SESSION_KEY = config.auth_session_key as string;
 
-// Instantiate Server session
-
-
 // Capturing errors
 axios.interceptors.response.use((response) => {
   return response
@@ -52,7 +49,7 @@ axios.interceptors.response.use((response) => {
     } else {
       // Handle cases where error.response is not defined
       message = error.message || 'An error occurred';
-  };
+  }
 
   return message;
 
