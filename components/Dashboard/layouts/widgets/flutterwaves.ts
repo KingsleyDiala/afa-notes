@@ -25,7 +25,6 @@ export const makePayment = ({ personalEmail, personalFullName, personalPhoneNumb
     amount: 1.0, // leave this as a default for the purpose of authentication
     currency: "USD", // the currency, leave as it is
     txref: "txn_" + Date.now(), // leave as it is like this
-    // redirect_url: redirectAFAnotesURL,
     onclose: function () {
       alert(
         "You closed the payment modal. If you experienced issues, please try again or contact support."

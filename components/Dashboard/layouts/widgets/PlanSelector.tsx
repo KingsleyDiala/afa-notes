@@ -8,7 +8,7 @@ import { useDisclosure } from "@mantine/hooks";
 import { Modal } from "@mantine/core";
 import { toast } from "sonner";
 import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
-import { makePayment } from "./flutterwaves.js";
+import {makePayment} from "@/components/Dashboard/layouts/widgets/flutterwaves";
 
 const plans = [
   {
@@ -61,7 +61,7 @@ const MyComponent: React.FC<Props> = (
   const currentPlan: string = user?.payment?.billingInfo?.billingId?.planId;
   const currentPlanPrice: number = user?.payment?.billingInfo?.billingId?.amount;
 
-  const [selectedPlan, setSelectedPlan] = useState<string>(user?.payment?.billingInfo?.billingId?.planId.toString());
+  const [selectedPlan, setSelectedPlan] = useState<string>(user?.payment?.billingInfo?.billingId?.planId);
   const [loading, setLoading] = useState<boolean>(false);
 
   // Subscription confirmation modal
