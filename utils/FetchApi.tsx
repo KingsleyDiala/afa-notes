@@ -21,9 +21,6 @@ const FetchApi = ({ children }: { children: ReactNode }) => {
   // get user session
   const session: any = useSession();
   const { dispatch } = useRedux();
-  const url: string = process.env.API_URL as string;
-
-  console.log(`Data: ${url}`)
 
   async function fetchUser() {
 
