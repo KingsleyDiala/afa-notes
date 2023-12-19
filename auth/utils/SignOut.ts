@@ -1,6 +1,6 @@
-import { signOut } from "next-auth/react";
+import {signOut} from "next-auth/react";
 import axios from "axios";
-import { toast } from "sonner";
+import {toast} from "sonner";
 
 
 const SignOut = async () => {

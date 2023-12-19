@@ -2,19 +2,18 @@
 // Path: components/Landing/sections/Header.tsx
 
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
 
 // Components
 import MobileMenu from "../menu/MobileMenu";
-import { useSession } from "next-auth/react";
+import {useSession} from "next-auth/react";
 
 // Hooks
-import { useHover } from "@/helpers/hooks";
+import {useHover} from "@/helpers/hooks";
 
 
 // Helper
-import { HeaderRight } from "../HeaderComponents";
+import {HeaderRight} from "../HeaderComponents";
 
 // Anchors
 interface HeaderProps {

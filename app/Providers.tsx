@@ -1,16 +1,16 @@
 "use client";
 
-import { NextUIProvider } from "@nextui-org/react";
-import { Toaster } from "sonner";
+import {NextUIProvider} from "@nextui-org/react";
+import {Toaster} from "sonner";
 import "../public/styles/globals.css";
 import "../public/fonts/inter/inter.css";
-import { MantineProvider } from "@mantine/core";
-import { Provider } from "react-redux";
+import {MantineProvider} from "@mantine/core";
+import {Provider} from "react-redux";
 import store from "@/redux/store";
-import { SessionProvider } from "next-auth/react";
-import { AnimatePresence } from "framer-motion";
-import { ComponentOverlay } from "@/components/Landing/overlays";
-import { useEffect, useState } from "react";
+import {SessionProvider} from "next-auth/react";
+import {AnimatePresence} from "framer-motion";
+import {ComponentOverlay} from "@/components/Landing/overlays";
+import {useEffect, useState} from "react";
 import Transition from "@/components/Dashboard/animations/Transition";
 import FetchApi from "@/utils/FetchApi";
 

@@ -1,6 +1,5 @@
 "use client";
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
 
 // Assets
@@ -9,8 +8,8 @@ import smartphone2 from "../../../public/images/landing/Smartphone-dark-mockup-1
 import smartphone3 from "../../../public/images/landing/Smartphone-dark-mockup-11-Recovered34543 3.png";
 
 // components
-import { Divider } from "@mantine/core";
-import { BasicButton } from "../buttons";
+import {Divider} from "@mantine/core";
+import {BasicButton} from "../buttons";
 
 const Steps = ({ scroll }: any) => {
   return (

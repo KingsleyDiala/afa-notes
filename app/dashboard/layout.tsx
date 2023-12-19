@@ -1,13 +1,13 @@
 import options from "../api/auth/[...nextauth]/options";
-import type { Metadata } from "next";
-import { setAuthorization } from "@/helpers/api/apiCore";
+import type {Metadata} from "next";
+import {setAuthorization} from "@/helpers/api/apiCore";
 
 // Hooks
-import { getServerSession } from "next-auth";
+import {getServerSession} from "next-auth";
 
 // Components;
 import AppShell from "@/components/Dashboard/layouts/AppShell";
-import { ComponentOverlay } from "@/components/Landing/overlays";
+import {ComponentOverlay} from "@/components/Landing/overlays";
 
 
 export const metadata: Metadata = {

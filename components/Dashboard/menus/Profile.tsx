@@ -1,20 +1,17 @@
 "use client";
-import React, {useState, useEffect} from "react";
-import { Popover, Transition } from "@headlessui/react";
-import { Fragment } from "react";
+import React, {Fragment, useEffect, useState} from "react";
+import {Popover, Transition} from "@headlessui/react";
 import Image from "next/image";
 import SignOut from "@/auth/utils/SignOut";
-import { GoSignOut } from "react-icons/go";
+import {GoSignOut} from "react-icons/go";
 import Link from "next/link";
-import { RxDashboard } from "react-icons/rx";
-import { useRedux } from "@/helpers/hooks";
-import { BsPersonWorkspace } from "react-icons/bs";
-import { Divider } from "@mantine/core";
-import { MdContactSupport } from "react-icons/md";
-import { VscFeedback } from "react-icons/vsc";
+import {RxDashboard} from "react-icons/rx";
+import {useRedux} from "@/helpers/hooks";
+import {BsPersonWorkspace} from "react-icons/bs";
+import {MdContactSupport} from "react-icons/md";
 
 // Icons
-import { BiSolidUser } from "react-icons/bi";
+import {BiSolidUser} from "react-icons/bi";
 
 const Notification: React.FC = () => {
   const [image, setImage] = useState<string | null>(null);

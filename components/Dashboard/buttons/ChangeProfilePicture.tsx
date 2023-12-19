@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, ChangeEvent, useRef } from 'react';
+import React, {ChangeEvent, useRef, useState} from 'react';
 
 
 const ChangeProfilePicture = () => {

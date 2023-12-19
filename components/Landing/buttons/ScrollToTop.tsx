@@ -1,10 +1,10 @@
 import React from 'react';
 
 // Hooks
-import { useWindowScroll } from "@mantine/hooks";
+import {useWindowScroll} from "@mantine/hooks";
 
 // Icons
-import { AiOutlineArrowUp } from 'react-icons/ai';
+import {AiOutlineArrowUp} from 'react-icons/ai';
 
 const ScrollToTop = () => {
   const [scroll, scrollTo] = useWindowScroll();

@@ -1,37 +1,28 @@
 "use client";
 // Hooks
-import { hasLength, useForm } from "@mantine/form";
-import { useState } from "react";
-import { useRedux } from "@/helpers/hooks";
-import { useRouter } from "next/navigation";
+import {hasLength, useForm} from "@mantine/form";
+import {useState} from "react";
+import {useRedux} from "@/helpers/hooks";
+import {useRouter} from "next/navigation";
 
 // Icons
-import { LiaEnvelopeSolid } from "react-icons/lia";
-import { IoCopy } from "react-icons/io5";
-import { BiCheck } from "react-icons/bi";
-import { AiOutlineUser } from "react-icons/ai";
-import { BsGlobe } from "react-icons/bs";
-import { PiBuildings } from "react-icons/pi";
+import {LiaEnvelopeSolid} from "react-icons/lia";
+import {AiOutlineUser} from "react-icons/ai";
+import {BsGlobe} from "react-icons/bs";
+import {PiBuildings} from "react-icons/pi";
 import Link from "next/link";
 
 // Helper
-import { ApiCore, setAuthorization } from "@/helpers/api/apiCore";
-import { setProgress } from "@/redux/progress/progressReducer";
-import { setLoading } from "@/redux/loading/LoadingReducer";
-import { setError } from "@/redux/Notification/NotificationReducer";
-import { signIn } from "next-auth/react";
+import {ApiCore, setAuthorization} from "@/helpers/api/apiCore";
+import {setProgress} from "@/redux/progress/progressReducer";
+import {setLoading} from "@/redux/loading/LoadingReducer";
+import {signIn} from "next-auth/react";
 
 // Components
-import {
-  PinInput,
-  Group,
-  MultiSelect,
-  TextInput,
-  CopyButton,
-} from "@mantine/core";
-import { ComponentOverlay } from "../overlays";
+import {Group, MultiSelect, PinInput, TextInput,} from "@mantine/core";
+import {ComponentOverlay} from "../overlays";
 import Transition from "@/components/Dashboard/animations/Transition";
-import { toast } from "sonner";
+import {toast} from "sonner";
 
 // Types
 

@@ -1,10 +1,8 @@
 import GithubProvider from "next-auth/providers/github";
 import Credentials from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";
-import { NextAuthOptions } from "next-auth";
-import { ApiCore, setAuthorization } from "@/helpers/api/apiCore";
-import { User } from "next-auth";
-
+import {NextAuthOptions, User} from "next-auth";
+import {ApiCore, setAuthorization} from "@/helpers/api/apiCore";
 
 
 const api = new ApiCore();

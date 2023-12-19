@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 
 // Types
-import { BasicButtonProps } from './types';
+import {BasicButtonProps} from './types';
 
 interface ButtonWithIconProps extends BasicButtonProps {
   icon: any;

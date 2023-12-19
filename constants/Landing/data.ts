@@ -1,4 +1,4 @@
-import { TableCardProps } from "@/components/Landing/cards/TableCard";
+import {TableCardProps} from "@/components/Landing/cards/TableCard";
 
 
 export const tableData: TableCardProps[] = [

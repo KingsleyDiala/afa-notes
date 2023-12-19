@@ -3,18 +3,18 @@ import options from "../api/auth/[...nextauth]/options";
 
 // Components
 import Image from "next/image";
-import { Login as LoginForm } from "@/components/Landing/forms";
-import { redirect } from "next/navigation";
-import { Metadata } from "next";
+import {Login as LoginForm} from "@/components/Landing/forms";
+import {redirect} from "next/navigation";
+import {Metadata} from "next";
 
 // Hooks
-import { getServerSession } from "next-auth";
+import {getServerSession} from "next-auth";
 
 import Link from "next/link";
 
 // Assets
 import logo from "../../public/images/afa-note-logo.png";
-import { BiLogIn } from "react-icons/bi";
+import {BiLogIn} from "react-icons/bi";
 
 
 // Metadata

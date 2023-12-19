@@ -4,17 +4,17 @@ import React from 'react';
 import SignOut from '@/auth/utils/SignOut';
 
 // Hooks
-import { usePathname } from 'next/navigation';
+import {usePathname} from 'next/navigation';
 
 // Components
 import Link from 'next/link';
-import { ScrollArea } from '@mantine/core';
+import {ScrollArea} from '@mantine/core';
 
 // Icons
-import { TfiReceipt } from 'react-icons/tfi';
-import { BsPersonGear } from 'react-icons/bs';
-import { VscUngroupByRefType } from 'react-icons/vsc';
-import { AiOutlineUsergroupAdd, AiOutlineArrowRight } from "react-icons/ai";
+import {TfiReceipt} from 'react-icons/tfi';
+import {BsPersonGear} from 'react-icons/bs';
+import {VscUngroupByRefType} from 'react-icons/vsc';
+import {AiOutlineArrowRight, AiOutlineUsergroupAdd} from "react-icons/ai";
 
 const Sidebar = () => {
   const pathname = usePathname();

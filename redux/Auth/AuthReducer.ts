@@ -1,6 +1,6 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import {createSlice, PayloadAction} from "@reduxjs/toolkit";
 
-import { LoggedInUserType } from "@/types";
+import {LoggedInUserType} from "@/types";
 
 interface initialStateProps {
   loggedInUser: LoggedInUserType | null;

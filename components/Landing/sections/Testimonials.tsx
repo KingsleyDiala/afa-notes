@@ -1,10 +1,10 @@
 "use client";
-import React, { useRef } from "react";
+import React, {useRef} from "react";
 import Image from "next/image";
 
 // Components
-import { BasicButton, ArrowLeft, ArrowRight } from "../buttons";
-import { Divider } from "@mantine/core";
+import {ArrowLeft, ArrowRight, BasicButton} from "../buttons";
+import {Divider} from "@mantine/core";
 
 const Testimonials = ({ scroll }: any) => {
   const scrollContainer = useRef<HTMLDivElement>(null);

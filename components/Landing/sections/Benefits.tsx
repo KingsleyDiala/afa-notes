@@ -1,10 +1,9 @@
 import React from 'react'
-import Image from 'next/image';
 
 // Icons
-import { IoVolumeMute } from 'react-icons/io5'
-import { LiaSyncSolid } from 'react-icons/lia';
-import { PiHandTapLight } from 'react-icons/pi'
+import {IoVolumeMute} from 'react-icons/io5'
+import {LiaSyncSolid} from 'react-icons/lia';
+import {PiHandTapLight} from 'react-icons/pi'
 
 const Benefits = ({ scroll }: any) => {
   return (

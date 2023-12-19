@@ -1,22 +1,23 @@
 "use Client";
 // Hooks
-import { useDisclosure } from "@mantine/hooks";
-import { useForm } from "@mantine/form";
-import { useState, useEffect } from "react";
-import { useRedux } from "@/helpers/hooks";
+import {useDisclosure} from "@mantine/hooks";
+import {useForm} from "@mantine/form";
+import {useEffect, useState} from "react";
+import {useRedux} from "@/helpers/hooks";
 
 
 // Components
-import { Modal, Group, MultiSelect } from "@mantine/core";
-import { ComponentOverlay } from "@/components/Landing/overlays";
-import { toast } from 'sonner'
+import {Group, Modal, MultiSelect} from "@mantine/core";
+import {ComponentOverlay} from "@/components/Landing/overlays";
+import {toast} from 'sonner'
 
 // Helper
-import { ApiCore } from "@/helpers/api/apiCore";
-import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
+import {ApiCore} from "@/helpers/api/apiCore";
+import {setLoggedInUser} from "@/redux/Auth/AuthReducer";
 
 // Types
-import { UsersType } from "@/types";
+import {UsersType} from "@/types";
+
 interface DefaultUsers {
   value: string;
   label: string;

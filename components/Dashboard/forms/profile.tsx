@@ -1,18 +1,18 @@
 "use client";
 // Components
-import { ComponentOverlay } from "@/components/Landing/overlays";
-import { Group, TextInput, Select, Box, Divider } from "@mantine/core";
-import { toast } from "sonner";
+import {ComponentOverlay} from "@/components/Landing/overlays";
+import {Box, Divider, Group, Select, TextInput} from "@mantine/core";
+import {toast} from "sonner";
 
 // Hooks
-import { useState } from "react";
-import { useForm, hasLength } from "@mantine/form";
-import { useSession } from "next-auth/react";
-import { useRedux } from "@/helpers/hooks";
+import {useState} from "react";
+import {hasLength, useForm} from "@mantine/form";
+import {useSession} from "next-auth/react";
+import {useRedux} from "@/helpers/hooks";
 
 // Helpers
-import { ApiCore } from "@/helpers/api/apiCore";
-import { setLoggedInUser } from "@/redux/Auth/AuthReducer";
+import {ApiCore} from "@/helpers/api/apiCore";
+import {setLoggedInUser} from "@/redux/Auth/AuthReducer";
 
 // Data
 import countries from "@/constants/Landing/countries";

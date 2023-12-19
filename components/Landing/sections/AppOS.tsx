@@ -2,11 +2,11 @@ import React from "react";
 import Image from "next/image";
 
 // Icons
-import { AiFillApple } from "react-icons/ai";
-import { FcGoogle } from "react-icons/fc";
+import {AiFillApple} from "react-icons/ai";
+import {FcGoogle} from "react-icons/fc";
 
 // Components
-import { ButtonWithIcon } from "../buttons";
+import {ButtonWithIcon} from "../buttons";
 
 // Assets
 import Photo from "../../../public/images/landing/apps-download.png";

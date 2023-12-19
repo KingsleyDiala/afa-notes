@@ -1,13 +1,13 @@
 'use client';
 import React from "react";
-import { IoIosArrowForward } from "react-icons/io";
-import { LoggedInUserType } from "@/types";
+import {IoIosArrowForward} from "react-icons/io";
+import {LoggedInUserType} from "@/types";
 import Image from "next/image";
-import { toast } from "sonner";
-import { useRouter } from "next/navigation";
-import { ApiCore } from "@/helpers/api/apiCore";
-import { useRedux } from "@/helpers/hooks";
-import { setLoading } from "@/redux/loading/LoadingReducer";
+import {toast} from "sonner";
+import {useRouter} from "next/navigation";
+import {ApiCore} from "@/helpers/api/apiCore";
+import {useRedux} from "@/helpers/hooks";
+import {setLoading} from "@/redux/loading/LoadingReducer";
 
 const Workspace: React.FC<{ workspace: LoggedInUserType }> = ({ workspace }) => {
   const router = useRouter();

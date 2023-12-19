@@ -1,12 +1,11 @@
 'use client';
-import React from 'react';
-import { Popover, Transition } from "@headlessui/react";
-import { Fragment } from "react";
-import { Indicator } from '@mantine/core';
-import { MessageCard, Empty } from '@/components/Landing/cards';
+import React, {Fragment} from 'react';
+import {Popover, Transition} from "@headlessui/react";
+import {Indicator} from '@mantine/core';
+import {Empty, MessageCard} from '@/components/Landing/cards';
 
 // Icons
-import { BsChatLeftText } from 'react-icons/bs';
+import {BsChatLeftText} from 'react-icons/bs';
 
 // Types
 type Message = { name: string; description: string; };

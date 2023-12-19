@@ -1,16 +1,14 @@
-import { useState, useEffect, useContext, createContext } from "react";
-import { usePathname } from "next/navigation";
-import { useRouter } from "next/router";
+import {createContext, useContext, useEffect, useState} from "react";
 
 // Helper Functions
-import { ApiCore } from "@/helpers/api/apiCore";
+import {ApiCore} from "@/helpers/api/apiCore";
 import {
-  forgotPassword as forgotPasswordApi,
-  login as loginApi,
-  logout as logoutApi,
-  signup as signupApi,
+    forgotPassword as forgotPasswordApi,
+    login as loginApi,
+    logout as logoutApi,
+    signup as signupApi,
 } from "@/helpers/api/auth";
-import { useUser } from "@/helpers/hooks";
+import {useUser} from "@/helpers/hooks";
 
 // Instantiate ApiCore
 const api = new ApiCore();

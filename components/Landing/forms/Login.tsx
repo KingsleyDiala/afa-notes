@@ -1,37 +1,33 @@
 "use client";
 // Auth
-import { signIn } from "next-auth/react";
+import {signIn, useSession} from "next-auth/react";
 
 // Hooks
-import { hasLength, useForm } from "@mantine/form";
-import { useRedux } from "@/helpers/hooks";
-import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import {hasLength, useForm} from "@mantine/form";
+import {useRedux} from "@/helpers/hooks";
+import {useRouter} from "next/navigation";
 
 // Icons
-import { LiaEnvelopeSolid } from "react-icons/lia";
-import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
+import {LiaEnvelopeSolid} from "react-icons/lia";
+import {IoIosArrowDown, IoIosArrowUp} from "react-icons/io";
 
 // Components
-import Link from "next/link";
-import { ComponentOverlay } from "../overlays";
-import { TextInput, Box, PinInput, Group } from "@mantine/core";
+import {ComponentOverlay} from "../overlays";
+import {Box, Group, PinInput, ScrollArea, TextInput} from "@mantine/core";
 import Transition from "@/components/Dashboard/animations/Transition";
-import { ScrollArea } from "@mantine/core";
-import { Workspace } from "../cards";
-import { toast } from "sonner";
+import {Workspace} from "../cards";
+import {toast} from "sonner";
 
 // Icons
-import { FcGoogle } from "react-icons/fc";
-import { BiLogoMicrosoft } from "react-icons/bi";
+import {FcGoogle} from "react-icons/fc";
 
 // Helpers
-import { setLoading } from "@/redux/loading/LoadingReducer";
-import { ApiCore, setAuthorization } from "@/helpers/api/apiCore";
-import { useState,useEffect } from "react";
+import {setLoading} from "@/redux/loading/LoadingReducer";
+import {ApiCore, setAuthorization} from "@/helpers/api/apiCore";
+import {useEffect, useState} from "react";
 
 // Types
-import { LoggedInUserType } from "@/types";
+import {LoggedInUserType} from "@/types";
 
 
 function Login() {

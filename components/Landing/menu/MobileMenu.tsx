@@ -1,14 +1,14 @@
 'use client'
 // Hooks
-import { useState } from "react";
-import { useClickOutside } from "@mantine/hooks";
+import {useState} from "react";
+import {useClickOutside} from "@mantine/hooks";
 
 // Icons
-import { HiOutlineMenuAlt2 } from "react-icons/hi";
+import {HiOutlineMenuAlt2} from "react-icons/hi";
 
 // Components
 import Link from "next/link";
-import { Transition } from "@mantine/core";
+import {Transition} from "@mantine/core";
 
 interface MenuProps {
   hero: any;

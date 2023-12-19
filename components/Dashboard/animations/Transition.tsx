@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useEffect, useState } from "react";
-import { motion, Variants } from "framer-motion";
+import React, {useEffect, useState} from "react";
+import {motion, Variants} from "framer-motion";
 
 interface TransitionProps {
   mounted: boolean;

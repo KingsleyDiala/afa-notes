@@ -1,8 +1,8 @@
-import React, { useEffect } from "react";
-import { ApiCore } from "@/helpers/api/apiCore";
-import { usePathname, redirect } from "next/navigation";
-import { useUser, useRedux } from "@/helpers/hooks";
-import { setLocation } from "@/redux/loading/LoadingReducer";
+import React from "react";
+import {ApiCore} from "@/helpers/api/apiCore";
+import {redirect, usePathname} from "next/navigation";
+import {useRedux, useUser} from "@/helpers/hooks";
+import {setLocation} from "@/redux/loading/LoadingReducer";
 
 // Instantiate ApiCore
 const api = new ApiCore();

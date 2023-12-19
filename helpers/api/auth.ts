@@ -1,4 +1,4 @@
-import { ApiCore } from "./apiCore";
+import {ApiCore} from "./apiCore";
 
 const api = new ApiCore();
 

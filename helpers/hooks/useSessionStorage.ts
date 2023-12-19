@@ -1,7 +1,7 @@
-import { useState, useEffect } from "react";
+import {useEffect, useState} from "react";
 
 
-  // Set set Session Storage Function
+// Set set Session Storage Function
   const setSessionStorage = (key: string, session: string) => {
     useEffect(() => {
       sessionStorage.setItem(key, session);

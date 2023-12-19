@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef } from "react";
+import {useEffect, useRef} from "react";
 
 const useClickOutside = (callback: () => void) => {
   const ref = useRef<HTMLDivElement>(null);

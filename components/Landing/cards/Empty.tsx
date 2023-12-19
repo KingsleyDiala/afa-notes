@@ -1,6 +1,6 @@
 import React from "react";
+
 // Icon
-import { BsChatLeftText } from "react-icons/bs";
 
 interface Props {
   icon: React.ReactNode;

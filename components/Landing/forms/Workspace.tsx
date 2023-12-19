@@ -1,20 +1,20 @@
 'use client';
-import React, { useState, useEffect } from 'react';
-import { toast } from 'sonner';
-import { useRedux } from '@/helpers/hooks';
+import React, {useEffect, useState} from 'react';
+import {toast} from 'sonner';
+import {useRedux} from '@/helpers/hooks';
 import Transition from '@/components/Dashboard/animations/Transition';
-import { Box, ScrollArea } from '@mantine/core';
-import { ComponentOverlay } from '../overlays';
-import { Workspace as Card } from '../cards';
-import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
-import { signIn } from 'next-auth/react';
-import { useRouter } from 'next/navigation';
+import {Box, ScrollArea} from '@mantine/core';
+import {ComponentOverlay} from '../overlays';
+import {Workspace as Card} from '../cards';
+import {IoIosArrowDown, IoIosArrowUp} from 'react-icons/io';
+import {signIn} from 'next-auth/react';
+import {useRouter} from 'next/navigation';
 
 // Helpers
-import { ApiCore } from "@/helpers/api/apiCore";
+import {ApiCore} from "@/helpers/api/apiCore";
 
 // Types
-import { LoggedInUserType } from '@/types';
+import {LoggedInUserType} from '@/types';
 
 
 interface WorkspaceProps {
