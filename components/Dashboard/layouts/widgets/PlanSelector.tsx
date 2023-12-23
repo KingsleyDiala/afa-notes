@@ -220,14 +220,13 @@ const MyComponent: React.FC<Props> = (
 
         return () => clearTimeout(timeout);
       } else {
-        console.log(`Data: ${currentPlan} \t ${planToChange}`)
         makePayment({
           personalEmail: user?.personalInfo?.email,
           personalFullName: user?.personalInfo?.fullname,
           personalPhoneNumber: user?.personalInfo?.personalNumber,
           planId: planToChange?.toString()
         });
-        setSelectedPlan(planToChange?.toString());
+        setSelectedPlan(planToChange);
         setPlanToChange(planToChange);
       }
     } else {
@@ -246,6 +245,8 @@ const MyComponent: React.FC<Props> = (
   };
 
   useEffect(() => {
+    // Set selected plan
+    setSelectedPlan(currentPlan);
     // Dynamically load the Flutterwave script when the component mounts
     const script = document.createElement("script");
     script.src =
