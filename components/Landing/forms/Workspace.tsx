@@ -97,7 +97,7 @@ const Workspace: React.FC<WorkspaceProps> = ({ }) => {
               {workspaceToShow
                 .slice(0, showAllWorkspaces ? undefined : 4)
                 .map((item:any, index:number) => (
-                  <div key={index} onClick={() => handleSubmitWorkspace(item)}>
+                  <div key={index} onClick={() => null}>
                     <Card workspace={item} />
                   </div>
                 ))}

@@ -49,7 +49,7 @@ const Login = async () => {
               <p className="text-[24px]">Choose your workspace.</p>
             </div>
             <div className="mt-[30px] xs:mt-[50px] max-w-[600px]">
-              {/* <Workspace /> */}
+              <Workspace />
             </div>
           </div>
         </div>
