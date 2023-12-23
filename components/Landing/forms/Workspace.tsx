@@ -28,7 +28,7 @@ const Workspace: React.FC<WorkspaceProps> = ({ }) => {
 
   const { selector } = useRedux();
   const user = selector((state) => state.App.Auth.loggedInUser);
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
   const [showAllWorkspaces, setShowAllWorkspaces] = useState<boolean>(false);
   const [workspaceToShow, setWorkspacesToShow] = useState<any>(user?.workspace || []);
   const api = new ApiCore();
@@ -45,6 +45,8 @@ const Workspace: React.FC<WorkspaceProps> = ({ }) => {
         const user = await getUserInfo(session);
         // Set user on redux
         dispatch(setLoggedInUser(user.data));
+        setWorkspacesToShow(user.data.workspace);
+        setLoading(false);
       } else {
         router.push('/login');
       }
@@ -103,7 +105,7 @@ const Workspace: React.FC<WorkspaceProps> = ({ }) => {
       duration={500}
       exitDuration={300}
     >
-      <Box className="relative ">
+      <Box className="relative min-h-[400px]">
         <ComponentOverlay visible={loading} />
         <form className="flex flex-col gap-y-3 xs:gap-y-4 w-full">
           <ScrollArea className="h-fit max-h-[400px] md:max-h-[500px] overflow-auto">
