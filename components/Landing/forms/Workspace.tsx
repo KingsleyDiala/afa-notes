@@ -8,7 +8,10 @@ import {ComponentOverlay} from '../overlays';
 import {Workspace as Card} from '../cards';
 import {IoIosArrowDown, IoIosArrowUp} from 'react-icons/io';
 import {signIn} from 'next-auth/react';
-import {useRouter} from 'next/navigation';
+import { useRouter } from 'next/navigation';
+import { getUserInfo } from '@/utils/FetchApi';
+import { useSession } from 'next-auth/react';
+import { setLoggedInUser } from '@/redux/Auth/AuthReducer';
 
 // Helpers
 import {ApiCore} from "@/helpers/api/apiCore";
@@ -31,12 +34,23 @@ const Workspace: React.FC<WorkspaceProps> = ({ }) => {
   const api = new ApiCore();
   const router = useRouter();
 
+  // get user session
+  const session: any = useSession();
+  const { dispatch } = useRedux();
 
-  // If user undefined, redirect to dasboard
+  // Fetch user info if session is authenticated
   useEffect(() => {
-    if (!user) {
-      router.push('/dashboard');
+    async function fetchUser() {
+      if (session.status === "authenticated") {
+        const user = await getUserInfo(session);
+        // Set user on redux
+        dispatch(setLoggedInUser(user.data));
+      } else {
+        router.push('/login');
+      }
     }
+
+    fetchUser();
   }, []);
 
   // HANDLE SUBMIT WORKSPACE
@@ -64,7 +78,7 @@ const Workspace: React.FC<WorkspaceProps> = ({ }) => {
           refreshToken: refreshToken
         });
         // Redirect to dashboard
-        window.location.replace('/dashboard');
+        router.push('/dashboard');
       } catch (error) {
         toast.error("Something went wrong");
       }
@@ -97,7 +111,7 @@ const Workspace: React.FC<WorkspaceProps> = ({ }) => {
               {workspaceToShow
                 .slice(0, showAllWorkspaces ? undefined : 4)
                 .map((item:any, index:number) => (
-                  <div key={index} onClick={() => null}>
+                  <div key={index} onClick={() => handleSubmitWorkspace(item)}>
                     <Card workspace={item} />
                   </div>
                 ))}
