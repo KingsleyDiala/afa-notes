@@ -28,7 +28,7 @@ const Workspace: React.FC<WorkspaceProps> = ({ }) => {
 
   const { selector } = useRedux();
   const user = selector((state) => state.App.Auth.loggedInUser);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
   const [showAllWorkspaces, setShowAllWorkspaces] = useState<boolean>(false);
   const [workspaceToShow, setWorkspacesToShow] = useState<any>(user?.workspace || []);
   const api = new ApiCore();
@@ -46,7 +46,6 @@ const Workspace: React.FC<WorkspaceProps> = ({ }) => {
         // Set user on redux
         dispatch(setLoggedInUser(user.data));
         setWorkspacesToShow(user.data.workspace);
-        setLoading(false);
       } else {
         router.push('/login');
       }
@@ -72,15 +71,15 @@ const Workspace: React.FC<WorkspaceProps> = ({ }) => {
         // Log user in with the info
 
         await signIn("credentials", {
-          redirect: false,
+          redirect: true,
           id: getRefreshToken.data.data.personalInfo?.userId,
           name: getRefreshToken.data.data.personalInfo?.fullname,
           email: getRefreshToken.data.data.personalInfo?.email,
           image: getRefreshToken.data.data.personalInfo?.image.imageURL,
-          refreshToken: refreshToken
+          refreshToken: refreshToken,
+          callbackUrl: "/dashboard",
         });
-        // Redirect to dashboard
-        router.push('/dashboard');
+
       } catch (error) {
         toast.error("Something went wrong");
       }
@@ -93,10 +92,6 @@ const Workspace: React.FC<WorkspaceProps> = ({ }) => {
   const toggleAllWorkspace = () => {
     setShowAllWorkspaces((current) => !current);
   };
-
-  useEffect(() => { 
-    setWorkspacesToShow(user?.workspace || [])
-  },[]);
 
   return (
     <Transition
