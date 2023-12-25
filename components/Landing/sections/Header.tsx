@@ -54,7 +54,7 @@ const Header = ({
             height={60}
             className="w-[60px] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 lg:relative lg:transform-none lg:left-0"
             src="/images/afa-note-logo.png"
-            alt="Logo"
+            alt="AFAnotes logo"
           />
 
           <nav className="hidden lg:block">

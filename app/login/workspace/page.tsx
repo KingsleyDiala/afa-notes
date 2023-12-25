@@ -38,7 +38,7 @@ const Login = async () => {
           </div>
           <div className="relative w-[60px] h-[60px] mt-[10px] lg:absolute cursor-pointer">
             <Link href={"/"}>
-              <Image width={100} height={100} src={logo} alt="Logo" />
+              <Image width={100} height={100} src={logo} alt="AFAnotes logo" />
             </Link>
           </div>
           <div className="lg: flex flex-col justify-center lg:min-h-[100vh] w-full lg:w-[80%] lg:ml-[5%]">

@@ -18,7 +18,7 @@ export default function NothingFound() {
           </div>
           <div className="w-[60px] h-[60px] top-2 left-2 md:left-5 md:top-5 lg:left-8 lg:top-8 absolute cursor-pointer">
             <Link href={"/"}>
-              <Image width={100} height={100} src={logo} alt="Logo" />
+              <Image width={100} height={100} src={logo} alt="AFAnotes logo" />
             </Link>
           </div>
           <div className=" pt-20 xs:pt-0 h-fit xs:mt-[10px] sm:w-[80%] sm:mt-[70px] md:w-[62%] max-w-[900px] flex flex-col gap-y-5 items-center justify-center text-center">
