@@ -142,7 +142,9 @@ const MobileHeader = () => {
         }
       </div>
       <div className="w-[60px] h-[60px] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-        <Image alt="Log" src={logo} width={100} height={100} />
+        <Link href={"/"}>
+          <Image alt="Log" src={logo} width={69} height={69} priority />
+        </Link>
       </div>
     </div>
   );
